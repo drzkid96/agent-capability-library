@@ -4,7 +4,7 @@
 
 Draw parallel lines at configured offsets from a two-point baseline or preselected lines.
 
-<a href="demo.gif"><img src="demo.gif" width="100%" alt="Animated walkthrough of TWINOFFSET showing the drawing or fixture and its command line."></a>
+<a href="demo.gif"><img src="demo.gif" width="100%" alt="Source-guided animated walkthrough of TWINOFFSET showing drafting interaction and resulting change."></a>
 
 [Open full-size GIF](demo.gif) · [Open static banner](banner.png) · [Open source](../../autolisp/commands/TWINOFFSET.lsp#L135) · [All visual guides](../)
 

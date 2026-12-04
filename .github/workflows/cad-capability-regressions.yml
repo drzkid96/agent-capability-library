@@ -1,0 +1,44 @@
+name: CAD capability regression suites
+
+on:
+  push:
+    branches: [cad-visual-refinement-20261204, main]
+    paths:
+      - '.github/workflows/cad-capability-regressions.yml'
+      - 'capabilities/**/src/**'
+      - 'capabilities/**/tests/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install published capability dependencies
+        run: |
+          python -m pip install "ezdxf==1.4.5" "pypdf==6.21.4" "Pillow>=10,<13" "numpy>=1.26,<3"
+      - name: Re-run every packaged capability's published unittest suite
+        shell: bash
+        run: |
+          set -euo pipefail
+          tested=0
+          for package in capabilities/*; do
+            if [[ -d "$package/tests" ]]; then
+              echo "::group::$(basename "$package")"
+              (cd "$package" && python -m unittest discover -s tests -v)
+              echo "::endgroup::"
+              tested=$((tested+1))
+            fi
+          done
+          echo "Executed regression suites in $tested capability packages"
+          if [[ "$tested" -lt 10 ]]; then
+            echo "Expected at least ten packages with tests; repository may be incomplete"
+            exit 1
+          fi

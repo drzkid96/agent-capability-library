@@ -4,7 +4,7 @@
 
 Write text from one or more selected TEXT or MTEXT objects into the override of a picked dimension and remove the sources.
 
-<a href="demo.gif"><img src="demo.gif" width="100%" alt="Animated walkthrough of TXT2DIM showing the drawing or fixture and its command line."></a>
+<a href="demo.gif"><img src="demo.gif" width="100%" alt="Source-guided animated walkthrough of TXT2DIM showing drafting interaction and resulting change."></a>
 
 [Open full-size GIF](demo.gif) · [Open static banner](banner.png) · [Open source](../../autolisp/commands/TXT2DIM.lsp#L17) · [All visual guides](../)
 

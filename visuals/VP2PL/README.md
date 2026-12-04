@@ -4,7 +4,7 @@
 
 Trace a rectangular or polyline-clipped viewport boundary as a closed polyline. Optionally duplicate it and use CHSPACE to send the copy through the viewport.
 
-<a href="demo.gif"><img src="demo.gif" width="100%" alt="Animated walkthrough of VP2PL showing the drawing or fixture and its command line."></a>
+<a href="demo.gif"><img src="demo.gif" width="100%" alt="Source-guided animated walkthrough of VP2PL showing drafting interaction and resulting change."></a>
 
 [Open full-size GIF](demo.gif) · [Open static banner](banner.png) · [Open source](../../autolisp/commands/VP2PL.lsp#L47) · [All visual guides](../)
 

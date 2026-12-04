@@ -4,7 +4,11 @@
 
 Match inserted blocks by effective name using a preselected example or names picked from a frequency list.
 
-<a href="demo.gif"><img src="demo.gif" width="100%" alt="Animated walkthrough of BQSEL showing the drawing or fixture and its command line."></a>
+## Before and after
+
+<a href="comparison.png"><img src="comparison.png" width="100%" alt="BQSEL: original drawing above, command result below"></a>
+
+<a href="demo.gif"><img src="demo.gif" width="100%" alt="Source-guided animated walkthrough of BQSEL showing drafting interaction and resulting change."></a>
 
 [Open full-size GIF](demo.gif) · [Open static banner](banner.png) · [Open source](../../autolisp/commands/BQSEL.lsp#L208) · [All visual guides](../)
 

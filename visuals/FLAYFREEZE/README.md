@@ -4,7 +4,7 @@
 
 Freeze layers selected by objects, patterns or the layer picker. Skip the current layer.
 
-<a href="demo.gif"><img src="demo.gif" width="100%" alt="Animated walkthrough of FLAYFREEZE showing the drawing or fixture and its command line."></a>
+<a href="demo.gif"><img src="demo.gif" width="100%" alt="Source-guided animated walkthrough of FLAYFREEZE showing drafting interaction and resulting change."></a>
 
 [Open full-size GIF](demo.gif) · [Open static banner](banner.png) · [Open source](../../autolisp/commands/FLAYFREEZE.lsp#L275) · [All visual guides](../)
 

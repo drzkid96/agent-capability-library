@@ -4,7 +4,7 @@
 
 Replace eligible wide polylines with boundary geometry based on their width. Open paths get square caps and closed paths yield inner and outer outlines.
 
-<a href="demo.gif"><img src="demo.gif" width="100%" alt="Animated walkthrough of PLOUTLINE showing the drawing or fixture and its command line."></a>
+<a href="demo.gif"><img src="demo.gif" width="100%" alt="Source-guided animated walkthrough of PLOUTLINE showing drafting interaction and resulting change."></a>
 
 [Open full-size GIF](demo.gif) · [Open static banner](banner.png) · [Open source](../../autolisp/commands/PLOUTLINE.lsp#L94) · [All visual guides](../)
 

@@ -4,7 +4,7 @@
 
 Report arc segment lengths from a selection to help set a length cutoff for radius labeling.
 
-<a href="demo.gif"><img src="demo.gif" width="100%" alt="Animated walkthrough of RADLEN showing the drawing or fixture and its command line."></a>
+<a href="demo.gif"><img src="demo.gif" width="100%" alt="Source-guided animated walkthrough of RADLEN showing drafting interaction and resulting change."></a>
 
 [Open full-size GIF](demo.gif) · [Open static banner](banner.png) · [Open source](../../autolisp/commands/RADLEN.lsp#L74) · [All visual guides](../)
 

@@ -4,7 +4,7 @@
 
 Select dimensions, optionally filtering linear and aligned dimensions by a measurement value, range or limit.
 
-<a href="demo.gif"><img src="demo.gif" width="100%" alt="Animated walkthrough of DQSEL showing the drawing or fixture and its command line."></a>
+<a href="demo.gif"><img src="demo.gif" width="100%" alt="Source-guided animated walkthrough of DQSEL showing drafting interaction and resulting change."></a>
 
 [Open full-size GIF](demo.gif) · [Open static banner](banner.png) · [Open source](../../autolisp/commands/DQSEL.lsp#L84) · [All visual guides](../)
 

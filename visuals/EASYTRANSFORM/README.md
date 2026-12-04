@@ -4,7 +4,7 @@
 
 Load EASYTRANSFORM.lsp. This example runs RROT. Rotate a selection about a picked base point using a reference direction and a new angle.
 
-<a href="demo.gif"><img src="demo.gif" width="100%" alt="Animated walkthrough of EASYTRANSFORM showing the drawing or fixture and its command line."></a>
+<a href="demo.gif"><img src="demo.gif" width="100%" alt="Source-guided animated walkthrough of EASYTRANSFORM showing drafting interaction and resulting change."></a>
 
 [Open full-size GIF](demo.gif) · [Open static banner](banner.png) · [Open source](../../autolisp/suites/EASYTRANSFORM.lsp) · [All visual guides](../)
 

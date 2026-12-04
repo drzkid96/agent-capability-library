@@ -4,7 +4,11 @@
 
 Rotate a selection about a picked base point using a reference direction and a new angle.
 
-<a href="demo.gif"><img src="demo.gif" width="100%" alt="Animated walkthrough of RROT showing the drawing or fixture and its command line."></a>
+## Before and after
+
+<a href="comparison.png"><img src="comparison.png" width="100%" alt="RROT: original drawing above, command result below"></a>
+
+<a href="demo.gif"><img src="demo.gif" width="100%" alt="Source-guided animated walkthrough of RROT showing drafting interaction and resulting change."></a>
 
 [Open full-size GIF](demo.gif) · [Open static banner](banner.png) · [Open source](../../autolisp/commands/RROT.lsp#L18) · [All visual guides](../)
 

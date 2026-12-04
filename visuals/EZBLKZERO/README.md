@@ -4,7 +4,7 @@
 
 Build a layer-0 block with an automatically chosen base using geometry such as circle centers, outline corners or a point near the center.
 
-<a href="demo.gif"><img src="demo.gif" width="100%" alt="Animated walkthrough of EZBLKZERO showing the drawing or fixture and its command line."></a>
+<a href="demo.gif"><img src="demo.gif" width="100%" alt="Source-guided animated walkthrough of EZBLKZERO showing drafting interaction and resulting change."></a>
 
 [Open full-size GIF](demo.gif) · [Open static banner](banner.png) · [Open source](../../autolisp/commands/EZBLKZERO.lsp#L417) · [All visual guides](../)
 

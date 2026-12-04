@@ -4,7 +4,7 @@
 
 Apply the approved change to one layout handle and reopen the written DXF to read it back.
 
-<a href="../../capabilities/text-redline-replay/media/walkthrough.gif"><img src="../../capabilities/text-redline-replay/media/walkthrough.gif" width="100%" alt="Animated walkthrough of Replay an approved text edit showing the drawing or fixture and its command line."></a>
+<a href="../../capabilities/text-redline-replay/media/walkthrough.gif"><img src="../../capabilities/text-redline-replay/media/walkthrough.gif" width="100%" alt="Source-guided animated walkthrough of Replay an approved text edit showing drafting interaction and resulting change."></a>
 
 [Open full-size GIF](../../capabilities/text-redline-replay/media/walkthrough.gif) · [Open static banner](../../capabilities/text-redline-replay/media/header.png) · [Open source](../../capabilities/text-redline-replay/README.md) · [All visual guides](../)
 

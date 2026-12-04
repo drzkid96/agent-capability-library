@@ -4,7 +4,7 @@
 
 Uppercase eligible block definition names. Skip xrefs, layouts and anonymous names.
 
-<a href="demo.gif"><img src="demo.gif" width="100%" alt="Animated walkthrough of BLOCKCAPS showing the drawing or fixture and its command line."></a>
+<a href="demo.gif"><img src="demo.gif" width="100%" alt="Source-guided animated walkthrough of BLOCKCAPS showing drafting interaction and resulting change."></a>
 
 [Open full-size GIF](demo.gif) · [Open static banner](banner.png) · [Open source](../../autolisp/commands/BLOCKCAPS.lsp#L16) · [All visual guides](../)
 

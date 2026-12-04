@@ -4,7 +4,7 @@
 
 Replace selected TEXT with MTEXT at its alignment anchor and apply a background mask.
 
-<a href="demo.gif"><img src="demo.gif" width="100%" alt="Animated walkthrough of T2M showing the drawing or fixture and its command line."></a>
+<a href="demo.gif"><img src="demo.gif" width="100%" alt="Source-guided animated walkthrough of T2M showing drafting interaction and resulting change."></a>
 
 [Open full-size GIF](demo.gif) · [Open static banner](banner.png) · [Open source](../../autolisp/commands/T2M.lsp#L67) · [All visual guides](../)
 

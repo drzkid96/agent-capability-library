@@ -4,7 +4,7 @@
 
 Include annotation entities and block references with attributes or text in the definition. Exclude xrefs.
 
-<a href="demo.gif"><img src="demo.gif" width="100%" alt="Animated walkthrough of ANNOBSEL showing the drawing or fixture and its command line."></a>
+<a href="demo.gif"><img src="demo.gif" width="100%" alt="Source-guided animated walkthrough of ANNOBSEL showing drafting interaction and resulting change."></a>
 
 [Open full-size GIF](demo.gif) · [Open static banner](banner.png) · [Open source](../../autolisp/commands/ANNOBSEL.lsp#L110) · [All visual guides](../)
 

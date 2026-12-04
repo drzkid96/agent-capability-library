@@ -4,7 +4,7 @@
 
 Pick two points for a target direction and apply it to the selected TEXT, MTEXT and supported multileaders.
 
-<a href="demo.gif"><img src="demo.gif" width="100%" alt="Animated walkthrough of RTA showing the drawing or fixture and its command line."></a>
+<a href="demo.gif"><img src="demo.gif" width="100%" alt="Source-guided animated walkthrough of RTA showing drafting interaction and resulting change."></a>
 
 [Open full-size GIF](demo.gif) · [Open static banner](banner.png) · [Open source](../../autolisp/commands/RTA.lsp#L220) · [All visual guides](../)
 

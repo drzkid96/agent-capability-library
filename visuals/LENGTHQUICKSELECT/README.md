@@ -4,7 +4,7 @@
 
 Select lines or polylines by measured length. Use the single-value tolerance of 5%, a range or a one-sided limit. The layer filter skips frozen, locked and xref layers.
 
-<a href="demo.gif"><img src="demo.gif" width="100%" alt="Animated walkthrough of LENGTHQUICKSELECT showing the drawing or fixture and its command line."></a>
+<a href="demo.gif"><img src="demo.gif" width="100%" alt="Source-guided animated walkthrough of LENGTHQUICKSELECT showing drafting interaction and resulting change."></a>
 
 [Open full-size GIF](demo.gif) · [Open static banner](banner.png) · [Open source](../../autolisp/commands/LENGTHQUICKSELECT.lsp#L75) · [All visual guides](../)
 

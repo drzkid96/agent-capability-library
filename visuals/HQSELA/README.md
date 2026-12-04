@@ -4,7 +4,7 @@
 
 Select HATCH entities drawing-wide, ignoring preselection.
 
-<a href="demo.gif"><img src="demo.gif" width="100%" alt="Animated walkthrough of HQSELA showing the drawing or fixture and its command line."></a>
+<a href="demo.gif"><img src="demo.gif" width="100%" alt="Source-guided animated walkthrough of HQSELA showing drafting interaction and resulting change."></a>
 
 [Open full-size GIF](demo.gif) · [Open static banner](banner.png) · [Open source](../../autolisp/commands/HQSELA.lsp#L15) · [All visual guides](../)
 

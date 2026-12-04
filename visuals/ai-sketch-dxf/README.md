@@ -4,7 +4,7 @@
 
 LINE, CIRCLE and LWPOLYLINE preserve three input IDs.
 
-<a href="../../capabilities/ai-sketch-dxf/media/walkthrough.gif"><img src="../../capabilities/ai-sketch-dxf/media/walkthrough.gif" width="100%" alt="Animated walkthrough of Sketch to editable DXF showing the drawing or fixture and its command line."></a>
+<a href="../../capabilities/ai-sketch-dxf/media/walkthrough.gif"><img src="../../capabilities/ai-sketch-dxf/media/walkthrough.gif" width="100%" alt="Source-guided animated walkthrough of Sketch to editable DXF showing drafting interaction and resulting change."></a>
 
 [Open full-size GIF](../../capabilities/ai-sketch-dxf/media/walkthrough.gif) · [Open static banner](../../capabilities/ai-sketch-dxf/media/header.png) · [Open source](../../capabilities/ai-sketch-dxf/README.md) · [All visual guides](../)
 

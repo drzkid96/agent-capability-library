@@ -4,7 +4,7 @@
 
 Uppercase eligible drawing layer names, excluding xref-dependent layers.
 
-<a href="demo.gif"><img src="demo.gif" width="100%" alt="Animated walkthrough of LCAPS showing the drawing or fixture and its command line."></a>
+<a href="demo.gif"><img src="demo.gif" width="100%" alt="Source-guided animated walkthrough of LCAPS showing drafting interaction and resulting change."></a>
 
 [Open full-size GIF](demo.gif) · [Open static banner](banner.png) · [Open source](../../autolisp/commands/LCAPS.lsp#L43) · [All visual guides](../)
 

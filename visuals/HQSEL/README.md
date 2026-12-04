@@ -4,7 +4,7 @@
 
 Keep HATCH entities from the preselection, or search the drawing for hatches.
 
-<a href="demo.gif"><img src="demo.gif" width="100%" alt="Animated walkthrough of HQSEL showing the drawing or fixture and its command line."></a>
+<a href="demo.gif"><img src="demo.gif" width="100%" alt="Source-guided animated walkthrough of HQSEL showing drafting interaction and resulting change."></a>
 
 [Open full-size GIF](demo.gif) · [Open static banner](banner.png) · [Open source](../../autolisp/commands/HQSEL.lsp#L44) · [All visual guides](../)
 

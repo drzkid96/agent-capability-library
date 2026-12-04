@@ -4,7 +4,7 @@
 
 Collect raw drawing quantities and export an Excel-readable workbook with layer/type totals, including measured geometry and block attributes or states where supported.
 
-<a href="demo.gif"><img src="demo.gif" width="100%" alt="Animated walkthrough of QTYBASE showing the drawing or fixture and its command line."></a>
+<a href="demo.gif"><img src="demo.gif" width="100%" alt="Source-guided animated walkthrough of QTYBASE showing drafting interaction and resulting change."></a>
 
 [Open full-size GIF](demo.gif) · [Open static banner](banner.png) · [Open source](../../autolisp/commands/QTYBASE.lsp#L1371) · [All visual guides](../)
 

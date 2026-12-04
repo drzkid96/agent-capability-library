@@ -4,7 +4,7 @@
 
 Copy a source object's text into a picked target object. Use it when one existing annotation already has the wording another should carry.
 
-<a href="demo.gif"><img src="demo.gif" width="100%" alt="Animated walkthrough of CREP showing the drawing or fixture and its command line."></a>
+<a href="demo.gif"><img src="demo.gif" width="100%" alt="Source-guided animated walkthrough of CREP showing drafting interaction and resulting change."></a>
 
 [Open full-size GIF](demo.gif) · [Open static banner](banner.png) · [Open source](../../autolisp/commands/CREP.lsp#L176) · [All visual guides](../)
 

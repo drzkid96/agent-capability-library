@@ -4,7 +4,7 @@
 
 Walk paper layouts and save a named view and UCS for each usable floating viewport. Names follow layout and viewport order. Matching names can be replaced.
 
-<a href="demo.gif"><img src="demo.gif" width="100%" alt="Animated walkthrough of VP2NV showing the drawing or fixture and its command line."></a>
+<a href="demo.gif"><img src="demo.gif" width="100%" alt="Source-guided animated walkthrough of VP2NV showing drafting interaction and resulting change."></a>
 
 [Open full-size GIF](demo.gif) · [Open static banner](banner.png) · [Open source](../../autolisp/commands/VP2NV.lsp#L27) · [All visual guides](../)
 

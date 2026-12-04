@@ -17,4 +17,4 @@ python render.py --jobs 2
 python pages.py
 ```
 
-Pass case IDs to render just those guides, for example `python render.py CPLAN RCURVE xref-handoff`. Each banner is 1600 × 508. Each GIF is 1440 × 810, with 50-millisecond motion frames, reading holds and a global palette.
+Pass case IDs to render just those guides, for example `python render.py CPLAN RCURVE xref-handoff`. Each banner is 1600 × 508. Each GIF is 1440 × 810, with operation-first storyboards, 75-millisecond action frames, minimal command-input holds, a stable palette, and an immediately visible result. The walkthroughs simulate CAD interactions; they are not AutoCAD captures. The renderer is in [motion.py](motion.py).

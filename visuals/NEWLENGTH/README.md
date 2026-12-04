@@ -4,7 +4,7 @@
 
 Change straight two-vertex polyline lengths while keeping each midpoint fixed.
 
-<a href="demo.gif"><img src="demo.gif" width="100%" alt="Animated walkthrough of NEWLENGTH showing the drawing or fixture and its command line."></a>
+<a href="demo.gif"><img src="demo.gif" width="100%" alt="Source-guided animated walkthrough of NEWLENGTH showing drafting interaction and resulting change."></a>
 
 [Open full-size GIF](demo.gif) · [Open static banner](banner.png) · [Open source](../../autolisp/commands/NEWLENGTH.lsp#L90) · [All visual guides](../)
 

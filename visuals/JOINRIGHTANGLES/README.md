@@ -4,7 +4,7 @@
 
 Join eligible open polylines at near-right-angle endpoint connections within the configured angular tolerance.
 
-<a href="demo.gif"><img src="demo.gif" width="100%" alt="Animated walkthrough of JOINRIGHTANGLES showing the drawing or fixture and its command line."></a>
+<a href="demo.gif"><img src="demo.gif" width="100%" alt="Source-guided animated walkthrough of JOINRIGHTANGLES showing drafting interaction and resulting change."></a>
 
 [Open full-size GIF](demo.gif) · [Open static banner](banner.png) · [Open source](../../autolisp/commands/JOINRIGHTANGLES.lsp#L373) · [All visual guides](../)
 

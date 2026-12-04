@@ -4,7 +4,7 @@
 
 Read electronic annotations and retain the sheet and review position for each one.
 
-<a href="../../capabilities/pdf-redline-queue/media/walkthrough.gif"><img src="../../capabilities/pdf-redline-queue/media/walkthrough.gif" width="100%" alt="Animated walkthrough of Turn PDF comments into a queue showing the drawing or fixture and its command line."></a>
+<a href="../../capabilities/pdf-redline-queue/media/walkthrough.gif"><img src="../../capabilities/pdf-redline-queue/media/walkthrough.gif" width="100%" alt="Source-guided animated walkthrough of Turn PDF comments into a queue showing drafting interaction and resulting change."></a>
 
 [Open full-size GIF](../../capabilities/pdf-redline-queue/media/walkthrough.gif) · [Open static banner](../../capabilities/pdf-redline-queue/media/header.png) · [Open source](../../capabilities/pdf-redline-queue/README.md) · [All visual guides](../)
 

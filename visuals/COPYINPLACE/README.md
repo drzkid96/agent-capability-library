@@ -4,7 +4,7 @@
 
 Copy a selection at the same coordinates, move the copies to the current layer and bring them to the front.
 
-<a href="demo.gif"><img src="demo.gif" width="100%" alt="Animated walkthrough of COPYINPLACE showing the drawing or fixture and its command line."></a>
+<a href="demo.gif"><img src="demo.gif" width="100%" alt="Source-guided animated walkthrough of COPYINPLACE showing drafting interaction and resulting change."></a>
 
 [Open full-size GIF](demo.gif) · [Open static banner](banner.png) · [Open source](../../autolisp/commands/COPYINPLACE.lsp#L17) · [All visual guides](../)
 

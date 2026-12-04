@@ -1,0 +1,63 @@
+name: CAD visual refinement — render and visual evidence
+
+on:
+  push:
+    branches:
+      - cad-visual-refinement-20261204
+      - main
+    paths:
+      - 'visuals/build/**'
+      - '.github/workflows/cad-visual-refinement.yml'
+  workflow_dispatch:
+    inputs:
+      all:
+        description: 'Re-render all atlas GIFs after sample review'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cad-visual-refinement-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install renderer and fonts
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-dejavu-core libcairo2
+          python -m pip install --upgrade pip
+          python -m pip install "Pillow>=10,<13" "CairoSVG>=2.7,<3"
+      - name: Render full source-guided CAD visual atlas
+        working-directory: visuals/build
+        run: |
+          python render.py --jobs 2
+      - name: Rebuild guide links and check image structure
+        working-directory: visuals/build
+        run: |
+          python pages.py
+          python -c "from pages import validate; validate(fast=True)"
+      - name: Generate visual contact sheets from decoded GIF frames
+        working-directory: visuals/build
+        run: |
+          python review.py CPLAN BQSEL RCURVE RROT RTAX XRL VPL xref-handoff ANNOSEL BLKXP TEXTFLIP DYNROTBLOCK GORE BOXVIEW FLAYRENAME XRESETLAYERS
+      - name: Publish rendered outputs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add visuals capabilities README.md SDS-COMMANDS.md WORKFLOWS.md autolisp/README.md
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish visually focused CAD command motion examples"
+            git push origin HEAD:${{ github.ref_name }}
+          fi

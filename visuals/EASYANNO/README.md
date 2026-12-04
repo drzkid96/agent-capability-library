@@ -4,7 +4,7 @@
 
 Load EASYANNO.lsp. This example runs DTAPER. Enter taper-dimension mode directly. The ratio threshold determines whether the command applies a taper text override.
 
-<a href="demo.gif"><img src="demo.gif" width="100%" alt="Animated walkthrough of EASYANNO showing the drawing or fixture and its command line."></a>
+<a href="demo.gif"><img src="demo.gif" width="100%" alt="Source-guided animated walkthrough of EASYANNO showing drafting interaction and resulting change."></a>
 
 [Open full-size GIF](demo.gif) · [Open static banner](banner.png) · [Open source](../../autolisp/suites/EASYANNO.lsp) · [All visual guides](../)
 

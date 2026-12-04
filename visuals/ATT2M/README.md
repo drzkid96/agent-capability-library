@@ -4,7 +4,7 @@
 
 Copy block attribute values into new MTEXT. Place one result interactively or use the attribute positions for multiple values. The source block remains.
 
-<a href="demo.gif"><img src="demo.gif" width="100%" alt="Animated walkthrough of ATT2M showing the drawing or fixture and its command line."></a>
+<a href="demo.gif"><img src="demo.gif" width="100%" alt="Source-guided animated walkthrough of ATT2M showing drafting interaction and resulting change."></a>
 
 [Open full-size GIF](demo.gif) · [Open static banner](banner.png) · [Open source](../../autolisp/commands/ATT2M.lsp#L248) · [All visual guides](../)
 

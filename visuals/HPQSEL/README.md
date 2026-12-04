@@ -4,7 +4,7 @@
 
 List hatch patterns found in the drawing and select hatches using the chosen patterns on eligible layers.
 
-<a href="demo.gif"><img src="demo.gif" width="100%" alt="Animated walkthrough of HPQSEL showing the drawing or fixture and its command line."></a>
+<a href="demo.gif"><img src="demo.gif" width="100%" alt="Source-guided animated walkthrough of HPQSEL showing drafting interaction and resulting change."></a>
 
 [Open full-size GIF](demo.gif) · [Open static banner](banner.png) · [Open source](../../autolisp/commands/HPQSEL.lsp#L113) · [All visual guides](../)
 

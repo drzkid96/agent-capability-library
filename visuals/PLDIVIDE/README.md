@@ -4,7 +4,7 @@
 
 Replace a straight two-vertex polyline with the requested number of equal pieces.
 
-<a href="demo.gif"><img src="demo.gif" width="100%" alt="Animated walkthrough of PLDIVIDE showing the drawing or fixture and its command line."></a>
+<a href="demo.gif"><img src="demo.gif" width="100%" alt="Source-guided animated walkthrough of PLDIVIDE showing drafting interaction and resulting change."></a>
 
 [Open full-size GIF](demo.gif) · [Open static banner](banner.png) · [Open source](../../autolisp/commands/PLDIVIDE.lsp#L106) · [All visual guides](../)
 

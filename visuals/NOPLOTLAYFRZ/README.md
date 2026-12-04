@@ -4,7 +4,7 @@
 
 Use configured layer-name patterns to mark layers nonplottable and freeze the freeze group. The no-plot-only group keeps its freeze state.
 
-<a href="demo.gif"><img src="demo.gif" width="100%" alt="Animated walkthrough of NOPLOTLAYFRZ showing the drawing or fixture and its command line."></a>
+<a href="demo.gif"><img src="demo.gif" width="100%" alt="Source-guided animated walkthrough of NOPLOTLAYFRZ showing drafting interaction and resulting change."></a>
 
 [Open full-size GIF](demo.gif) · [Open static banner](banner.png) · [Open source](../../autolisp/commands/NOPLOTLAYFRZ.lsp#L181) · [All visual guides](../)
 

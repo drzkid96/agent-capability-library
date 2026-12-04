@@ -4,7 +4,7 @@
 
 Load EASYEDIT.lsp. This example runs DYNROTBLOCK. Create and insert a block, open it in BEDIT, issue BPARAMETER Rotation and BACTIONTOOL Rotate for the selected geometry, then save and close the definition. Test the resulting grip in the target AutoCAD version.
 
-<a href="demo.gif"><img src="demo.gif" width="100%" alt="Animated walkthrough of EASYEDIT showing the drawing or fixture and its command line."></a>
+<a href="demo.gif"><img src="demo.gif" width="100%" alt="Source-guided animated walkthrough of EASYEDIT showing drafting interaction and resulting change."></a>
 
 [Open full-size GIF](demo.gif) · [Open static banner](banner.png) · [Open source](../../autolisp/suites/EASYEDIT.lsp) · [All visual guides](../)
 

@@ -4,7 +4,7 @@
 
 Explode selected blocks recursively, remove outline curves and change supported hatches to solid fills.
 
-<a href="demo.gif"><img src="demo.gif" width="100%" alt="Animated walkthrough of BLKXP showing the drawing or fixture and its command line."></a>
+<a href="demo.gif"><img src="demo.gif" width="100%" alt="Source-guided animated walkthrough of BLKXP showing drafting interaction and resulting change."></a>
 
 [Open full-size GIF](demo.gif) · [Open static banner](banner.png) · [Open source](../../autolisp/commands/BLKXP.lsp#L215) · [All visual guides](../)
 

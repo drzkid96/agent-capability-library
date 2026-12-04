@@ -4,7 +4,7 @@
 
 Select those four geometry types across the drawing, ignoring preselection.
 
-<a href="demo.gif"><img src="demo.gif" width="100%" alt="Animated walkthrough of GEOQSELA showing the drawing or fixture and its command line."></a>
+<a href="demo.gif"><img src="demo.gif" width="100%" alt="Source-guided animated walkthrough of GEOQSELA showing drafting interaction and resulting change."></a>
 
 [Open full-size GIF](demo.gif) · [Open static banner](banner.png) · [Open source](../../autolisp/commands/GEOQSELA.lsp#L26) · [All visual guides](../)
 

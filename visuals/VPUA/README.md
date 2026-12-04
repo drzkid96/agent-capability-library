@@ -4,7 +4,7 @@
 
 Unlock floating viewports across the drawing and report the results. The helper skips the layout viewport with ID 1.
 
-<a href="demo.gif"><img src="demo.gif" width="100%" alt="Animated walkthrough of VPUA showing the drawing or fixture and its command line."></a>
+<a href="demo.gif"><img src="demo.gif" width="100%" alt="Source-guided animated walkthrough of VPUA showing drafting interaction and resulting change."></a>
 
 [Open full-size GIF](demo.gif) · [Open static banner](banner.png) · [Open source](../../autolisp/commands/VPUA.lsp#L47) · [All visual guides](../)
 

@@ -4,7 +4,7 @@
 
 Assign a CTB or STB stylesheet to the layouts in the current drawing, including Model. Report assignments and refusals.
 
-<a href="demo.gif"><img src="demo.gif" width="100%" alt="Animated walkthrough of PSCTB showing the drawing or fixture and its command line."></a>
+<a href="demo.gif"><img src="demo.gif" width="100%" alt="Source-guided animated walkthrough of PSCTB showing drafting interaction and resulting change."></a>
 
 [Open full-size GIF](demo.gif) · [Open static banner](banner.png) · [Open source](../../autolisp/commands/PSCTB.lsp#L17) · [All visual guides](../)
 

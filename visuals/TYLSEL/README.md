@@ -4,7 +4,7 @@
 
 Select objects by type and layer together. Pick a seed object or choose the type and matching layers from lists.
 
-<a href="demo.gif"><img src="demo.gif" width="100%" alt="Animated walkthrough of TYLSEL showing the drawing or fixture and its command line."></a>
+<a href="demo.gif"><img src="demo.gif" width="100%" alt="Source-guided animated walkthrough of TYLSEL showing drafting interaction and resulting change."></a>
 
 [Open full-size GIF](demo.gif) · [Open static banner](banner.png) · [Open source](../../autolisp/commands/TYLSEL.lsp#L132) · [All visual guides](../)
 

@@ -4,7 +4,11 @@
 
 Place diagonal marks at configured spacing along a two-point baseline, optionally extending their ends to boundaries.
 
-<a href="demo.gif"><img src="demo.gif" width="100%" alt="Animated walkthrough of GORE showing the drawing or fixture and its command line."></a>
+## Before and after
+
+<a href="comparison.png"><img src="comparison.png" width="100%" alt="GORE: original drawing above, command result below"></a>
+
+<a href="demo.gif"><img src="demo.gif" width="100%" alt="Source-guided animated walkthrough of GORE showing drafting interaction and resulting change."></a>
 
 [Open full-size GIF](demo.gif) · [Open static banner](banner.png) · [Open source](../../autolisp/commands/GORE.lsp#L261) · [All visual guides](../)
 

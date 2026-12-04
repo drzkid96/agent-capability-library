@@ -4,7 +4,7 @@
 
 Restore source layer settings on inserted drawing xrefs. Save matching open sources with changes, set VISRETAIN to 0, reload, restore the previous VISRETAIN and regenerate.
 
-<a href="demo.gif"><img src="demo.gif" width="100%" alt="Animated walkthrough of XRESETLAYERS showing the drawing or fixture and its command line."></a>
+<a href="demo.gif"><img src="demo.gif" width="100%" alt="Source-guided animated walkthrough of XRESETLAYERS showing drafting interaction and resulting change."></a>
 
 [Open full-size GIF](demo.gif) · [Open static banner](banner.png) · [Open source](../../autolisp/commands/XRESETLAYERS.lsp#L44) · [All visual guides](../)
 

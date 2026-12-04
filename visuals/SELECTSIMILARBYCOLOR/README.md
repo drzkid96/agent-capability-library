@@ -4,7 +4,7 @@
 
 Pick an object with an explicit DXF group 62 value, including ByBlock, to select visible-layer matches. A ByLayer pick ends the command.
 
-<a href="demo.gif"><img src="demo.gif" width="100%" alt="Animated walkthrough of SELECTSIMILARBYCOLOR showing the drawing or fixture and its command line."></a>
+<a href="demo.gif"><img src="demo.gif" width="100%" alt="Source-guided animated walkthrough of SELECTSIMILARBYCOLOR showing drafting interaction and resulting change."></a>
 
 [Open full-size GIF](demo.gif) · [Open static banner](banner.png) · [Open source](../../autolisp/commands/SELECTSIMILARBYCOLOR.lsp#L32) · [All visual guides](../)
 

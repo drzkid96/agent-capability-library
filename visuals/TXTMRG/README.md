@@ -4,7 +4,7 @@
 
 Combine supported text and multileader content as lines of one new MTEXT object. Pick its insertion point or request rotation. Successful placement consumes the source objects.
 
-<a href="demo.gif"><img src="demo.gif" width="100%" alt="Animated walkthrough of TXTMRG showing the drawing or fixture and its command line."></a>
+<a href="demo.gif"><img src="demo.gif" width="100%" alt="Source-guided animated walkthrough of TXTMRG showing drafting interaction and resulting change."></a>
 
 [Open full-size GIF](demo.gif) · [Open static banner](banner.png) · [Open source](../../autolisp/commands/TXTMRG.lsp#L677) · [All visual guides](../)
 

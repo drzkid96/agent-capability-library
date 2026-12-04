@@ -4,7 +4,7 @@
 
 Join the selected open ends of two line or polyline objects with a semicircular cap in a replacement polyline.
 
-<a href="demo.gif"><img src="demo.gif" width="100%" alt="Animated walkthrough of RNDCAP showing the drawing or fixture and its command line."></a>
+<a href="demo.gif"><img src="demo.gif" width="100%" alt="Source-guided animated walkthrough of RNDCAP showing drafting interaction and resulting change."></a>
 
 [Open full-size GIF](demo.gif) · [Open static banner](banner.png) · [Open source](../../autolisp/commands/RNDCAP.lsp#L147) · [All visual guides](../)
 

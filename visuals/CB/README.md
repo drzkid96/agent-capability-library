@@ -4,7 +4,7 @@
 
 Copy a selected block reference with a separately named definition, so the copy can be edited independently.
 
-<a href="demo.gif"><img src="demo.gif" width="100%" alt="Animated walkthrough of CB showing the drawing or fixture and its command line."></a>
+<a href="demo.gif"><img src="demo.gif" width="100%" alt="Source-guided animated walkthrough of CB showing drafting interaction and resulting change."></a>
 
 [Open full-size GIF](demo.gif) · [Open static banner](banner.png) · [Open source](../../autolisp/commands/CB.lsp#L133) · [All visual guides](../)
 

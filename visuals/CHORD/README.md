@@ -4,7 +4,7 @@
 
 Replace each eligible open polyline with a straight polyline joining its original endpoints.
 
-<a href="demo.gif"><img src="demo.gif" width="100%" alt="Animated walkthrough of CHORD showing the drawing or fixture and its command line."></a>
+<a href="demo.gif"><img src="demo.gif" width="100%" alt="Source-guided animated walkthrough of CHORD showing drafting interaction and resulting change."></a>
 
 [Open full-size GIF](demo.gif) · [Open static banner](banner.png) · [Open source](../../autolisp/commands/CHORD.lsp#L17) · [All visual guides](../)
 

@@ -4,7 +4,7 @@
 
 Preview and confirm find/replace or removal in selected layer names before renaming them.
 
-<a href="demo.gif"><img src="demo.gif" width="100%" alt="Animated walkthrough of FLAYRENAME showing the drawing or fixture and its command line."></a>
+<a href="demo.gif"><img src="demo.gif" width="100%" alt="Source-guided animated walkthrough of FLAYRENAME showing drafting interaction and resulting change."></a>
 
 [Open full-size GIF](demo.gif) · [Open static banner](banner.png) · [Open source](../../autolisp/commands/FLAYRENAME.lsp#L251) · [All visual guides](../)
 

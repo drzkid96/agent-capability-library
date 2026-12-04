@@ -4,7 +4,7 @@
 
 Replace selected lightweight polylines with individual polyline segments at each vertex, carrying the segment bulges.
 
-<a href="demo.gif"><img src="demo.gif" width="100%" alt="Animated walkthrough of PLSPLIT showing the drawing or fixture and its command line."></a>
+<a href="demo.gif"><img src="demo.gif" width="100%" alt="Source-guided animated walkthrough of PLSPLIT showing drafting interaction and resulting change."></a>
 
 [Open full-size GIF](demo.gif) · [Open static banner](banner.png) · [Open source](../../autolisp/commands/PLSPLIT.lsp#L260) · [All visual guides](../)
 

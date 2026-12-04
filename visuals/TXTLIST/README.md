@@ -4,7 +4,7 @@
 
 Print the text and layer of selected TEXT, MTEXT and multileaders in the CAD console.
 
-<a href="demo.gif"><img src="demo.gif" width="100%" alt="Animated walkthrough of TXTLIST showing the drawing or fixture and its command line."></a>
+<a href="demo.gif"><img src="demo.gif" width="100%" alt="Source-guided animated walkthrough of TXTLIST showing drafting interaction and resulting change."></a>
 
 [Open full-size GIF](demo.gif) · [Open static banner](banner.png) · [Open source](../../autolisp/commands/TXTLIST.lsp#L111) · [All visual guides](../)
 

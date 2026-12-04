@@ -4,7 +4,7 @@
 
 Split lightweight polylines at vertices meeting the tight-corner threshold of 91 degrees or less.
 
-<a href="demo.gif"><img src="demo.gif" width="100%" alt="Animated walkthrough of BAC showing the drawing or fixture and its command line."></a>
+<a href="demo.gif"><img src="demo.gif" width="100%" alt="Source-guided animated walkthrough of BAC showing drafting interaction and resulting change."></a>
 
 [Open full-size GIF](demo.gif) · [Open static banner](banner.png) · [Open source](../../autolisp/commands/BAC.lsp#L451) · [All visual guides](../)
 

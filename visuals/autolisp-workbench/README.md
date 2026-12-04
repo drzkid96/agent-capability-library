@@ -4,7 +4,7 @@
 
 Check the source, assemble the manifest and match the revision banner at APPLOAD.
 
-<a href="../../capabilities/autolisp-workbench/media/walkthrough.gif"><img src="../../capabilities/autolisp-workbench/media/walkthrough.gif" width="100%" alt="Animated walkthrough of Verify an AutoLISP build showing the drawing or fixture and its command line."></a>
+<a href="../../capabilities/autolisp-workbench/media/walkthrough.gif"><img src="../../capabilities/autolisp-workbench/media/walkthrough.gif" width="100%" alt="Source-guided animated walkthrough of Verify an AutoLISP build showing drafting interaction and resulting change."></a>
 
 [Open full-size GIF](../../capabilities/autolisp-workbench/media/walkthrough.gif) · [Open static banner](../../capabilities/autolisp-workbench/media/header.png) · [Open source](../../capabilities/autolisp-workbench/README.md) · [All visual guides](../)
 

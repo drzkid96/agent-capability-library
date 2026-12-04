@@ -4,7 +4,7 @@
 
 Select objects across eligible visible, selectable layers without choosing individual layers.
 
-<a href="demo.gif"><img src="demo.gif" width="100%" alt="Animated walkthrough of LQSELA showing the drawing or fixture and its command line."></a>
+<a href="demo.gif"><img src="demo.gif" width="100%" alt="Source-guided animated walkthrough of LQSELA showing drafting interaction and resulting change."></a>
 
 [Open full-size GIF](demo.gif) · [Open static banner](banner.png) · [Open source](../../autolisp/commands/LQSELA.lsp#L60) · [All visual guides](../)
 

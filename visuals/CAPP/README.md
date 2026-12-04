@@ -4,7 +4,7 @@
 
 Append readable content from a source object to a target and remove the source after the write.
 
-<a href="demo.gif"><img src="demo.gif" width="100%" alt="Animated walkthrough of CAPP showing the drawing or fixture and its command line."></a>
+<a href="demo.gif"><img src="demo.gif" width="100%" alt="Source-guided animated walkthrough of CAPP showing drafting interaction and resulting change."></a>
 
 [Open full-size GIF](demo.gif) · [Open static banner](banner.png) · [Open source](../../autolisp/commands/CAPP.lsp#L176) · [All visual guides](../)
 

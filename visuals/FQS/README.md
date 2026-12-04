@@ -4,7 +4,7 @@
 
 Find annotation and text-bearing blocks by wildcard and zoom to the matches. A plain search term uses contains matching.
 
-<a href="demo.gif"><img src="demo.gif" width="100%" alt="Animated walkthrough of FQS showing the drawing or fixture and its command line."></a>
+<a href="demo.gif"><img src="demo.gif" width="100%" alt="Source-guided animated walkthrough of FQS showing drafting interaction and resulting change."></a>
 
 [Open full-size GIF](demo.gif) · [Open static banner](banner.png) · [Open source](../../autolisp/commands/FQS.lsp#L243) · [All visual guides](../)
 
