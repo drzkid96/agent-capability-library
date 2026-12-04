@@ -4,7 +4,7 @@
 
 Place perpendicular lines at configured offsets from picked baseline points, with optional point markers.
 
-<a href="demo.gif"><img src="demo.gif" width="100%" alt="Animated walkthrough of GDL showing the drawing or fixture and its command line."></a>
+<a href="demo.gif"><img src="demo.gif" width="100%" alt="Source-guided animated walkthrough of GDL showing drafting interaction and resulting change."></a>
 
 [Open full-size GIF](demo.gif) · [Open static banner](banner.png) · [Open source](../../autolisp/commands/GDL.lsp#L246) · [All visual guides](../)
 

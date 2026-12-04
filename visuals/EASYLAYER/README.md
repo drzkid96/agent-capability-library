@@ -4,7 +4,7 @@
 
 Load EASYLAYER.lsp. This example runs FLAYRENAME. Preview and confirm find/replace or removal in selected layer names before renaming them.
 
-<a href="demo.gif"><img src="demo.gif" width="100%" alt="Animated walkthrough of EASYLAYER showing the drawing or fixture and its command line."></a>
+<a href="demo.gif"><img src="demo.gif" width="100%" alt="Source-guided animated walkthrough of EASYLAYER showing drafting interaction and resulting change."></a>
 
 [Open full-size GIF](demo.gif) · [Open static banner](banner.png) · [Open source](../../autolisp/suites/EASYLAYER.lsp) · [All visual guides](../)
 

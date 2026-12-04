@@ -4,7 +4,7 @@
 
 Thaw the chosen layers using the layer command.
 
-<a href="demo.gif"><img src="demo.gif" width="100%" alt="Animated walkthrough of FLAYTHAW showing the drawing or fixture and its command line."></a>
+<a href="demo.gif"><img src="demo.gif" width="100%" alt="Source-guided animated walkthrough of FLAYTHAW showing drafting interaction and resulting change."></a>
 
 [Open full-size GIF](demo.gif) · [Open static banner](banner.png) · [Open source](../../autolisp/commands/FLAYTHAW.lsp#L265) · [All visual guides](../)
 

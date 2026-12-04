@@ -4,7 +4,7 @@
 
 Load EASYSELECT.lsp. This example runs BQSEL. Match inserted blocks by effective name using a preselected example or names picked from a frequency list.
 
-<a href="demo.gif"><img src="demo.gif" width="100%" alt="Animated walkthrough of EASYSELECT showing the drawing or fixture and its command line."></a>
+<a href="demo.gif"><img src="demo.gif" width="100%" alt="Source-guided animated walkthrough of EASYSELECT showing drafting interaction and resulting change."></a>
 
 [Open full-size GIF](demo.gif) · [Open static banner](banner.png) · [Open source](../../autolisp/suites/EASYSELECT.lsp) · [All visual guides](../)
 

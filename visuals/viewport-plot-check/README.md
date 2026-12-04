@@ -4,7 +4,7 @@
 
 Compare the stored paper-to-model scale factor with the expected value and inspect the lock state.
 
-<a href="../../capabilities/viewport-plot-check/media/walkthrough.gif"><img src="../../capabilities/viewport-plot-check/media/walkthrough.gif" width="100%" alt="Animated walkthrough of Backcheck sheet viewports showing the drawing or fixture and its command line."></a>
+<a href="../../capabilities/viewport-plot-check/media/walkthrough.gif"><img src="../../capabilities/viewport-plot-check/media/walkthrough.gif" width="100%" alt="Source-guided animated walkthrough of Backcheck sheet viewports showing drafting interaction and resulting change."></a>
 
 [Open full-size GIF](../../capabilities/viewport-plot-check/media/walkthrough.gif) · [Open static banner](../../capabilities/viewport-plot-check/media/header.png) · [Open source](../../capabilities/viewport-plot-check/README.md) · [All visual guides](../)
 

@@ -4,7 +4,7 @@
 
 Build an eight-unit seed and compare a synthetic 90-degree witness. Native action binding is a separate CAD step.
 
-<a href="../../capabilities/dynamic-grip-lab/media/walkthrough.gif"><img src="../../capabilities/dynamic-grip-lab/media/walkthrough.gif" width="100%" alt="Animated walkthrough of Measure a rotation grip showing the drawing or fixture and its command line."></a>
+<a href="../../capabilities/dynamic-grip-lab/media/walkthrough.gif"><img src="../../capabilities/dynamic-grip-lab/media/walkthrough.gif" width="100%" alt="Source-guided animated walkthrough of Measure a rotation grip showing drafting interaction and resulting change."></a>
 
 [Open full-size GIF](../../capabilities/dynamic-grip-lab/media/walkthrough.gif) · [Open static banner](../../capabilities/dynamic-grip-lab/media/header.png) · [Open source](../../capabilities/dynamic-grip-lab/README.md) · [All visual guides](../)
 

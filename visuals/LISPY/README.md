@@ -4,7 +4,7 @@
 
 Scan the configured folder and optional subfolders for recently modified .lsp files. Load matching files newest first and report successes and failures. LISPYCFG controls the time window, filters and optional QSAVE.
 
-<a href="demo.gif"><img src="demo.gif" width="100%" alt="Animated walkthrough of LISPY showing the drawing or fixture and its command line."></a>
+<a href="demo.gif"><img src="demo.gif" width="100%" alt="Source-guided animated walkthrough of LISPY showing drafting interaction and resulting change."></a>
 
 [Open full-size GIF](demo.gif) · [Open static banner](banner.png) · [Open source](../../autolisp/commands/LISPY.lsp#L243) · [All visual guides](../)
 

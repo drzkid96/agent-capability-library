@@ -4,7 +4,7 @@
 
 Group connected endpoints and join each chain of eligible lines, arcs and polylines using PEDIT.
 
-<a href="demo.gif"><img src="demo.gif" width="100%" alt="Animated walkthrough of MPJ showing the drawing or fixture and its command line."></a>
+<a href="demo.gif"><img src="demo.gif" width="100%" alt="Source-guided animated walkthrough of MPJ showing drafting interaction and resulting change."></a>
 
 [Open full-size GIF](demo.gif) · [Open static banner](banner.png) · [Open source](../../autolisp/commands/MPJ.lsp#L192) · [All visual guides](../)
 

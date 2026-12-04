@@ -4,7 +4,7 @@
 
 Draw a rectangular boundary from the selection extents and the requested outward offset.
 
-<a href="demo.gif"><img src="demo.gif" width="100%" alt="Animated walkthrough of BOXBOUND showing the drawing or fixture and its command line."></a>
+<a href="demo.gif"><img src="demo.gif" width="100%" alt="Source-guided animated walkthrough of BOXBOUND showing drafting interaction and resulting change."></a>
 
 [Open full-size GIF](demo.gif) · [Open static banner](banner.png) · [Open source](../../autolisp/commands/BOXBOUND.lsp#L222) · [All visual guides](../)
 

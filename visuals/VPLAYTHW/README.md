@@ -4,7 +4,7 @@
 
 Pass the chosen layers to VPLAYER Thaw with the All viewports option.
 
-<a href="demo.gif"><img src="demo.gif" width="100%" alt="Animated walkthrough of VPLAYTHW showing the drawing or fixture and its command line."></a>
+<a href="demo.gif"><img src="demo.gif" width="100%" alt="Source-guided animated walkthrough of VPLAYTHW showing drafting interaction and resulting change."></a>
 
 [Open full-size GIF](demo.gif) · [Open static banner](banner.png) · [Open source](../../autolisp/commands/VPLAYTHW.lsp#L232) · [All visual guides](../)
 

@@ -4,7 +4,7 @@
 
 Set the color of entities in the picked block definition to ByBlock and regenerate the drawing. Other references to that definition can change appearance.
 
-<a href="demo.gif"><img src="demo.gif" width="100%" alt="Animated walkthrough of COLBBB showing the drawing or fixture and its command line."></a>
+<a href="demo.gif"><img src="demo.gif" width="100%" alt="Source-guided animated walkthrough of COLBBB showing drafting interaction and resulting change."></a>
 
 [Open full-size GIF](demo.gif) · [Open static banner](banner.png) · [Open source](../../autolisp/commands/COLBBB.lsp#L16) · [All visual guides](../)
 

@@ -4,7 +4,7 @@
 
 A hidden pushbutton goes to the field crew. Only a separately positioned, visible asset gets a GIS candidate.
 
-<a href="../../capabilities/asset-placement-review/media/walkthrough.gif"><img src="../../capabilities/asset-placement-review/media/walkthrough.gif" width="100%" alt="Animated walkthrough of From imagery to a field ticket showing the drawing or fixture and its command line."></a>
+<a href="../../capabilities/asset-placement-review/media/walkthrough.gif"><img src="../../capabilities/asset-placement-review/media/walkthrough.gif" width="100%" alt="Source-guided animated walkthrough of From imagery to a field ticket showing drafting interaction and resulting change."></a>
 
 [Open full-size GIF](../../capabilities/asset-placement-review/media/walkthrough.gif) · [Open static banner](../../capabilities/asset-placement-review/media/header.png) · [Open source](../../capabilities/asset-placement-review/README.md) · [All visual guides](../)
 

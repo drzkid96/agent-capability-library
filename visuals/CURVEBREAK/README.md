@@ -4,7 +4,7 @@
 
 Split lightweight polylines where straight and curved runs meet.
 
-<a href="demo.gif"><img src="demo.gif" width="100%" alt="Animated walkthrough of CURVEBREAK showing the drawing or fixture and its command line."></a>
+<a href="demo.gif"><img src="demo.gif" width="100%" alt="Source-guided animated walkthrough of CURVEBREAK showing drafting interaction and resulting change."></a>
 
 [Open full-size GIF](demo.gif) · [Open static banner](banner.png) · [Open source](../../autolisp/commands/CURVEBREAK.lsp#L284) · [All visual guides](../)
 

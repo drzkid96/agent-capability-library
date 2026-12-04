@@ -4,7 +4,7 @@
 
 Select those four annotation types drawing-wide, ignoring preselection.
 
-<a href="demo.gif"><img src="demo.gif" width="100%" alt="Animated walkthrough of ANNOSELA showing the drawing or fixture and its command line."></a>
+<a href="demo.gif"><img src="demo.gif" width="100%" alt="Source-guided animated walkthrough of ANNOSELA showing drafting interaction and resulting change."></a>
 
 [Open full-size GIF](demo.gif) · [Open static banner](banner.png) · [Open source](../../autolisp/commands/ANNOSELA.lsp#L17) · [All visual guides](../)
 

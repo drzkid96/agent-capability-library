@@ -4,7 +4,11 @@
 
 Pick one TEXT or MTEXT object, then a LINE or a segment of a lightweight polyline. Rotate the text to that direction.
 
-<a href="demo.gif"><img src="demo.gif" width="100%" alt="Animated walkthrough of RTAX showing the drawing or fixture and its command line."></a>
+## Before and after
+
+<a href="comparison.png"><img src="comparison.png" width="100%" alt="RTAX: original drawing above, command result below"></a>
+
+<a href="demo.gif"><img src="demo.gif" width="100%" alt="Source-guided animated walkthrough of RTAX showing drafting interaction and resulting change."></a>
 
 [Open full-size GIF](demo.gif) · [Open static banner](banner.png) · [Open source](../../autolisp/commands/RTAX.lsp#L106) · [All visual guides](../)
 

@@ -4,7 +4,7 @@
 
 Combine multiple block references into a new named block. Choose Copy to retain the originals or Replace to consume them.
 
-<a href="demo.gif"><img src="demo.gif" width="100%" alt="Animated walkthrough of BLKMRG showing the drawing or fixture and its command line."></a>
+<a href="demo.gif"><img src="demo.gif" width="100%" alt="Source-guided animated walkthrough of BLKMRG showing drafting interaction and resulting change."></a>
 
 [Open full-size GIF](demo.gif) · [Open static banner](banner.png) · [Open source](../../autolisp/commands/BLKMRG.lsp#L28) · [All visual guides](../)
 

@@ -4,7 +4,7 @@
 
 Move a selection between two picked points, then rotate it by reference about the destination.
 
-<a href="demo.gif"><img src="demo.gif" width="100%" alt="Animated walkthrough of MRROT showing the drawing or fixture and its command line."></a>
+<a href="demo.gif"><img src="demo.gif" width="100%" alt="Source-guided animated walkthrough of MRROT showing drafting interaction and resulting change."></a>
 
 [Open full-size GIF](demo.gif) · [Open static banner](banner.png) · [Open source](../../autolisp/commands/MRROT.lsp#L17) · [All visual guides](../)
 

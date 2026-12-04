@@ -4,7 +4,7 @@
 
 Select ARC entities drawing-wide, ignoring preselection.
 
-<a href="demo.gif"><img src="demo.gif" width="100%" alt="Animated walkthrough of ARCQSELA showing the drawing or fixture and its command line."></a>
+<a href="demo.gif"><img src="demo.gif" width="100%" alt="Source-guided animated walkthrough of ARCQSELA showing drafting interaction and resulting change."></a>
 
 [Open full-size GIF](demo.gif) · [Open static banner](banner.png) · [Open source](../../autolisp/commands/ARCQSELA.lsp#L26) · [All visual guides](../)
 

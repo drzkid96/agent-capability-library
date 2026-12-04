@@ -4,7 +4,7 @@
 
 Convert selected lines and arcs individually into polylines with PEDIT.
 
-<a href="demo.gif"><img src="demo.gif" width="100%" alt="Animated walkthrough of MPM showing the drawing or fixture and its command line."></a>
+<a href="demo.gif"><img src="demo.gif" width="100%" alt="Source-guided animated walkthrough of MPM showing drafting interaction and resulting change."></a>
 
 [Open full-size GIF](demo.gif) · [Open static banner](banner.png) · [Open source](../../autolisp/commands/MPM.lsp#L25) · [All visual guides](../)
 

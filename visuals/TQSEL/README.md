@@ -4,7 +4,7 @@
 
 Select TEXT and MTEXT from a preselection or a drawing search, with a model-only or all-spaces choice.
 
-<a href="demo.gif"><img src="demo.gif" width="100%" alt="Animated walkthrough of TQSEL showing the drawing or fixture and its command line."></a>
+<a href="demo.gif"><img src="demo.gif" width="100%" alt="Source-guided animated walkthrough of TQSEL showing drafting interaction and resulting change."></a>
 
 [Open full-size GIF](demo.gif) · [Open static banner](banner.png) · [Open source](../../autolisp/commands/TQSEL.lsp#L44) · [All visual guides](../)
 

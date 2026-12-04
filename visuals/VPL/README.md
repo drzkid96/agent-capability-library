@@ -4,7 +4,7 @@
 
 Pick one floating viewport to set its DisplayLocked property to true.
 
-<a href="demo.gif"><img src="demo.gif" width="100%" alt="Animated walkthrough of VPL showing the drawing or fixture and its command line."></a>
+<a href="demo.gif"><img src="demo.gif" width="100%" alt="Source-guided animated walkthrough of VPL showing drafting interaction and resulting change."></a>
 
 [Open full-size GIF](demo.gif) · [Open static banner](banner.png) · [Open source](../../autolisp/commands/VPL.lsp#L52) · [All visual guides](../)
 

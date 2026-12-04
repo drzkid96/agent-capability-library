@@ -4,7 +4,7 @@
 
 Find intersections among selected supported curves and break them at the intersection points.
 
-<a href="demo.gif"><img src="demo.gif" width="100%" alt="Animated walkthrough of BRKALL showing the drawing or fixture and its command line."></a>
+<a href="demo.gif"><img src="demo.gif" width="100%" alt="Source-guided animated walkthrough of BRKALL showing drafting interaction and resulting change."></a>
 
 [Open full-size GIF](demo.gif) · [Open static banner](banner.png) · [Open source](../../autolisp/commands/BRKALL.lsp#L85) · [All visual guides](../)
 

@@ -4,7 +4,7 @@
 
 Recalculate the width of selected MTEXT boxes from their contents. For masked text the helper also applies the configured mask offset.
 
-<a href="demo.gif"><img src="demo.gif" width="100%" alt="Animated walkthrough of MTFIT showing the drawing or fixture and its command line."></a>
+<a href="demo.gif"><img src="demo.gif" width="100%" alt="Source-guided animated walkthrough of MTFIT showing drafting interaction and resulting change."></a>
 
 [Open full-size GIF](demo.gif) · [Open static banner](banner.png) · [Open source](../../autolisp/commands/MTFIT.lsp#L202) · [All visual guides](../)
 

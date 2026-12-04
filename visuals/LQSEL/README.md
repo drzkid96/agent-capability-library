@@ -4,7 +4,7 @@
 
 Select objects on the layers represented by a preselection or chosen from a layer list. Optionally zoom to the result.
 
-<a href="demo.gif"><img src="demo.gif" width="100%" alt="Animated walkthrough of LQSEL showing the drawing or fixture and its command line."></a>
+<a href="demo.gif"><img src="demo.gif" width="100%" alt="Source-guided animated walkthrough of LQSEL showing drafting interaction and resulting change."></a>
 
 [Open full-size GIF](demo.gif) · [Open static banner](banner.png) · [Open source](../../autolisp/commands/LQSEL.lsp#L167) · [All visual guides](../)
 

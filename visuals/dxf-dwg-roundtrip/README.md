@@ -4,7 +4,7 @@
 
 The five-entity fixture matches at R2000. At R2018 the named block loses its allow-explode flag. Keep the packet for review.
 
-<a href="../../capabilities/dxf-dwg-roundtrip/media/walkthrough.gif"><img src="../../capabilities/dxf-dwg-roundtrip/media/walkthrough.gif" width="100%" alt="Animated walkthrough of Check a binary DWG showing the drawing or fixture and its command line."></a>
+<a href="../../capabilities/dxf-dwg-roundtrip/media/walkthrough.gif"><img src="../../capabilities/dxf-dwg-roundtrip/media/walkthrough.gif" width="100%" alt="Source-guided animated walkthrough of Check a binary DWG showing drafting interaction and resulting change."></a>
 
 [Open full-size GIF](../../capabilities/dxf-dwg-roundtrip/media/walkthrough.gif) · [Open static banner](../../capabilities/dxf-dwg-roundtrip/media/header.png) · [Open source](../../capabilities/dxf-dwg-roundtrip/README.md) · [All visual guides](../)
 

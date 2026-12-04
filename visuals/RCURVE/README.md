@@ -4,7 +4,11 @@
 
 Pick start and end points. Use the current UCS X direction for the entry tangent, calculate two equal-radius arcs and attempt a PEDIT join. Check the join message and resulting entity.
 
-<a href="demo.gif"><img src="demo.gif" width="100%" alt="Animated walkthrough of RCURVE showing the drawing or fixture and its command line."></a>
+## Before and after
+
+<a href="comparison.png"><img src="comparison.png" width="100%" alt="RCURVE: original drawing above, command result below"></a>
+
+<a href="demo.gif"><img src="demo.gif" width="100%" alt="Source-guided animated walkthrough of RCURVE showing drafting interaction and resulting change."></a>
 
 [Open full-size GIF](demo.gif) · [Open static banner](banner.png) · [Open source](../../autolisp/commands/RCURVE.lsp#L17) · [All visual guides](../)
 

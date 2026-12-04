@@ -4,7 +4,7 @@
 
 Return to World UCS and its plan view, then zoom back to the saved center and height.
 
-<a href="demo.gif"><img src="demo.gif" width="100%" alt="Animated walkthrough of CWORLD showing the drawing or fixture and its command line."></a>
+<a href="demo.gif"><img src="demo.gif" width="100%" alt="Source-guided animated walkthrough of CWORLD showing drafting interaction and resulting change."></a>
 
 [Open full-size GIF](demo.gif) · [Open static banner](banner.png) · [Open source](../../autolisp/commands/CWORLD.lsp#L24) · [All visual guides](../)
 

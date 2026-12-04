@@ -4,7 +4,7 @@
 
 Bring qualifying objects to the front with DRAWORDER. Use a selection or All with the D2BCFG filters.
 
-<a href="demo.gif"><img src="demo.gif" width="100%" alt="Animated walkthrough of D2F showing the drawing or fixture and its command line."></a>
+<a href="demo.gif"><img src="demo.gif" width="100%" alt="Source-guided animated walkthrough of D2F showing drafting interaction and resulting change."></a>
 
 [Open full-size GIF](demo.gif) · [Open static banner](banner.png) · [Open source](../../autolisp/commands/D2F.lsp#L99) · [All visual guides](../)
 

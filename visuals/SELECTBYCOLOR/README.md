@@ -4,7 +4,7 @@
 
 Select objects on visible layers by indexed color 1–254. NONBYLAYER finds explicit group 62 overrides, including ByBlock.
 
-<a href="demo.gif"><img src="demo.gif" width="100%" alt="Animated walkthrough of SELECTBYCOLOR showing the drawing or fixture and its command line."></a>
+<a href="demo.gif"><img src="demo.gif" width="100%" alt="Source-guided animated walkthrough of SELECTBYCOLOR showing drafting interaction and resulting change."></a>
 
 [Open full-size GIF](demo.gif) · [Open static banner](banner.png) · [Open source](../../autolisp/commands/SELECTBYCOLOR.lsp#L45) · [All visual guides](../)
 

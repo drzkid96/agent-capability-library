@@ -4,7 +4,7 @@
 
 Select annotation, attribute definitions and attributed inserts whose text matches the supplied wildcard pattern.
 
-<a href="demo.gif"><img src="demo.gif" width="100%" alt="Animated walkthrough of FINDSEL showing the drawing or fixture and its command line."></a>
+<a href="demo.gif"><img src="demo.gif" width="100%" alt="Source-guided animated walkthrough of FINDSEL showing drafting interaction and resulting change."></a>
 
 [Open full-size GIF](demo.gif) · [Open static banner](banner.png) · [Open source](../../autolisp/commands/FINDSEL.lsp#L171) · [All visual guides](../)
 

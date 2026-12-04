@@ -4,7 +4,7 @@
 
 Scan the extracted delivery. Distinguish the resolved grid, missing surface and ambiguous base overlay.
 
-<a href="../../capabilities/xref-handoff/media/walkthrough.gif"><img src="../../capabilities/xref-handoff/media/walkthrough.gif" width="100%" alt="Animated walkthrough of Find the missing drawing showing the drawing or fixture and its command line."></a>
+<a href="../../capabilities/xref-handoff/media/walkthrough.gif"><img src="../../capabilities/xref-handoff/media/walkthrough.gif" width="100%" alt="Source-guided animated walkthrough of Find the missing drawing showing drafting interaction and resulting change."></a>
 
 [Open full-size GIF](../../capabilities/xref-handoff/media/walkthrough.gif) · [Open static banner](../../capabilities/xref-handoff/media/header.png) · [Open source](../../capabilities/xref-handoff/README.md) · [All visual guides](../)
 

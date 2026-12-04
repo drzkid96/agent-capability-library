@@ -4,7 +4,7 @@
 
 Enter taper-dimension mode directly. The ratio threshold determines whether the command applies a taper text override.
 
-<a href="demo.gif"><img src="demo.gif" width="100%" alt="Animated walkthrough of DTAPER showing the drawing or fixture and its command line."></a>
+<a href="demo.gif"><img src="demo.gif" width="100%" alt="Source-guided animated walkthrough of DTAPER showing drafting interaction and resulting change."></a>
 
 [Open full-size GIF](demo.gif) · [Open static banner](banner.png) · [Open source](../../autolisp/commands/DTAPER.lsp#L62) · [All visual guides](../)
 

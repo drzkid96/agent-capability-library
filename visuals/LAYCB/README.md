@@ -4,7 +4,7 @@
 
 Copy objects on chosen layers to the clipboard using COPYBASE at the drawing origin. Paste into a second drawing with the same base point.
 
-<a href="demo.gif"><img src="demo.gif" width="100%" alt="Animated walkthrough of LAYCB showing the drawing or fixture and its command line."></a>
+<a href="demo.gif"><img src="demo.gif" width="100%" alt="Source-guided animated walkthrough of LAYCB showing drafting interaction and resulting change."></a>
 
 [Open full-size GIF](demo.gif) · [Open static banner](banner.png) · [Open source](../../autolisp/commands/LAYCB.lsp#L141) · [All visual guides](../)
 

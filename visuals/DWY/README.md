@@ -4,7 +4,7 @@
 
 Find eligible pairs of parallel edge lines by direction and spacing, then draw an X between opposing corners.
 
-<a href="demo.gif"><img src="demo.gif" width="100%" alt="Animated walkthrough of DWY showing the drawing or fixture and its command line."></a>
+<a href="demo.gif"><img src="demo.gif" width="100%" alt="Source-guided animated walkthrough of DWY showing drafting interaction and resulting change."></a>
 
 [Open full-size GIF](demo.gif) · [Open static banner](banner.png) · [Open source](../../autolisp/commands/DWY.lsp#L102) · [All visual guides](../)
 

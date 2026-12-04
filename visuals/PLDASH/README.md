@@ -4,7 +4,7 @@
 
 Replace a selected polyline with separate dash geometry using the configured dash and gap lengths centered along the run.
 
-<a href="demo.gif"><img src="demo.gif" width="100%" alt="Animated walkthrough of PLDASH showing the drawing or fixture and its command line."></a>
+<a href="demo.gif"><img src="demo.gif" width="100%" alt="Source-guided animated walkthrough of PLDASH showing drafting interaction and resulting change."></a>
 
 [Open full-size GIF](demo.gif) · [Open static banner](banner.png) · [Open source](../../autolisp/commands/PLDASH.lsp#L98) · [All visual guides](../)
 

@@ -4,7 +4,7 @@
 
 Pass the chosen layers to VPLAYER Freeze with the All viewports option.
 
-<a href="demo.gif"><img src="demo.gif" width="100%" alt="Animated walkthrough of VPLAYFRZ showing the drawing or fixture and its command line."></a>
+<a href="demo.gif"><img src="demo.gif" width="100%" alt="Source-guided animated walkthrough of VPLAYFRZ showing drafting interaction and resulting change."></a>
 
 [Open full-size GIF](demo.gif) · [Open static banner](banner.png) · [Open source](../../autolisp/commands/VPLAYFRZ.lsp#L270) · [All visual guides](../)
 

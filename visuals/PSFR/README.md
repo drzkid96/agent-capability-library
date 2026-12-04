@@ -4,7 +4,7 @@
 
 Search and replace TEXT and MTEXT on paper layouts across open drawings, then rescan. A wildcard match replaces the whole string. A literal search replaces matching substrings.
 
-<a href="demo.gif"><img src="demo.gif" width="100%" alt="Animated walkthrough of PSFR showing the drawing or fixture and its command line."></a>
+<a href="demo.gif"><img src="demo.gif" width="100%" alt="Source-guided animated walkthrough of PSFR showing drafting interaction and resulting change."></a>
 
 [Open full-size GIF](demo.gif) · [Open static banner](banner.png) · [Open source](../../autolisp/commands/PSFR.lsp#L153) · [All visual guides](../)
 

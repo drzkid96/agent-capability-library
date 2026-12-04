@@ -4,7 +4,7 @@
 
 Run the all-xref reload immediately. With SaveAll on it first attempts to save modified writable open drawings, including the active drawing. It reads each stored path and uses findfile to skip missing or unresolvable references.
 
-<a href="demo.gif"><img src="demo.gif" width="100%" alt="Animated walkthrough of XRLA showing the drawing or fixture and its command line."></a>
+<a href="demo.gif"><img src="demo.gif" width="100%" alt="Source-guided animated walkthrough of XRLA showing drafting interaction and resulting change."></a>
 
 [Open full-size GIF](demo.gif) · [Open static banner](banner.png) · [Open source](../../autolisp/commands/XRLA.lsp#L211) · [All visual guides](../)
 

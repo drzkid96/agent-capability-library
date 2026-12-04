@@ -4,7 +4,7 @@
 
 Combine text from up to three source objects in a new multileader. Place the callout before the command removes the picked text.
 
-<a href="demo.gif"><img src="demo.gif" width="100%" alt="Animated walkthrough of MTEXT2MLEADER showing the drawing or fixture and its command line."></a>
+<a href="demo.gif"><img src="demo.gif" width="100%" alt="Source-guided animated walkthrough of MTEXT2MLEADER showing drafting interaction and resulting change."></a>
 
 [Open full-size GIF](demo.gif) · [Open static banner](banner.png) · [Open source](../../autolisp/commands/MTEXT2MLEADER.lsp#L648) · [All visual guides](../)
 

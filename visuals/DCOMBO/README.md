@@ -4,7 +4,7 @@
 
 Place aligned dimensions on the side picked. The taper option evaluates the measured ratio for a text override. If its DIM-ARROW block exists, the command also inserts endpoint arrows.
 
-<a href="demo.gif"><img src="demo.gif" width="100%" alt="Animated walkthrough of DCOMBO showing the drawing or fixture and its command line."></a>
+<a href="demo.gif"><img src="demo.gif" width="100%" alt="Source-guided animated walkthrough of DCOMBO showing drafting interaction and resulting change."></a>
 
 [Open full-size GIF](demo.gif) · [Open static banner](banner.png) · [Open source](../../autolisp/commands/DCOMBO.lsp#L47) · [All visual guides](../)
 

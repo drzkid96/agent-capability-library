@@ -4,7 +4,7 @@
 
 Send qualifying objects to the back with DRAWORDER. Use a selection or All with the object-type and xref filters in D2BCFG.
 
-<a href="demo.gif"><img src="demo.gif" width="100%" alt="Animated walkthrough of D2B showing the drawing or fixture and its command line."></a>
+<a href="demo.gif"><img src="demo.gif" width="100%" alt="Source-guided animated walkthrough of D2B showing drafting interaction and resulting change."></a>
 
 [Open full-size GIF](demo.gif) · [Open static banner](banner.png) · [Open source](../../autolisp/commands/D2B.lsp#L100) · [All visual guides](../)
 

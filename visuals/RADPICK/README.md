@@ -4,7 +4,7 @@
 
 Place one radius label on a picked arc or curved polyline segment, bypassing the batch radius filters.
 
-<a href="demo.gif"><img src="demo.gif" width="100%" alt="Animated walkthrough of RADPICK showing the drawing or fixture and its command line."></a>
+<a href="demo.gif"><img src="demo.gif" width="100%" alt="Source-guided animated walkthrough of RADPICK showing drafting interaction and resulting change."></a>
 
 [Open full-size GIF](demo.gif) · [Open static banner](banner.png) · [Open source](../../autolisp/commands/RADPICK.lsp#L353) · [All visual guides](../)
 

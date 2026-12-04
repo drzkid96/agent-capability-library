@@ -4,7 +4,7 @@
 
 Scale an image, underlay or selected object from two reference picks and their known real distance.
 
-<a href="demo.gif"><img src="demo.gif" width="100%" alt="Animated walkthrough of IMGSC showing the drawing or fixture and its command line."></a>
+<a href="demo.gif"><img src="demo.gif" width="100%" alt="Source-guided animated walkthrough of IMGSC showing drafting interaction and resulting change."></a>
 
 [Open full-size GIF](demo.gif) · [Open static banner](banner.png) · [Open source](../../autolisp/commands/IMGSC.lsp#L135) · [All visual guides](../)
 

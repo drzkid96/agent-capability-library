@@ -4,7 +4,7 @@
 
 Join eligible polyline chains through sufficiently flat junctions using the 150-degree threshold.
 
-<a href="demo.gif"><img src="demo.gif" width="100%" alt="Animated walkthrough of MPJC showing the drawing or fixture and its command line."></a>
+<a href="demo.gif"><img src="demo.gif" width="100%" alt="Source-guided animated walkthrough of MPJC showing drafting interaction and resulting change."></a>
 
 [Open full-size GIF](demo.gif) · [Open static banner](banner.png) · [Open source](../../autolisp/commands/MPJC.lsp#L354) · [All visual guides](../)
 

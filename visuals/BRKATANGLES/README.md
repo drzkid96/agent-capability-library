@@ -4,7 +4,7 @@
 
 Split selected lightweight polylines at corners using an adjustable angle threshold, initially 150 degrees.
 
-<a href="demo.gif"><img src="demo.gif" width="100%" alt="Animated walkthrough of BRKATANGLES showing the drawing or fixture and its command line."></a>
+<a href="demo.gif"><img src="demo.gif" width="100%" alt="Source-guided animated walkthrough of BRKATANGLES showing drafting interaction and resulting change."></a>
 
 [Open full-size GIF](demo.gif) · [Open static banner](banner.png) · [Open source](../../autolisp/commands/BRKATANGLES.lsp#L486) · [All visual guides](../)
 

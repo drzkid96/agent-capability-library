@@ -4,7 +4,7 @@
 
 Select eligible dimensions drawing-wide without the measurement prompt.
 
-<a href="demo.gif"><img src="demo.gif" width="100%" alt="Animated walkthrough of DQSELA showing the drawing or fixture and its command line."></a>
+<a href="demo.gif"><img src="demo.gif" width="100%" alt="Source-guided animated walkthrough of DQSELA showing drafting interaction and resulting change."></a>
 
 [Open full-size GIF](demo.gif) · [Open static banner](banner.png) · [Open source](../../autolisp/commands/DQSELA.lsp#L44) · [All visual guides](../)
 

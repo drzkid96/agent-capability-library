@@ -4,7 +4,7 @@
 
 Split at vertices whose two adjacent distances exceed the configured threshold, initially 40 drawing units.
 
-<a href="demo.gif"><img src="demo.gif" width="100%" alt="Animated walkthrough of PLNSPLIT showing the drawing or fixture and its command line."></a>
+<a href="demo.gif"><img src="demo.gif" width="100%" alt="Source-guided animated walkthrough of PLNSPLIT showing drafting interaction and resulting change."></a>
 
 [Open full-size GIF](demo.gif) · [Open static banner](banner.png) · [Open source](../../autolisp/commands/PLNSPLIT.lsp#L327) · [All visual guides](../)
 

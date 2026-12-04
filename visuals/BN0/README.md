@@ -4,7 +4,7 @@
 
 Create a block and place its reference on layer 0. Contents keep their original layers and colors. The helper sets definition entity lineweights to ByLayer.
 
-<a href="demo.gif"><img src="demo.gif" width="100%" alt="Animated walkthrough of BN0 showing the drawing or fixture and its command line."></a>
+<a href="demo.gif"><img src="demo.gif" width="100%" alt="Source-guided animated walkthrough of BN0 showing drafting interaction and resulting change."></a>
 
 [Open full-size GIF](demo.gif) · [Open static banner](banner.png) · [Open source](../../autolisp/commands/BN0.lsp#L53) · [All visual guides](../)
 

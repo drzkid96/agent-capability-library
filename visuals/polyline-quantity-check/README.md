@@ -4,7 +4,7 @@
 
 Include closing segments and arc lengths. Unsupported entities stay visible in the quantity review.
 
-<a href="../../capabilities/polyline-quantity-check/media/walkthrough.gif"><img src="../../capabilities/polyline-quantity-check/media/walkthrough.gif" width="100%" alt="Animated walkthrough of Measure bulged linework showing the drawing or fixture and its command line."></a>
+<a href="../../capabilities/polyline-quantity-check/media/walkthrough.gif"><img src="../../capabilities/polyline-quantity-check/media/walkthrough.gif" width="100%" alt="Source-guided animated walkthrough of Measure bulged linework showing drafting interaction and resulting change."></a>
 
 [Open full-size GIF](../../capabilities/polyline-quantity-check/media/walkthrough.gif) · [Open static banner](../../capabilities/polyline-quantity-check/media/header.png) · [Open source](../../capabilities/polyline-quantity-check/README.md) · [All visual guides](../)
 

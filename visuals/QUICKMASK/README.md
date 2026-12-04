@@ -4,7 +4,7 @@
 
 Apply a background mask to selected MTEXT and supported text-content multileaders. The multileader path uses ActiveX and checks the fill property after writing.
 
-<a href="demo.gif"><img src="demo.gif" width="100%" alt="Animated walkthrough of QUICKMASK showing the drawing or fixture and its command line."></a>
+<a href="demo.gif"><img src="demo.gif" width="100%" alt="Source-guided animated walkthrough of QUICKMASK showing drafting interaction and resulting change."></a>
 
 [Open full-size GIF](demo.gif) · [Open static banner](banner.png) · [Open source](../../autolisp/commands/QUICKMASK.lsp#L211) · [All visual guides](../)
 

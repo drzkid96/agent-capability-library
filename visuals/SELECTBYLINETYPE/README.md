@@ -4,7 +4,7 @@
 
 List and select by resolved linetype, optionally excluding chosen entries. The routine reads the layer linetype for ByLayer and maps ByBlock to CONTINUOUS.
 
-<a href="demo.gif"><img src="demo.gif" width="100%" alt="Animated walkthrough of SELECTBYLINETYPE showing the drawing or fixture and its command line."></a>
+<a href="demo.gif"><img src="demo.gif" width="100%" alt="Source-guided animated walkthrough of SELECTBYLINETYPE showing drafting interaction and resulting change."></a>
 
 [Open full-size GIF](demo.gif) · [Open static banner](banner.png) · [Open source](../../autolisp/commands/SELECTBYLINETYPE.lsp#L174) · [All visual guides](../)
 

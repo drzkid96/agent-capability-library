@@ -4,7 +4,7 @@
 
 The three vertices encode two tangent arcs of opposite curvature. The native PLANARC command writes one polyline.
 
-<a href="../../capabilities/plan-curve-kernel/media/walkthrough.gif"><img src="../../capabilities/plan-curve-kernel/media/walkthrough.gif" width="100%" alt="Animated walkthrough of Construct a reverse curve showing the drawing or fixture and its command line."></a>
+<a href="../../capabilities/plan-curve-kernel/media/walkthrough.gif"><img src="../../capabilities/plan-curve-kernel/media/walkthrough.gif" width="100%" alt="Source-guided animated walkthrough of Construct a reverse curve showing drafting interaction and resulting change."></a>
 
 [Open full-size GIF](../../capabilities/plan-curve-kernel/media/walkthrough.gif) · [Open static banner](../../capabilities/plan-curve-kernel/media/header.png) · [Open source](../../capabilities/plan-curve-kernel/README.md) · [All visual guides](../)
 

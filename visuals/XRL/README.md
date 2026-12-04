@@ -4,7 +4,7 @@
 
 Reload the saved xref set, a numbered selection, or all xrefs in the current drawing. XRLCONFIG sets the mode. With SaveAll on it first tries to save modified open drawings whose basenames match the targets, excluding the active drawing.
 
-<a href="demo.gif"><img src="demo.gif" width="100%" alt="Animated walkthrough of XRL showing the drawing or fixture and its command line."></a>
+<a href="demo.gif"><img src="demo.gif" width="100%" alt="Source-guided animated walkthrough of XRL showing drafting interaction and resulting change."></a>
 
 [Open full-size GIF](demo.gif) · [Open static banner](banner.png) · [Open source](../../autolisp/commands/XRL.lsp#L450) · [All visual guides](../)
 

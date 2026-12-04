@@ -4,7 +4,7 @@
 
 Toggle the upside-down flag on selected single-line TEXT. A second run toggles it back.
 
-<a href="demo.gif"><img src="demo.gif" width="100%" alt="Animated walkthrough of TEXTFLIP showing the drawing or fixture and its command line."></a>
+<a href="demo.gif"><img src="demo.gif" width="100%" alt="Source-guided animated walkthrough of TEXTFLIP showing drafting interaction and resulting change."></a>
 
 [Open full-size GIF](demo.gif) · [Open static banner](banner.png) · [Open source](../../autolisp/commands/TEXTFLIP.lsp#L39) · [All visual guides](../)
 
