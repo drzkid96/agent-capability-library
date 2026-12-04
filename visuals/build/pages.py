@@ -32,8 +32,12 @@ def pages():
     for k,v in CASES.items():
         p=ROOT/'visuals'/k;p.mkdir(exist_ok=True);b,g=relative_assets(k)
         title=k if k not in WORK else v['title']
+        detail=(p/'comparison.png')
+        overview=[embed('comparison.png', f'{title}: original drawing above, command result below'), '',
+                  '## Drawing before and after', ''] if detail.exists() else []
         lines=[f'# {title}','',embed(b,v['title']+' — '+v['group']),'',v['description'],'',
-               embed(g,'Animated walkthrough of '+title+' showing the drawing or fixture and its command line.'),'',
+               *(['## Before and after', '', *overview] if detail.exists() else []),
+               embed(g,'Source-guided animated walkthrough of '+title+' showing drafting interaction and resulting change.'),'',
                f'[Open full-size GIF]({g}) · [Open static banner]({b}) · [Open source](../../{v["source"]}) · [All visual guides](../)','']
         if k in WORK:
             lines+=['## Fixture transcript','','These commands ran against the included fixtures. The drawing panel illustrates the example.','']
@@ -91,7 +95,9 @@ def validate(keys=None, fast=False):
                     if fast:
                         assert 2500 <= duration <= 8500, (key, duration)
                     durations.append(duration);counts.append(im.n_frames);im.load()
-        t=(folder/'README.md').read_text();assert t.count('width="100%"')==2
+        t=(folder/'README.md').read_text()
+        expected=2+(1 if (folder/'comparison.png').exists() else 0)
+        assert t.count('width="100%"')==expected
     print(f'{len(counts)} guides, {len(seen)} distinct assets, GIFs with '
           f'{min(counts)}–{max(counts)} frames, '
           f'{min(durations)/1000:.1f}–{max(durations)/1000:.1f} sec.')
