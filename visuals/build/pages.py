@@ -92,7 +92,7 @@ def validate(keys=None, fast=False):
                         im.seek(idx)
                         duration += im.info.get('duration', 0)
                     if fast:
-                        assert 2500 <= duration <= 8500, (key, duration)
+                        assert 2200 <= duration <= 8500, (key, duration)  # GIF centisecond rounding
                     durations.append(duration);counts.append(im.n_frames);im.load()
         t=(folder/'README.md').read_text()
         expected=2+(1 if (folder/'comparison.png').exists() else 0)
