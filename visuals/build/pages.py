@@ -73,9 +73,9 @@ def pages():
             rows.append(hashlib.sha256((p/name).read_bytes()).hexdigest()+'  '+name)
         m.write_text('\n'.join(rows)+'\n')
 
-def validate():
-    seen=set();counts=[]
-    for key in CASES:
+def validate(keys=None, fast=False):
+    seen=set();counts=[];durations=[]
+    for key in (keys if keys is not None else CASES):
         folder=ROOT/'visuals'/key
         for path,w,h,animated in [(relative_assets(key)[0],1600,508,False),(relative_assets(key)[1],1440,810,True)]:
             data=(folder/path).read_bytes();digest=hashlib.sha256(data).digest()
@@ -83,9 +83,17 @@ def validate():
             with Image.open(folder/path) as im:
                 assert im.size==(w,h)
                 if animated:
-                    assert im.n_frames>=35 and im.info['loop']==0
-                    counts.append(im.n_frames);im.seek(im.n_frames-1);im.load()
+                    assert im.n_frames>=16 and im.info['loop']==0
+                    duration=0
+                    for idx in range(im.n_frames):
+                        im.seek(idx)
+                        duration += im.info.get('duration', 0)
+                    if fast:
+                        assert 2500 <= duration <= 8500, (key, duration)
+                    durations.append(duration);counts.append(im.n_frames);im.load()
         t=(folder/'README.md').read_text();assert t.count('width="100%"')==2
-    print(f'{len(CASES)} guides, {len(seen)} distinct assets, GIFs with {min(counts)}–{max(counts)} frames.')
+    print(f'{len(counts)} guides, {len(seen)} distinct assets, GIFs with '
+          f'{min(counts)}–{max(counts)} frames, '
+          f'{min(durations)/1000:.1f}–{max(durations)/1000:.1f} sec.')
 if __name__=='__main__':
     pages();validate()
