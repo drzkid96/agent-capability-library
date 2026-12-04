@@ -1,0 +1,67 @@
+name: Package offline DWG tools
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  package-runtime:
+    if: github.event.release.tag_name == 'cad-kit-v0.1.0'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    env:
+      RELEASE_TAG: ${{ github.event.release.tag_name }}
+    steps:
+      - name: Fetch the exact public release
+        run: |
+          set -eu
+          git clone --quiet --depth 1 --branch "$RELEASE_TAG" "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" source
+          test "$(git -C source rev-parse HEAD)" = "$GITHUB_SHA"
+
+      - name: Build the two offline converters with corresponding source
+        run: |
+          set -eu
+          package="$PWD/packet"
+          mkdir -p "$package/source" "$package/examples"
+          archive="$package/source/libredwg-0.15.tar.xz"
+          curl --fail --location --retry 3 --output "$archive" https://ftp.gnu.org/gnu/libredwg/libredwg-0.15.tar.xz
+          cp source/capabilities/dxf-dwg-roundtrip/src/bootstrap-libredwg.sh "$package/"
+          sh "$package/bootstrap-libredwg.sh" "$PWD/tools" "$archive"
+          cp -r tools/bin "$package/bin"
+          strip "$package"/bin/*
+          tar -xOf "$archive" libredwg-0.15/COPYING > "$package/COPYING"
+          unzip -p source/capabilities/dxf-dwg-roundtrip/examples/sample-r2000.zip readback.dxf > "$package/examples/input.dxf"
+          cp source/capabilities/dxf-dwg-roundtrip/references/toolchain.md "$package/TOOLCHAIN.md"
+          cat > "$package/README.md" <<'END'
+          # Offline DWG tools for x86-64 Linux
+
+          Run from the extracted directory. Set executable permissions if your ZIP tool discarded them.
+
+          ```sh
+          chmod +x bin/dxf2dwg bin/dwg2dxf
+          bin/dxf2dwg --as r2000 -o sample.dwg examples/input.dxf
+          bin/dwg2dxf -o readback.dxf sample.dwg
+          ```
+
+          The source archive is the unmodified corresponding GNU LibreDWG source. See COPYING. To rebuild for your Linux host, run `sh bootstrap-libredwg.sh rebuilt source/libredwg-0.15.tar.xz`. For measured comparisons, use the DXF to DWG round trip capability in the companion kit. Its Python dependencies are listed there.
+          END
+          "$package/bin/dxf2dwg" --as r2000 -o test.dwg "$package/examples/input.dxf"
+          test "$(head -c 6 test.dwg)" = AC1015
+          "$package/bin/dwg2dxf" -o test.dxf test.dwg
+          test -s test.dxf
+          (cd "$package" && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS && sha256sum -c SHA256SUMS && zip -qr ../dwg-runtime-linux-x86_64-v0.15.zip .)
+          sha256sum dwg-runtime-linux-x86_64-v0.15.zip > dwg-runtime-linux-x86_64-v0.15.sha256
+
+      - name: Attach the toolkit, runtime and checksums
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          gh release upload "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" \
+            source/downloads/cad-capabilities-v0.1.0.zip source/downloads/cad-capabilities-v0.1.0.sha256 \
+            dwg-runtime-linux-x86_64-v0.15.zip dwg-runtime-linux-x86_64-v0.15.sha256
