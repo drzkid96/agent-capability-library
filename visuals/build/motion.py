@@ -15,7 +15,7 @@ COLOR_CMD = '#1a2c34'
 COLOR_BLUE = '#59b8f3'
 
 
-def base_frame(key, case, engine, after=False):
+def base_frame(key, case, engine, after=False, paint_art=True):
     w, h = engine.W, engine.H
     im = Image.new('RGB', (w, h), COLOR_BG)
     d = ImageDraw.Draw(im)
@@ -34,8 +34,9 @@ def base_frame(key, case, engine, after=False):
     d.line((12, 77, 86, 77), fill=engine.MINT, width=2)
     engine.grid(im, (0, 80, w, MODEL_BOTTOM), step=40)
 
-    art = engine.scene(key, case, after, (PLOT_W, PLOT_H))
-    im.paste(art, (PLOT_X, PLOT_Y), art)
+    if paint_art:
+        art = engine.scene(key, case, after, (PLOT_W, PLOT_H))
+        im.paste(art, (PLOT_X, PLOT_Y), art)
     # UCS icon and familiar, subdued model-space chrome.
     d.line((34, 624, 34, 588), fill='#7ace98', width=2)
     d.line((34, 624, 72, 624), fill='#eaa96d', width=2)
@@ -110,31 +111,38 @@ def point_targets(case):
     return results
 
 
-def change_frame(key, case, engine, before, after, t, diff_mask, bounds):
-    """Reveal only changed drafting entities; never wipe the entire viewport."""
+def change_frame(key, case, engine, before, after, t, diff_mask, bounds,
+                 clean=None):
+    """Animate the actual SVG transform for rotations, not translucent copies."""
     if t >= 1:
         return after.copy()
-    if case.get('command') == 'CPLAN':
-        parts = engine.ART['CPLAN']
-        original = parts[1]
-        if 'rotate(-28 200 120)' in original:
-            parts[1] = original.replace('rotate(-28 200 120)',
-                                        f'rotate({-28*(1-t):.3f} 200 120)')
-            try:
-                art = engine.native_art('CPLAN', False, (PLOT_W, PLOT_H))
-            finally:
-                parts[1] = original
-            frame = before.copy()
-            d = ImageDraw.Draw(frame)
-            d.rectangle((PLOT_X,PLOT_Y,PLOT_X+PLOT_W,PLOT_Y+PLOT_H),
-                        fill=COLOR_BG)
-            engine.grid(frame, (PLOT_X,PLOT_Y,PLOT_X+PLOT_W,PLOT_Y+PLOT_H),
-                        step=40)
-            frame.paste(art, (PLOT_X,PLOT_Y), art)
-            return frame
+
+    angles = {
+        'CPLAN': (1, 'rotate(-28 200 120)', -28*(1-t), '200 120', False),
+        'RROT': (2, 'rotate(-32 100 170)', -32*t, '100 170', True),
+        'RTAX': (2, 'rotate(-28.6 222 128)', -28.6*t, '222 128', True),
+    }
+    if key in angles and clean is not None:
+        ix, old, angle, center, output = angles[key]
+        parts = engine.ART[key]
+        original = parts[ix]
+        if old not in original:
+            raise ValueError(f'{key}: expected source rotation transform missing')
+        parts[ix] = original.replace(old, f'rotate({angle:.3f} {center})')
+        try:
+            art = engine.native_art(key, output, (PLOT_W, PLOT_H))
+        finally:
+            parts[ix] = original
+        frame = clean.copy()
+        frame.paste(art, (PLOT_X, PLOT_Y), art)
+        return frame
+
+    # Xref statuses and printed fixture reports must remain readable: do not
+    # interpolate different strings as overlapping/transparent letterforms.
+    if key in ('XRL','XRLA','XRESETLAYERS') or case['kind'] == 'Workflow':
+        return before.copy() if t < .50 else after.copy()
+
     group = case.get('group','').lower()
-    # A line created across the model should visibly grow from its first
-    # changed point; moved/rotated/selected entities instead cross-fade.
     constructing = 'construct' in group or 'split, join' in group
     if constructing and bounds:
         x0,y0,x1,y1 = bounds
@@ -143,12 +151,52 @@ def change_frame(key, case, engine, before, after, t, diff_mask, bounds):
         ImageDraw.Draw(sweep).rectangle((x0,y0,edge,y1), fill=255)
         mask = ImageChops.multiply(sweep, diff_mask)
         return Image.composite(after, before, mask)
+
+    # Other source cases remain illustrative until individually reviewed.
     return Image.blend(before, after, t)
+
+
+def feedback(key, case):
+    if case['kind']=='Workflow':
+        return '$ [scan complete]' if key == 'xref-handoff' else '$ [step complete]'
+    known = {
+        'CPLAN': 'UCS aligned / view restored',
+        'BQSEL': 'matching block references selected',
+        'RCURVE': 'reverse curve drawn',
+        'RROT': 'selection rotated',
+        'RTAX': 'text rotated to line direction',
+        'XRL': 'xref reload completed',
+        'VPL': 'viewport locked',
+    }
+    if key in known:
+        return 'Command:  [' + known[key] + ']'
+    group = case.get('group','').lower()
+    return ('Command:  [selection updated]' if
+            ('select' in group or 'find text' in group)
+            else 'Command:  [operation applied]')
+
+
+def comparison(key, case, engine):
+    """Large, legible source-guided BEFORE / AFTER drafting fixture."""
+    width, height = engine.W, engine.H
+    pad, header = 12, 46
+    output = Image.new('RGB', (width, height*2+header*2+pad), '#111e25')
+    d = ImageDraw.Draw(output)
+    for i, (stage, changed) in enumerate((('BEFORE  /  ORIGINAL',False),
+                                           ('AFTER  /  RESULT',True))):
+        y = i*(height+header)+pad
+        d.rectangle((0,y,width,y+header),fill='#263942')
+        engine.txt(d,(23,y+9),stage,24,engine.MINT,True)
+        frame = base_frame(key,case,engine,changed)
+        output.paste(frame,(0,y+header))
+    return output
 
 
 def gif(key, case, dest, engine):
     before = base_frame(key, case, engine, False)
     after = base_frame(key, case, engine, True)
+    clean = (base_frame(key, case, engine, False, paint_art=False)
+             if key in ('CPLAN','RROT','RTAX') else None)
     w, h = before.size
     sample = Image.new('RGB', (720,810))
     sample.paste(before.resize((720,405)), (0,0))
@@ -217,21 +265,16 @@ def gif(key, case, dest, engine):
             old_cursor = target
             previous = card
 
-        select = ('select' in case.get('group','').lower() or
-                  'find text' in case.get('group','').lower())
+        status = feedback(key, case)
         for j in range(1,15):
             t=j/14
-            frame=change_frame(key,case,engine,before,after,t,diff_mask,bounds)
-            mark = bounds if select and j<=5 else None
+            frame=change_frame(key,case,engine,before,after,t,diff_mask,bounds,clean)
             cursor = old_cursor if (j<=3 and targets) else None
-            emit(command_text(engine,frame,previous,
-                              ('$  [fixture updated]' if case['kind']=='Workflow'
-                               else 'Command:  [drawing updated]'),
-                              'APPLY CHANGE',cursor=cursor,selection=mark), 75)
+            emit(command_text(engine,frame,previous,status,
+                              'APPLY CHANGE',cursor=cursor), 75)
 
         # The result stays on screen long enough to compare with the start.
         result = command_text(engine,after.copy(),previous,
-                              ('$  [complete]' if case['kind']=='Workflow' else
-                               'Command:  [complete]'), 'RESULT')
+                              status, 'RESULT')
         emit(result, 950)
         fp.write(b';')
