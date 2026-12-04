@@ -152,8 +152,10 @@ def change_frame(key, case, engine, before, after, t, diff_mask, bounds,
         mask = ImageChops.multiply(sweep, diff_mask)
         return Image.composite(after, before, mask)
 
-    # Other source cases remain illustrative until individually reviewed.
-    return Image.blend(before, after, t)
+    # A discrete CAD state change is clearer than two overlapping sets of
+    # text, blocks, or linework. Only known geometry and transforms animate
+    # continuously; all other source-guided states switch without ghosting.
+    return before.copy() if t < 0.5 else after.copy()
 
 
 def feedback(key, case):
@@ -177,18 +179,23 @@ def feedback(key, case):
 
 
 def comparison(key, case, engine):
-    """Large, legible source-guided BEFORE / AFTER drafting fixture."""
-    width, height = engine.W, engine.H
-    pad, header = 12, 46
-    output = Image.new('RGB', (width, height*2+header*2+pad), '#111e25')
+    """Large before/after drafting fixture, cropped to readable model space."""
+    width = engine.W
+    model_top, model_bottom = 80, MODEL_BOTTOM
+    art_height = model_bottom-model_top
+    header, pad = 52, 12
+    output = Image.new('RGB',(width, 2*(art_height+header)+pad),'#111e25')
     d = ImageDraw.Draw(output)
     for i, (stage, changed) in enumerate((('BEFORE  /  ORIGINAL',False),
-                                           ('AFTER  /  RESULT',True))):
-        y = i*(height+header)+pad
+                                           ('AFTER  /  COMMAND RESULT',True))):
+        y = pad+i*(art_height+header)
         d.rectangle((0,y,width,y+header),fill='#263942')
-        engine.txt(d,(23,y+9),stage,24,engine.MINT,True)
+        engine.txt(d,(23,y+11),stage,24,engine.MINT,True)
+        engine.txt(d,(1000,y+13),'SOURCE-GUIDED EXAMPLE',15,engine.SOFT,
+                   mono=True)
         frame = base_frame(key,case,engine,changed)
-        output.paste(frame,(0,y+header))
+        output.paste(frame.crop((0,model_top,width,model_bottom)),
+                     (0,y+header))
     return output
 
 
