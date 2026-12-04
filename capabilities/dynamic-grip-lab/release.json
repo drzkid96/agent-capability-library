@@ -1,0 +1,15 @@
+{
+  "id": "dynamic-grip-lab",
+  "title": "Native rotation-grip lab",
+  "description": "Generate an AutoLISP block seed, bind a native rotation action, and test measured endpoint motion.",
+  "version": "0.1.0",
+  "path": "capabilities/dynamic-grip-lab",
+  "status": "experimental",
+  "license": "MIT",
+  "tags": [
+    "dynamic-blocks",
+    "autolisp",
+    "grips"
+  ]
+}
+

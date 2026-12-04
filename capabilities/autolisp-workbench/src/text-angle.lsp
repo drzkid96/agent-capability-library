@@ -1,0 +1,27 @@
+;;; Rotate planar TEXT to a picked baseline. Read the alignment anchor back.
+(defun c:AWTEXTANGLE (/ pick en data a b h v delta align key anchor updated old50 result)
+  (if (and (setq pick (entsel "\nPick ordinary TEXT: "))
+           (setq en (car pick) data (entget en))
+           (= "TEXT" (cdr (assoc 0 data))))
+    (progn
+      (setq h (cdr (assoc 72 data)) v (cdr (assoc 73 data)))
+      (if (member h '(3 5))
+        (princ "\nAligned and Fit text use two endpoints. Change those together.")
+        (if (and (setq a (getpoint "\nFirst baseline point: "))
+                 (setq b (getpoint a "\nSecond baseline point: ")))
+          (progn
+            (setq delta (trans (mapcar '- b a) 1 en T)
+                  align (or (and h (/= h 0)) (and v (/= v 0)))
+                  key (if align 11 10) anchor (cdr (assoc key data)))
+            (if (and anchor (> (distance '(0 0) (list (car delta) (cadr delta))) 1e-9))
+              (progn
+                (setq updated (cons 50 (atan (cadr delta) (car delta)))
+                      old50 (assoc 50 data)
+                      result (entmod (if old50 (subst updated old50 data) (append data (list updated)))))
+                (if result (entupd en))
+                (if (and result (equal anchor (cdr (assoc key (entget en))) 1e-8))
+                  (princ "\nRotation written and anchor retained.")
+                  (princ "\nReadback failed. Use UNDO and inspect the entity.")))
+              (princ "\nMissing anchor or zero projected direction.")))))))
+  (princ))
+(princ)

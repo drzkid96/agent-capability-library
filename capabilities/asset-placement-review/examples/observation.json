@@ -1,0 +1,11 @@
+{
+  "asset_id": "P1",
+  "method": "imagery",
+  "status": "occluded",
+  "observed_feature": "candidate panel hidden behind a post",
+  "side_or_approach": "left on approach",
+  "basis": "The post is visible in both sample views. The panel face cannot be read.",
+  "image_month": "unknown",
+  "reviewed_on": "2000-01-01",
+  "view_reference": "synthetic-view-A"
+}

@@ -1,0 +1,14 @@
+;;; Compile this template with grip_lab.py. Work in a blank scratch drawing.
+(defun c:GLSEED (/ ok)
+  (cond
+    ((tblsearch "BLOCK" "@NAME@") (princ "\nName in use; start in a blank drawing."))
+    (T
+      (setq ok (and
+        (entmake '((0 . "BLOCK") (2 . "@NAME@") (70 . 0) (10 0.0 0.0 0.0)))
+        (entmake '((0 . "LINE") (8 . "0") (10 0.0 0.0 0.0) (11 @LENGTH@ 0.0 0.0)))
+        (entmake '((0 . "ENDBLK")))
+        (entmake '((0 . "INSERT") (8 . "0") (2 . "@NAME@") (10 0.0 0.0 0.0)))))
+      (princ (if ok "\nSeed ready. Open the definition in BEDIT to bind the rotation action."
+                     "\nCreation failed. Discard this scratch drawing."))))
+  (princ))
+(princ)

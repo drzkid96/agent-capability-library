@@ -1,4 +1,77 @@
 {
   "schema_version": 1,
-  "capabilities": []
+  "capabilities": [
+    {
+      "id": "asset-placement-review",
+      "title": "Asset placement and imagery review",
+      "description": "Fit a local plan to projected controls, withhold failed placements, and record map or field observations.",
+      "version": "0.1.0",
+      "path": "capabilities/asset-placement-review",
+      "status": "validated",
+      "license": "MIT",
+      "tags": [
+        "georeferencing",
+        "street-view",
+        "field-review"
+      ]
+    },
+    {
+      "id": "autolisp-workbench",
+      "title": "AutoLISP workbench",
+      "description": "Catch malformed LISP, assemble an ordered load file, and isolate drawing errors with small CAD probes.",
+      "version": "0.1.0",
+      "path": "capabilities/autolisp-workbench",
+      "status": "experimental",
+      "license": "MIT",
+      "tags": [
+        "autolisp",
+        "verification",
+        "offline",
+        "activex"
+      ]
+    },
+    {
+      "id": "dxf-dwg-roundtrip",
+      "title": "DXF to DWG round trip",
+      "description": "Encode a real DWG, decode it again, and package the drawing with a measured fidelity report.",
+      "version": "0.1.0",
+      "path": "capabilities/dxf-dwg-roundtrip",
+      "status": "validated",
+      "license": "MIT",
+      "tags": [
+        "dwg",
+        "dxf",
+        "libredwg",
+        "conversion"
+      ]
+    },
+    {
+      "id": "dynamic-grip-lab",
+      "title": "Native rotation-grip lab",
+      "description": "Generate an AutoLISP block seed, bind a native rotation action, and test measured endpoint motion.",
+      "version": "0.1.0",
+      "path": "capabilities/dynamic-grip-lab",
+      "status": "experimental",
+      "license": "MIT",
+      "tags": [
+        "dynamic-blocks",
+        "autolisp",
+        "grips"
+      ]
+    },
+    {
+      "id": "plan-curve-kernel",
+      "title": "Plan reverse-curve kernel",
+      "description": "Create one three-vertex bulged polyline and independently check its radius and tangent continuity.",
+      "version": "0.1.0",
+      "path": "capabilities/plan-curve-kernel",
+      "status": "experimental",
+      "license": "MIT",
+      "tags": [
+        "autolisp",
+        "geometry",
+        "dxf"
+      ]
+    }
+  ]
 }

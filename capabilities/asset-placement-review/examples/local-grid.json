@@ -1,0 +1,53 @@
+{
+  "source_grid": "synthetic plan",
+  "target_grid": "synthetic engineering grid",
+  "target_unit": "metre",
+  "tolerance_target_units": 0.05,
+  "controls": [
+    {
+      "id": "A",
+      "role": "fit",
+      "source": [
+        0,
+        0
+      ],
+      "target": [
+        100,
+        200
+      ]
+    },
+    {
+      "id": "B",
+      "role": "fit",
+      "source": [
+        10,
+        0
+      ],
+      "target": [
+        100,
+        220
+      ]
+    },
+    {
+      "id": "C",
+      "role": "check",
+      "source": [
+        3,
+        4
+      ],
+      "target": [
+        92,
+        206
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "id": "P1",
+      "source": [
+        2,
+        3
+      ]
+    }
+  ]
+}

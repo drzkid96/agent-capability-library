@@ -16,7 +16,15 @@ Use the [Capability Publisher](skills/) to prepare and publish releases from Cha
 
 ## Releases
 
-No capabilities published yet.
+[Download the portable CAD kit](downloads/cad-capabilities-v0.1.0.zip) · [Browse the existing SDS LISP catalog](https://streetdesignstudio.github.io/cad/autolisp/)
+
+| Capability | Use it to |
+| --- | --- |
+| [AutoLISP workbench](capabilities/autolisp-workbench/) | Catch malformed LISP, assemble an ordered load file, and isolate drawing errors with small CAD probes. |
+| [Plan reverse-curve kernel](capabilities/plan-curve-kernel/) | Create one three-vertex bulged polyline and independently check its radius and tangent continuity. |
+| [DXF to DWG round trip](capabilities/dxf-dwg-roundtrip/) | Encode a real DWG, decode it again, and package the drawing with a measured fidelity report. |
+| [Native rotation-grip lab](capabilities/dynamic-grip-lab/) | Generate an AutoLISP block seed, bind a native rotation action, and test measured endpoint motion. |
+| [Asset placement and imagery review](capabilities/asset-placement-review/) | Fit a local plan to projected controls, withhold failed placements, and record map or field observations. |
 
 ## Contributing
 

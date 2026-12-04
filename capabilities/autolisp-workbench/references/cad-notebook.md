@@ -1,0 +1,35 @@
+# Failure notebook
+
+Use a disposable drawing with a second open drawing, a rotated plan UCS and a nonzero elevation. A clean load tests the reader. Each row below names an observable drawing behavior that requires its own check.
+
+| Symptom | Mechanism to isolate | Probe and acceptance check |
+| --- | --- | --- |
+| Mask jumps or changes color after an edit | MTEXT stores text direction and background-fill fields independently. Set the fill mode and border scale during creation. A fresh entity can expose different group ordering from an existing one. | Run AWMASKSAMPLE across a hatch. AWINSPECT should show 90 = 3 and 45 = 1.25. Change the background and regenerate. Inspect the border at the intended plot scale. |
+| Justified TEXT orbits when rotated | Group 11 anchors most justified TEXT. For left-baseline TEXT use 10. Aligned and Fit use two endpoints. Rotation lives in the entity plane. | Run AWTEXTANGLE on left-baseline, centered and right-justified samples. Record the correct anchor in AWINSPECT before and after. Try an elevation and a rotated UCS. |
+| MTEXT points the wrong way | MTEXT 11 is a WCS direction. TEXT 11 is an OCS alignment point. A direction transforms with displacement enabled. The last supplied rotation or direction can take precedence at creation. | Set a 30° UCS, pick along its X direction and inspect the WCS direction. A unit vector should read about (0.866, 0.5, 0). Preserve insertion independently. |
+| Multileader inspection prints LEADER{ | Repeated groups describe nested leader/context records. A 304 string can be a structure delimiter. A first-match assoc can select an unrelated value. | Inspect one text leader and one block leader. Identify content type, nesting boundary and text data before editing. Respect writable TextBackgroundFill support on the host. |
+| IsDynamicBlock zero takes the true branch | Numeric zero is truthy in AutoLISP. ActiveX booleans can be zero or −1. | Compare explicitly to :vlax-true. Compare a static reference, a named dynamic definition and an anonymous evaluated reference. Use EffectiveName where available. |
+| Bounding box gives a variant or list error | GetBoundingBox writes two output variables. Their values are safearrays. Bounds are WCS, axis-aligned and instance-specific. | AWBOUNDS prints two 3-D points. Rotate and nonuniformly scale a reference. Confirm against its WCS extents. |
+| A second drawing saves, but the wrong text changes | Database access through a document-owned object is separate from the active command stream. Handles are drawing-local. | Use AWDOCPROBE with two open drawings and known text handles. Read each through its Documents collection entry. Reacquire through the same document after any write. |
+| A settings prompt swallows the first pick | ssget expects its first string to be a selection mode. A separate getpoint consumes a click. | Choose deliberately between entsel preceded by initget and a separate settings prompt followed by native ssget. Test Enter, a keyword, a window, a crossing and Esc. |
+| PEDIT waits for one more response | Conversion prompts vary with entity type and PEDITACCEPT. Native command failures can leave the stream active. | Test LINE, ARC and existing polyline on each supported setting. Check the final entity type and whether a second entity survived. For new symmetric reverse curves use the companion polyline kernel. |
+| A rotated view silently changes a distance or direction | Picks are UCS, VIEWTWIST changes the display, and DXF entity coordinates can be OCS. getdist already returns a scalar. | In CPLAN, snapshot center in WCS and VIEWSIZE before switching plans. Convert both picks first. When restoring zoom, transform the saved center into the new UCS. CWORLD intentionally returns to World. Restoring an arbitrary previous UCS is a different operation. |
+| Endpoint snap stops working after the command | OSMODE is packed state. One early exit can leave several unrelated bits changed. | Save its exact integer, run success and Esc paths, verify exact readback. If suppressing running snaps temporarily, preserve the suppression bit as well. |
+| Look-back reload uses a stale helper | The newest file can depend on an older helper. A filtered directory reload can also leave a renamed command in session memory. | Build from an explicit source order. Load into a fresh drawing, compare the printed revision and execute the actual command. |
+| Freshly created geometry vanishes on reopen | Some object creation paths can leave an object without the intended owner. Model space, paper space and block definitions have separate owners. | Save a copy, close and reopen. Verify owner, block membership, elevation, normal, and count. |
+| Table block cells or text land in a corner | A table belongs to a drawing space or block. A block cell needs the block definition ID. ActiveX alignment enumerations use named values. | Test one ordinary cell and one block cell. Middle center is 5. Read alignment back before expanding the batch. |
+| An xref layer filter hits ordinary blocks | Block-table flags are bit fields. Nested references and unresolved references have different states. | Inspect flags and path, identify reference definitions, then check load state after a reload. Test a missing file on a disposable drawing. |
+| An empty selection gets counted as success | An ename, selection set, keyword and nil have different meanings. Batch error catches do not undo earlier mutations. | Keep separate counts for eligible, changed, skipped and failed. Check the database change before incrementing changed. |
+
+### Expression-level traps
+
+- Use `numberp` for integers/reals and `(eq (type x) 'STR)` for a string. Verify a DXF pair with the expected group and the type of its value.
+- Use `(atan y x)` for quadrant-aware angles. Guard a near-zero denominator before computing tangent from sine/cosine. For acos, check the domain and use the nonnegative square root with a two-argument atan.
+- Guard `findfile` before passing its result to path routines. APPLOAD can find a chosen file even when its folder is outside the support path.
+- Quoting a lambda or a dotted DXF record makes it data to the static checker. AutoLISP can still call quoted functions through apply. Tests must cover indirect calls.
+- Localize `*error*`, close open descriptors, and restore the actual starting values. Keep a second-drawing test for any utility that changes document context.
+
+### Public references
+
+[AutoLISP coordinate transformations](https://help.autodesk.com/cloudhelp/2022/ENU/AutoCAD-AutoLISP/files/GUID-0F0B833D-78ED-4491-9918-9481793ED10B.htm) · [TEXT group codes](https://help.autodesk.com/cloudhelp/2023/ENU/AutoCAD-DXF/files/GUID-62E5383D-8A14-47B4-BFC4-35824CAE8363.htm) · [MTEXT group codes](https://help.autodesk.com/cloudhelp/2017/ENU/AutoCAD-DXF/files/GUID-5E5DB93B-F8D3-4433-ADF7-E92E250D2BAB.htm) · [Bounding-box output](https://help.autodesk.com/cloudhelp/2024/PTB/AutoCAD-AutoLISP/files/GUID-6FD86B0D-7E1C-4FC9-ACF7-0965B17D2A5C.htm)
+

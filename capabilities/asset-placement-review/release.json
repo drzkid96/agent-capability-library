@@ -1,0 +1,15 @@
+{
+  "id": "asset-placement-review",
+  "title": "Asset placement and imagery review",
+  "description": "Fit a local plan to projected controls, withhold failed placements, and record map or field observations.",
+  "version": "0.1.0",
+  "path": "capabilities/asset-placement-review",
+  "status": "validated",
+  "license": "MIT",
+  "tags": [
+    "georeferencing",
+    "street-view",
+    "field-review"
+  ]
+}
+

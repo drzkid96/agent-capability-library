@@ -1,0 +1,15 @@
+{
+  "id": "plan-curve-kernel",
+  "title": "Plan reverse-curve kernel",
+  "description": "Create one three-vertex bulged polyline and independently check its radius and tangent continuity.",
+  "version": "0.1.0",
+  "path": "capabilities/plan-curve-kernel",
+  "status": "experimental",
+  "license": "MIT",
+  "tags": [
+    "autolisp",
+    "geometry",
+    "dxf"
+  ]
+}
+

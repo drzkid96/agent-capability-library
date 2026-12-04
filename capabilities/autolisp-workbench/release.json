@@ -1,0 +1,16 @@
+{
+  "id": "autolisp-workbench",
+  "title": "AutoLISP workbench",
+  "description": "Catch malformed LISP, assemble an ordered load file, and isolate drawing errors with small CAD probes.",
+  "version": "0.1.0",
+  "path": "capabilities/autolisp-workbench",
+  "status": "experimental",
+  "license": "MIT",
+  "tags": [
+    "autolisp",
+    "verification",
+    "offline",
+    "activex"
+  ]
+}
+
