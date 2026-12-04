@@ -12,7 +12,7 @@ Browse the [catalog](catalog.json), select a capability, and provide its directo
 
 ## Publishing skills
 
-Use the [Capability Publisher](skills/) to prepare and publish releases from ChatGPT, Codex, Claude or Claude Code.
+Use the [Capability Publisher](skills/) to prepare and publish releases from ChatGPT, Codex, Claude or Claude Code. One capability, one home: existing releases are updated in place rather than duplicated.
 
 ## Releases
 

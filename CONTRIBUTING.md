@@ -11,3 +11,5 @@ Use semantic versions and Git tags such as <id>-v1.0.0. Record failures and limi
 Only publish code and assets you have rights to distribute.
 
 Use the [Capability Publisher skills](skills/README.md) for a repeatable release workflow. Include release.json and MANIFEST.sha256 in published source; the packaged release generates both the manifest and catalog entry. Keep public writes scoped to the intended release and preserve unrelated catalog entries.
+
+Before publication, check the current catalog and implementation for duplicates. Skip unchanged releases, reuse canonical IDs and merge substantive improvements in place. See the [duplicate policy](skills/chatgpt/publish-capability/references/dedup.md) and [editorial guide](skills/chatgpt/publish-capability/references/editorial.md) for clear, engaging capability pages.
