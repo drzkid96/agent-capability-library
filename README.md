@@ -10,6 +10,10 @@ This library collects independent reference implementations, reusable code, algo
 
 Browse the [catalog](catalog.json), select a capability, and provide its directory or pinned revision to your coding agent. Ask it to inspect the source, reproduce the examples, run the tests, and integrate the mechanism into your project.
 
+## Publishing skills
+
+Use the [Capability Publisher](skills/) to prepare and publish releases from ChatGPT, Codex, Claude or Claude Code.
+
 ## Releases
 
 No capabilities published yet.

@@ -9,3 +9,5 @@ Add an entry to catalog.json with id, title, description, version, path, status,
 Use semantic versions and Git tags such as <id>-v1.0.0. Record failures and limitations. A GUI, installer, hosted service or extensive end-user tutorial is not required.
 
 Only publish code and assets you have rights to distribute.
+
+Use the [Capability Publisher skills](skills/README.md) for a repeatable release workflow. Include release.json and MANIFEST.sha256 in published source; the packaged release generates both the manifest and catalog entry. Keep public writes scoped to the intended release and preserve unrelated catalog entries.

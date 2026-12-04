@@ -10,3 +10,5 @@ This is a catalog of independent technical capabilities, not a monolithic applic
 6. Report limitations, failed checks, licensing obligations and changes.
 
 For new releases, use templates/capability/ and update the catalog. Do not publish employer-owned code, credentials, private data or proprietary third-party assets without authorization.
+
+For release packaging and publishing, use the platform-specific [publish-capability skill](skills/README.md). The packager requires a release.json catalog entry and generates a SHA-256 manifest. Packaging does not authorize public publication.
