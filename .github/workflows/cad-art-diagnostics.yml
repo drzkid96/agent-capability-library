@@ -1,0 +1,26 @@
+name: Inspect wedge hatch source art
+on:
+  push:
+    branches: [cad-visual-refinement-20261204]
+    paths: ['.github/workflows/cad-art-diagnostics.yml']
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install "Pillow>=10,<13" "CairoSVG>=2.7,<3"
+      - working-directory: visuals/build
+        run: |
+          python - <<'PY'
+          from render import ART
+          for key in ('GORE','DYNROTBLOCK'):
+              print("=== KEY",key)
+              for j,part in enumerate(ART[key]):
+                  print("PART",j,"LEN",len(part))
+                  print(part[:4600])
+          PY
