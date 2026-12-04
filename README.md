@@ -1,31 +1,23 @@
 # Agent Capability Library
 
-Open-source technical capabilities built to be consumed, adapted, and extended by AI agents.
+Practical, open-source tools for the moments between a CAD task and a checked deliverable. Start with the job in front of you.
 
-**Release the capability, not the application.**
+**[Find a workflow](WORKFLOWS.md)** · **[Download the portable CAD kit](downloads/cad-capabilities-v0.2.0.zip)** · **[Find an SDS LISP command](SDS-COMMANDS.md)**
 
-This library collects independent reference implementations, reusable code, algorithms, and technical methods that solve specific engineering and software problems. Each release provides the underlying mechanism rather than a prescribed end-user product.
-
-## Usage
-
-Browse the [catalog](catalog.json), select a capability, and provide its directory or pinned revision to your coding agent. Ask it to inspect the source, reproduce the examples, run the tests, and integrate the mechanism into your project.
-
-## Publishing skills
-
-Use the [Capability Publisher](skills/) to prepare and publish releases from ChatGPT, Codex, Claude or Claude Code. One capability, one home: existing releases are updated in place rather than duplicated.
-
-## Releases
-
-[Download the portable CAD kit](downloads/cad-capabilities-v0.1.0.zip) · [Browse the existing SDS LISP catalog](https://streetdesignstudio.github.io/cad/autolisp/)
-
-| Capability | Use it to |
+| On your desk | Start here |
 | --- | --- |
-| [AutoLISP workbench](capabilities/autolisp-workbench/) | Catch malformed LISP, assemble an ordered load file, and isolate drawing errors with small CAD probes. |
-| [Plan reverse-curve kernel](capabilities/plan-curve-kernel/) | Create one three-vertex bulged polyline and independently check its radius and tangent continuity. |
-| [DXF to DWG round trip](capabilities/dxf-dwg-roundtrip/) | Encode a real DWG, decode it again, and package the drawing with a measured fidelity report. |
-| [Native rotation-grip lab](capabilities/dynamic-grip-lab/) | Generate an AutoLISP block seed, bind a native rotation action, and test measured endpoint motion. |
-| [Asset placement and imagery review](capabilities/asset-placement-review/) | Fit a local plan to projected controls, withhold failed placements, and record map or field observations. |
+| A consultant drawing or a sheet ready to plot | [Xref transmittal](capabilities/xref-handoff/) · [Viewport backcheck](capabilities/viewport-plot-check/) · [DXF/DWG exchange](capabilities/dxf-dwg-roundtrip/) |
+| A marked-up PDF or a list of wording changes | [PDF review queue](capabilities/pdf-redline-queue/) · [Approved text revisions](capabilities/text-redline-replay/) |
+| An AI-authored command, sketch or grip | [AutoLISP workbench](capabilities/autolisp-workbench/) · [Editable sketch DXF](capabilities/ai-sketch-dxf/) · [Rotation grip lab](capabilities/dynamic-grip-lab/) |
+| A plan transition, quantity schedule or shared symbol | [Reverse curves](capabilities/plan-curve-kernel/) · [Linear quantities](capabilities/polyline-quantity-check/) · [Block takeoff](capabilities/block-takeoff/) · [Block inheritance](capabilities/symbol-library-check/) |
+| An inventory gap before a basemap update or site visit | [Maps and Street View work order](capabilities/asset-placement-review/) |
 
-## Contributing
+Every capability includes source, an agent skill, fixtures, tests, a validation record, a technical figure and an animated walkthrough. Use the [machine-readable catalog](catalog.json) for integrations. The [SDS crosswalk](SDS-COMMANDS.md) routes 129 existing commands across eight suites to their original documentation.
 
-See [release guidance](CONTRIBUTING.md) and the [release template](templates/capability/README.md). Individual releases must document their license, dependencies, limitations, provenance and validation status. The repository scaffold is MIT licensed.
+## Use a capability
+
+Open its README, run the worked example, then provide the directory and its SKILL.md to your agent. Native AutoCAD checks and field observations are identified separately from file-level tests.
+
+## Contribute
+
+[Publishing skills](skills/) · [Release guidance](CONTRIBUTING.md) · [Capability template](templates/capability/README.md)

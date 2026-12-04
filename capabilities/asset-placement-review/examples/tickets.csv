@@ -1,0 +1,4 @@
+id,purpose,asset_type,search_area,approach,search_lat,search_lon,heading,earliest_image_month
+A01,add-if-found,sign panel,Synthetic approach A,Look at the near-side post on the right,0.001,0.002,90,2000-01
+A02,check-existing,pushbutton,Synthetic crossing B,Check the far-side pole from both approaches,,,,2000-01
+A03,check-existing,cabinet,Synthetic access C,Check the cabinet next to the gate,,,,

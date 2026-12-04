@@ -65,3 +65,25 @@ jobs:
           gh release upload "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" \
             source/downloads/cad-capabilities-v0.1.0.zip source/downloads/cad-capabilities-v0.1.0.sha256 \
             dwg-runtime-linux-x86_64-v0.15.zip dwg-runtime-linux-x86_64-v0.15.sha256
+
+  attach-versioned-kit:
+    if: startsWith(github.event.release.tag_name, 'cad-kit-v') && github.event.release.tag_name != 'cad-kit-v0.1.0'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    env:
+      RELEASE_TAG: ${{ github.event.release.tag_name }}
+    steps:
+      - name: Check and attach the portable kit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          [[ "$RELEASE_TAG" =~ ^cad-kit-v[0-9]+[.][0-9]+[.][0-9]+$ ]]
+          git clone --quiet --depth 1 --branch "$RELEASE_TAG" "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" source
+          test "$(git -C source rev-parse HEAD)" = "$GITHUB_SHA"
+          stem="cad-capabilities-${RELEASE_TAG#cad-kit-}"
+          cd source/downloads
+          sha256sum -c "$stem.sha256"
+          gh release upload "$RELEASE_TAG" "$stem.zip" "$stem.sha256" --repo "$GITHUB_REPOSITORY"

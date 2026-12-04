@@ -78,7 +78,14 @@ def inventory(doc):
                     unsupported.add("MTEXT columns")
             if kind == "INSERT" and entity.attribs:
                 unsupported.add("attached ATTRIB records")
-            if entity.has_extension_dict or entity.xdata:
+            apps=set(entity.xdata.data) if entity.xdata else set()
+            if "SKETCH_ID" in apps:
+                tags=entity.get_xdata("SKETCH_ID")
+                if len(tags)==1 and tags[0].code==1000:
+                    fields["sketch_id"]=tags[0].value
+                else:
+                    unsupported.add("unexpected SKETCH_ID payload")
+            if entity.has_extension_dict or apps-{"SKETCH_ID"}:
                 unsupported.add("entity extension data")
             add("entity",owner,kind,fields)
     for layout in doc.layouts:

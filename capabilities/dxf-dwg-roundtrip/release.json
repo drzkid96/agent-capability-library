@@ -2,7 +2,7 @@
   "id": "dxf-dwg-roundtrip",
   "title": "DXF to DWG round trip",
   "description": "Encode a real DWG, decode it again, and package the drawing with a measured fidelity report.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "path": "capabilities/dxf-dwg-roundtrip",
   "status": "validated",
   "license": "MIT",
@@ -13,4 +13,3 @@
     "conversion"
   ]
 }
-

@@ -1,0 +1,14 @@
+{
+  "id": "ai-sketch-dxf",
+  "title": "Turn an AI sketch into editable CAD geometry",
+  "description": "Compile a bounded JSON sketch into a DXF with declared units, layers and traceable object IDs.",
+  "version": "0.1.0",
+  "path": "capabilities/ai-sketch-dxf",
+  "status": "validated",
+  "license": "MIT",
+  "tags": [
+    "cad",
+    "sketch",
+    "workflow"
+  ]
+}

@@ -2,6 +2,15 @@
 
 # Plan reverse-curve kernel
 
+### Where it fits in a real job
+
+| Trigger | Input, action and handoff |
+| --- | --- |
+| Lay out a smooth offset between parallel travel paths | Pick the transition endpoints and establish the entry tangent in the current plan UCS. Return the editable two-arc polyline to the concept drawing. |
+| Update a skewed plan after a redline changes the offset | Run the same two picks under the rotated UCS. Confirm opposite bulges and equal radii before replacing old concept linework. |
+| Backcheck a curve delivered as short straight segments | Compare the required radius and midpoint with the kernel. Give the reviewer the geometry result and a handle to the replacement polyline. |
+
+
 Two picks and an entry direction define a symmetric pair of circular arcs. The native command writes the pair as **one LWPOLYLINE**. It avoids a PEDIT conversion dialog and a separate join operation.
 
 ```sh
@@ -17,4 +26,3 @@ In a blank drawing, set a rotated horizontal UCS with [CPLAN](https://streetdesi
 ![Plan reverse-curve kernel illustrated walkthrough](media/walkthrough.gif)
 
 [Agent instructions](SKILL.md) · [Source](src/) · [Tests](tests/) · [Validation](VALIDATION.md) · [MIT license](LICENSE)
-

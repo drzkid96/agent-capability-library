@@ -1,0 +1,14 @@
+{
+  "id": "symbol-library-check",
+  "title": "Check a block before adding it to a library",
+  "description": "Find nested color, layer and lineweight overrides and inspect the symbol insertion base.",
+  "version": "0.1.0",
+  "path": "capabilities/symbol-library-check",
+  "status": "validated",
+  "license": "MIT",
+  "tags": [
+    "cad",
+    "symbol",
+    "workflow"
+  ]
+}

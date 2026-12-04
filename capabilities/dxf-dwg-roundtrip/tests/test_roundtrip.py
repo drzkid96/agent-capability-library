@@ -33,6 +33,16 @@ class Conversion(unittest.TestCase):
         b.header["$DIMSTYLE"]="different"
         self.assertEqual(compare(a,b)["missing"],1)
 
+    def test_stable_sketch_ids_are_compared(self):
+        a,b=ezdxf.new(),ezdxf.new()
+        for doc,key in [(a,"A"),(b,"B")]:
+            doc.appids.new("SKETCH_ID")
+            obj=doc.modelspace().add_line((0,0),(1,1))
+            obj.set_xdata("SKETCH_ID",[(1000,key)])
+        result=compare(a,b)
+        self.assertEqual(result["missing"],1)
+        self.assertEqual(result["unmeasured"],[])
+
     @unittest.skipUnless(shutil.which("dxf2dwg") and shutil.which("dwg2dxf"),"install LibreDWG")
     def test_native_roundtrip(self):
         with tempfile.TemporaryDirectory() as t:
@@ -45,4 +55,3 @@ class Conversion(unittest.TestCase):
                 self.assertEqual(json.loads(z.read("report.json")),report)
             with self.assertRaises(FileExistsError):
                 convert(src,out,"r2000")
-

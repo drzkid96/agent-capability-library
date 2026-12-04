@@ -1,8 +1,8 @@
 {
   "id": "asset-placement-review",
-  "title": "Asset placement and imagery review",
-  "description": "Fit a local plan to projected controls, withhold failed placements, and record map or field observations.",
-  "version": "0.1.0",
+  "title": "Resolve existing-conditions inventory questions",
+  "description": "Locate a requested asset in Maps and Street View, then return a GIS candidate edit or an actionable field-visit ticket.",
+  "version": "0.2.0",
   "path": "capabilities/asset-placement-review",
   "status": "validated",
   "license": "MIT",
@@ -12,4 +12,3 @@
     "field-review"
   ]
 }
-

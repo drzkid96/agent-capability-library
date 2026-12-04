@@ -1,28 +1,41 @@
-![Asset placement and imagery review technical header](media/header.png)
+![Existing-conditions asset review](media/header.png)
 
-# Asset placement and imagery review
+# Resolve an existing-conditions inventory question
 
-Two points can make a plan appear to fit perfectly. A third point that stayed out of the calculation can tell you whether the fit deserves to be used. This kit also keeps the asset location, the panorama camera, and the actual field observation separate.
+A plan note calls for a sign near an approach, an inventory shows a pushbutton nobody can confirm, or a cabinet appears to have moved. Give the desk reviewer a ticket. They use **Google Maps and Street View in Claude in Chrome** to identify the asset, check its position and record what was visible. The output goes to the GIS/CAD editor or the field crew.
+
+| Where it fits | What the reviewer receives | What gets handed onward |
+| --- | --- | --- |
+| Fill a gap in an existing-conditions basemap | Asset type, search frontage, approach and an optional starting pin | A candidate GIS point with the position source, observation date and supporting view |
+| Backcheck an existing inventory record | Existing asset ID, side of approach and a minimum usable imagery date | A confirmation record, or a field ticket with the precise unresolved question |
+| Prepare a site visit | Desk observations obscured by a parked vehicle, unreadable face or stale panorama | A short field queue carrying search location, heading, side, evidence reference and reason for the visit |
+| Reconcile a possible removal | Original ID and an actual site-visit note | A retirement-review record for the inventory owner to approve |
+
+### Run one work order end to end
+
+Python 3.10+, standard library only. Start from this directory.
 
 ```sh
-python src/placement.py examples/local-grid.json
-python src/review.py check examples/observation.json
+python src/inventory.py prepare examples/tickets.csv review
+python src/inventory.py finish review handoff --observations examples/completed.csv
 ```
 
-Result: **P1 → (94, 204)**. A and B fit a scale of 2 and a rotation of 90°. C independently checks that fit. Move C's expected X by 0.10 with the sample tolerance of 0.05 and the tool returns **check-failed**, exits 2 and emits no asset positions.
+First, open **review/queue.html**. Each ticket opens a map search and, when a search coordinate is available, a panorama. Use the [browser review prompt](references/imagery.md). Record results in **review/observations.csv**. The example finish command supplies completed synthetic observations. For a live job, omit `--observations` to use the edited file.
 
-| Starting data | Operation | Evidence |
+| Example ticket | Evidence | Handoff decision |
 | --- | --- | --- |
-| Geographic lon/lat | Optional `src/project.py LONGITUDE LATITUDE TARGET_CRS` via pyproj | Projected X, Y and axis unit, with an area-of-use check |
-| Plan and projected control pairs | Fit translation, uniform scale and rotation by least squares | Residual at each control, independent checks and accepted asset XY |
-| Candidate location in WGS84 | `src/review.py links LATITUDE LONGITUDE HEADING` | A Maps search and Street View link |
-| An actual observation | `src/review.py check RECORD.json` | Required fields, date, status and evidence-reference validation |
+| A01 · add a panel if found | Face and support visible from two views; asset position digitized separately | One GeoJSON point with an add-candidate decision |
+| A02 · confirm a pushbutton | Vehicle obscures the face | Field visit with approach and reason |
+| A03 · investigate an existing cabinet | Field observer documents an empty pad and adjoining frontage | Review retirement; the master inventory is untouched |
 
-Supply projected coordinates and declare the units before fitting. Choose well-separated controls spanning the assets and held-out checks away from the fit baseline. A similarity transform assumes one scale, rotation and translation; warped scans, reflections and grid-to-ground corrections may require a different model. A zero residual on one checkpoint cannot certify an entire sheet. Keep author-supplied tolerance, source CRS/datum, projection choice, and evidence IDs with the private job record.
+**handoff/decisions.csv** accounts for every original ticket. **candidate-edits.geojson** contains positioned candidates for a GIS review layer. **field-visits.csv** contains unresolved items. Import reviewed points into a CAD basemap only after projecting to its declared CRS and units. A camera pin is a search aid. A missing street-level view or an unreadable face routes to field review.
 
-The [Claude in Chrome field-review guide](references/imagery.md) covers both map and panorama, imagery dates, occluded faces, multiple approaches and an actual on-site confirmation. It includes a paste-ready browser prompt. No credentials or external data are needed for the synthetic fixture.
+Each input row represents one candidate question. To review a longer corridor, assign a separate ID to each approach/feature or inventory record and name the limits. These tools do not discover every object in imagery. A reviewer or browser-capable agent inspects the views. The synthetic demo never contacts a map service.
 
-![Asset placement and imagery review illustrated walkthrough](media/walkthrough.gif)
+### If the source is an unregistered sketch
 
-[Agent instructions](SKILL.md) · [Source](src/) · [Tests](tests/) · [Validation](VALIDATION.md) · [MIT license](LICENSE)
+Only jobs that start with a local diagram need the [optional control-point worksheet](references/registration.md). Ordinary imagery review starts with the ticket above.
 
+![Inventory decisions and field handoff](media/walkthrough.gif)
+
+[Agent skill](SKILL.md) · [Example tickets](examples/tickets.csv) · [Synthetic observations](examples/completed.csv) · [Validation](VALIDATION.md) · [License](LICENSE)

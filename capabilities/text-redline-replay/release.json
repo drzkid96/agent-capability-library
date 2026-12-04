@@ -1,0 +1,14 @@
+{
+  "id": "text-redline-replay",
+  "title": "Apply approved sheet-text redlines",
+  "description": "Replay a reviewed edit list against specific DXF text handles and verify each saved replacement.",
+  "version": "0.1.0",
+  "path": "capabilities/text-redline-replay",
+  "status": "validated",
+  "license": "MIT",
+  "tags": [
+    "cad",
+    "redline",
+    "workflow"
+  ]
+}

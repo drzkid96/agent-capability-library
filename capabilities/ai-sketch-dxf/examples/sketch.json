@@ -1,0 +1,60 @@
+{
+  "unit": "m",
+  "bounds": [
+    [
+      0,
+      0
+    ],
+    [
+      30,
+      20
+    ]
+  ],
+  "objects": [
+    {
+      "id": "EDGE-1",
+      "layer": "EDGE",
+      "type": "polyline",
+      "points": [
+        [
+          2,
+          2
+        ],
+        [
+          24,
+          2
+        ],
+        [
+          24,
+          15
+        ]
+      ],
+      "closed": false
+    },
+    {
+      "id": "POST-1",
+      "layer": "POST",
+      "type": "circle",
+      "center": [
+        6,
+        5
+      ],
+      "radius": 0.2
+    },
+    {
+      "id": "TIE-1",
+      "layer": "TIE",
+      "type": "line",
+      "points": [
+        [
+          6,
+          5
+        ],
+        [
+          6,
+          2
+        ]
+      ]
+    }
+  ]
+}

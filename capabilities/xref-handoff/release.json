@@ -1,0 +1,14 @@
+{
+  "id": "xref-handoff",
+  "title": "Check a drawing transmittal for missing xrefs",
+  "description": "List missing or ambiguous drawing references against the actual delivery folder.",
+  "version": "0.1.0",
+  "path": "capabilities/xref-handoff",
+  "status": "validated",
+  "license": "MIT",
+  "tags": [
+    "cad",
+    "xref",
+    "workflow"
+  ]
+}

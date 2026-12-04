@@ -1,0 +1,4 @@
+id,method,status,observed_feature,side_or_approach,basis,reviewed_on,image_month,view_reference,field_evidence_id,asset_lon,asset_lat,position_source
+A01,imagery,visible,panel and support,right on approach,Face and footing visible in two synthetic observations,2001-04-02,2001-03,synthetic-view-01,,0.0021,0.0011,digitized-on-map
+A02,imagery,occluded,pole only,far side,Parked vehicle blocks the button face,2001-04-02,2001-03,synthetic-view-02,,,,
+A03,site-visit,field-absent,empty pad,beside gate,Field crew inspected the listed pad and adjoining frontage,2001-04-02,,,synthetic-site-note-03,,,

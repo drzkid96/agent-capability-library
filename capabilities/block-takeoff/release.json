@@ -1,0 +1,14 @@
+{
+  "id": "block-takeoff",
+  "title": "Reconcile a block quantity schedule",
+  "description": "Group placed INSERTs by definition, layer and optional attribute, with handles for backcheck.",
+  "version": "0.1.0",
+  "path": "capabilities/block-takeoff",
+  "status": "validated",
+  "license": "MIT",
+  "tags": [
+    "cad",
+    "count",
+    "workflow"
+  ]
+}

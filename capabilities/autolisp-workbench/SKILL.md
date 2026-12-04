@@ -13,3 +13,7 @@ Work from this directory. See [README.md](README.md) for examples and [VALIDATIO
 4. Test success, cancellation, early exit and the specific failing condition. Read back entity data and session state. Check appearance, then save and reopen where persistence matters.
 5. Return the source, revision, reproducible example, diagnostics and separate native observations. State exactly which host checks were performed.
 
+
+### Example assignment
+
+A redline routine works in one drawing but rotates justified notes in another. Bring one centered TEXT, one MTEXT, one rotated UCS and the bad command. Run AWINSPECT and AWTEXTANGLE; return a before/after anchor and direction to the developer.

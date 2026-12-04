@@ -13,3 +13,7 @@ Work from this directory. See [README.md](README.md) for examples and [VALIDATIO
 4. Extract the archive and check the DWG in the intended CAD product for layout plotting, annotation, xrefs, proxy objects and native grips whenever applicable. A same-library round trip cannot establish those properties.
 5. Report the target revision, backend, comparison scope, warning text and native checks.
 
+
+### Example assignment
+
+Hand an AI-generated plan to a Windows CAD drafter. Bring the DXF and the required DWG revision. Return the native DWG plus decoded DXF and comparison report.

@@ -2,6 +2,15 @@
 
 # Native rotation-grip lab
 
+### Where it fits in a real job
+
+| Trigger | Input, action and handoff |
+| --- | --- |
+| Turn a proposed rotatable symbol into a CAD library candidate | Specify the fixed anchor, moving arm and actual angle states. The agent generates the seed and the block author binds the native action. |
+| A grip appears, but the wrong geometry moves | Compare the untouched reference with an exploded copy at two test states. Return the actual endpoints, effective name and failed state to the author. |
+| Approve a revised dynamic family before distribution | Exercise the native grip, check the fixed base and save/reopen the DWG. Include at least two measured states in the library acceptance record. |
+
+
 An AI can draw the arm at four angles. A CAD user needs one reference they can grab and rotate. This lab separates the seed geometry, the native parameter/action binding, and the measurement that proves the arm moved about the intended point.
 
 ```sh
@@ -18,4 +27,3 @@ The Python compiler and checker have no external packages. The COM property prob
 ![Native rotation-grip lab illustrated walkthrough](media/walkthrough.gif)
 
 [Agent instructions](SKILL.md) · [Source](src/) · [Tests](tests/) · [Validation](VALIDATION.md) · [MIT license](LICENSE)
-

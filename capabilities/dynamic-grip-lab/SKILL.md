@@ -13,3 +13,7 @@ Work from this directory. See [README.md](README.md) for examples and [VALIDATIO
 4. Save, close, reopen and repeat on a surviving native reference. Preserve the original reference during destructive witness measurements.
 5. Only claim native grip behavior when CAD evidence exists. Label simulated witnesses as synthetic.
 
+
+### Example assignment
+
+Turn a proposed rotatable symbol into a CAD library candidate. Specify the fixed anchor, moving arm and actual angle states. The agent generates the seed and the block author binds the native action.

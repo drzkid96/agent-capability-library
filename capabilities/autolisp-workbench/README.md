@@ -2,6 +2,15 @@
 
 # AutoLISP workbench
 
+### Where it fits in a real job
+
+| Trigger | Input, action and handoff |
+| --- | --- |
+| A redline routine works in one drawing but rotates justified notes in another | Bring one centered TEXT, one MTEXT, one rotated UCS and the bad command. Run AWINSPECT and AWTEXTANGLE; return a before/after anchor and direction to the developer. |
+| A new LISP revision appears to do nothing | Build the ordered source list. Match its revision ID to the CAD load banner, run the failing command, and send the prompt transcript back to the agent. |
+| A mask covers the wrong area or a second open drawing receives an edit | Create one AWMASKSAMPLE; inspect fill mode and scale at plot size. For multi-document work, identify the document and handle with AWDOCPROBE before approving a batch. |
+
+
 An extra parenthesis is easy to find until it is inside a quoted label. A stale helper is harder: the drawing can run yesterday’s definition without a complaint. This kit checks source without executing it and prints a short revision ID when a build actually loads.
 
 ### First build
@@ -29,4 +38,3 @@ Start with the [failure notebook](references/cad-notebook.md) when code loads bu
 ![AutoLISP workbench illustrated walkthrough](media/walkthrough.gif)
 
 [Agent instructions](SKILL.md) · [Source](src/) · [Tests](tests/) · [Validation](VALIDATION.md) · [MIT license](LICENSE)
-

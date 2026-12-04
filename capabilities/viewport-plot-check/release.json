@@ -1,0 +1,14 @@
+{
+  "id": "viewport-plot-check",
+  "title": "Check viewport scales before plotting",
+  "description": "Export viewport counts, lock flags, scales and frozen layers for each sheet layout.",
+  "version": "0.1.0",
+  "path": "capabilities/viewport-plot-check",
+  "status": "validated",
+  "license": "MIT",
+  "tags": [
+    "cad",
+    "viewport",
+    "workflow"
+  ]
+}

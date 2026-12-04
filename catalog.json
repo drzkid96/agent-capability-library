@@ -2,10 +2,24 @@
   "schema_version": 1,
   "capabilities": [
     {
-      "id": "asset-placement-review",
-      "title": "Asset placement and imagery review",
-      "description": "Fit a local plan to projected controls, withhold failed placements, and record map or field observations.",
+      "id": "ai-sketch-dxf",
+      "title": "Turn an AI sketch into editable CAD geometry",
+      "description": "Compile a bounded JSON sketch into a DXF with declared units, layers and traceable object IDs.",
       "version": "0.1.0",
+      "path": "capabilities/ai-sketch-dxf",
+      "status": "validated",
+      "license": "MIT",
+      "tags": [
+        "cad",
+        "sketch",
+        "workflow"
+      ]
+    },
+    {
+      "id": "asset-placement-review",
+      "title": "Resolve existing-conditions inventory questions",
+      "description": "Locate a requested asset in Maps and Street View, then return a GIS candidate edit or an actionable field-visit ticket.",
+      "version": "0.2.0",
       "path": "capabilities/asset-placement-review",
       "status": "validated",
       "license": "MIT",
@@ -19,7 +33,7 @@
       "id": "autolisp-workbench",
       "title": "AutoLISP workbench",
       "description": "Catch malformed LISP, assemble an ordered load file, and isolate drawing errors with small CAD probes.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "path": "capabilities/autolisp-workbench",
       "status": "experimental",
       "license": "MIT",
@@ -31,10 +45,24 @@
       ]
     },
     {
+      "id": "block-takeoff",
+      "title": "Reconcile a block quantity schedule",
+      "description": "Group placed INSERTs by definition, layer and optional attribute, with handles for backcheck.",
+      "version": "0.1.0",
+      "path": "capabilities/block-takeoff",
+      "status": "validated",
+      "license": "MIT",
+      "tags": [
+        "cad",
+        "count",
+        "workflow"
+      ]
+    },
+    {
       "id": "dxf-dwg-roundtrip",
       "title": "DXF to DWG round trip",
       "description": "Encode a real DWG, decode it again, and package the drawing with a measured fidelity report.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "path": "capabilities/dxf-dwg-roundtrip",
       "status": "validated",
       "license": "MIT",
@@ -49,7 +77,7 @@
       "id": "dynamic-grip-lab",
       "title": "Native rotation-grip lab",
       "description": "Generate an AutoLISP block seed, bind a native rotation action, and test measured endpoint motion.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "path": "capabilities/dynamic-grip-lab",
       "status": "experimental",
       "license": "MIT",
@@ -60,10 +88,24 @@
       ]
     },
     {
+      "id": "pdf-redline-queue",
+      "title": "Turn PDF markups into a drafting backcheck list",
+      "description": "Extract review annotations, page labels and crop-aware page positions into an editable CSV queue.",
+      "version": "0.1.0",
+      "path": "capabilities/pdf-redline-queue",
+      "status": "validated",
+      "license": "MIT",
+      "tags": [
+        "pdf",
+        "markup",
+        "workflow"
+      ]
+    },
+    {
       "id": "plan-curve-kernel",
       "title": "Plan reverse-curve kernel",
       "description": "Create one three-vertex bulged polyline and independently check its radius and tangent continuity.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "path": "capabilities/plan-curve-kernel",
       "status": "experimental",
       "license": "MIT",
@@ -71,6 +113,76 @@
         "autolisp",
         "geometry",
         "dxf"
+      ]
+    },
+    {
+      "id": "polyline-quantity-check",
+      "title": "Backcheck linear quantities from CAD",
+      "description": "Measure line, arc and bulged-polyline lengths by layer and expose unmeasured objects.",
+      "version": "0.1.0",
+      "path": "capabilities/polyline-quantity-check",
+      "status": "validated",
+      "license": "MIT",
+      "tags": [
+        "cad",
+        "length",
+        "workflow"
+      ]
+    },
+    {
+      "id": "symbol-library-check",
+      "title": "Check a block before adding it to a library",
+      "description": "Find nested color, layer and lineweight overrides and inspect the symbol insertion base.",
+      "version": "0.1.0",
+      "path": "capabilities/symbol-library-check",
+      "status": "validated",
+      "license": "MIT",
+      "tags": [
+        "cad",
+        "symbol",
+        "workflow"
+      ]
+    },
+    {
+      "id": "text-redline-replay",
+      "title": "Apply approved sheet-text redlines",
+      "description": "Replay a reviewed edit list against specific DXF text handles and verify each saved replacement.",
+      "version": "0.1.0",
+      "path": "capabilities/text-redline-replay",
+      "status": "validated",
+      "license": "MIT",
+      "tags": [
+        "cad",
+        "redline",
+        "workflow"
+      ]
+    },
+    {
+      "id": "viewport-plot-check",
+      "title": "Check viewport scales before plotting",
+      "description": "Export viewport counts, lock flags, scales and frozen layers for each sheet layout.",
+      "version": "0.1.0",
+      "path": "capabilities/viewport-plot-check",
+      "status": "validated",
+      "license": "MIT",
+      "tags": [
+        "cad",
+        "viewport",
+        "workflow"
+      ]
+    },
+    {
+      "id": "xref-handoff",
+      "title": "Check a drawing transmittal for missing xrefs",
+      "description": "List missing or ambiguous drawing references against the actual delivery folder.",
+      "version": "0.1.0",
+      "path": "capabilities/xref-handoff",
+      "status": "validated",
+      "license": "MIT",
+      "tags": [
+        "cad",
+        "xref",
+        "workflow"
       ]
     }
   ]
