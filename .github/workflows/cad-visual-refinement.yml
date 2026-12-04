@@ -54,6 +54,10 @@ jobs:
         run: |
           python pages.py
           python -c "from pages import validate; validate(['CPLAN','BQSEL','RCURVE','RROT','RTAX','XRL','VPL','xref-handoff'], fast=True)"
+      - name: Inspect source geometry transform anchors
+        working-directory: visuals/build
+        run: |
+          python art_inspect.py
       - name: Generate visual contact sheets from decoded GIF frames
         working-directory: visuals/build
         run: |
