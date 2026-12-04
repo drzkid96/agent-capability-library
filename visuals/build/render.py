@@ -236,6 +236,10 @@ def build(key):
         poster,animation=dest/'banner.png',dest/'demo.gif'
     b=banner(key,v);b.save(poster,optimize=True)
     gif(key,v,animation)
+    if key in ('CPLAN','RCURVE','RROT','RTAX','BQSEL'):
+        import motion, sys
+        still=motion.comparison(key,v,sys.modules[__name__])
+        still.save(folder(key)/'comparison.png',optimize=True)
     return key
 
 if __name__=='__main__':
