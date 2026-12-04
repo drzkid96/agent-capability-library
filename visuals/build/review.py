@@ -8,7 +8,7 @@ import sys
 from PIL import Image, ImageDraw, ImageFont
 from render import CASES, ROOT
 
-FRAC = (0.02, 0.19, 0.38, 0.57, 0.76, 0.97)
+FRAC = (0.02, 0.19, 0.38, 0.53, 0.68, 0.97)
 FONT = ImageFont.truetype('DejaVuSansMono.ttf', 19)
 
 
