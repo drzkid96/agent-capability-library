@@ -33,8 +33,7 @@ def pages():
         p=ROOT/'visuals'/k;p.mkdir(exist_ok=True);b,g=relative_assets(k)
         title=k if k not in WORK else v['title']
         detail=(p/'comparison.png')
-        overview=[embed('comparison.png', f'{title}: original drawing above, command result below'), '',
-                  '## Drawing before and after', ''] if detail.exists() else []
+        overview=[embed('comparison.png', f'{title}: original drawing above, command result below'), ''] if detail.exists() else []
         lines=[f'# {title}','',embed(b,v['title']+' — '+v['group']),'',v['description'],'',
                *(['## Before and after', '', *overview] if detail.exists() else []),
                embed(g,'Source-guided animated walkthrough of '+title+' showing drafting interaction and resulting change.'),'',
