@@ -54,6 +54,10 @@ jobs:
         run: |
           python pages.py
           python -c "from pages import validate; validate(['CPLAN','BQSEL','RCURVE','RROT','RTAX','XRL','VPL','xref-handoff'], fast=True)"
+      - name: Generate visual contact sheets from decoded GIF frames
+        working-directory: visuals/build
+        run: |
+          python review.py CPLAN BQSEL RCURVE RROT RTAX XRL VPL xref-handoff
       - name: Publish rendered outputs
         run: |
           git config user.name "github-actions[bot]"
