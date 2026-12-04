@@ -74,6 +74,10 @@ def native_art(name,after,size):
         '#dce9f5':'#223e52','#e3f3e1':'#244439','#fbefd0':'#443d2c','#e7e8e8':'#22363d',
         '#f6e6ef':'#403340','#e3f1e8':'#274039','#0f3640':'#345760'}
     data=re.sub(r'#[\da-fA-F]{6}',lambda m:colors.get(m[0].lower(),m[0]),data)
+    # Source gore hatch is clipped but open at the illustration's cut-off.
+    # Show a muted drafting limit, NOT an invented transverse road marking.
+    if name == 'GORE':
+        data += '<path d="M380 40V196" stroke="#94a9b0" stroke-width=".8" stroke-dasharray="2.5 4" fill="none"/>'
     svg=f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 226" font-family="DejaVu Sans">{data}</svg>'
     return raster(svg,size)
 
@@ -236,7 +240,7 @@ def build(key):
         poster,animation=dest/'banner.png',dest/'demo.gif'
     b=banner(key,v);b.save(poster,optimize=True)
     gif(key,v,animation)
-    if key in ('CPLAN','RCURVE','RROT','RTAX','BQSEL'):
+    if key in ('CPLAN','RCURVE','RROT','RTAX','BQSEL','DYNROTBLOCK','GORE'):
         import motion, sys
         still=motion.comparison(key,v,sys.modules[__name__])
         still.save(folder(key)/'comparison.png',optimize=True)
