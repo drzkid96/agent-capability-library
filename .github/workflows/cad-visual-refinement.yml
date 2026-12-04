@@ -20,12 +20,12 @@ permissions:
 
 concurrency:
   group: cad-visual-refinement-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   render:
     runs-on: ubuntu-latest
-    timeout-minutes: 55
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
         with:
@@ -39,13 +39,7 @@ jobs:
           sudo apt-get install -y -qq fonts-dejavu-core libcairo2
           python -m pip install --upgrade pip
           python -m pip install "Pillow>=10,<13" "CairoSVG>=2.7,<3"
-      - name: Render cross-category review examples
-        if: ${{ github.event_name != 'workflow_dispatch' || !inputs.all }}
-        working-directory: visuals/build
-        run: |
-          python render.py CPLAN BQSEL RCURVE RROT RTAX XRL VPL xref-handoff --jobs 2
-      - name: Render full atlas (explicit release only)
-        if: ${{ github.event_name == 'workflow_dispatch' && inputs.all }}
+      - name: Render full source-guided CAD visual atlas
         working-directory: visuals/build
         run: |
           python render.py --jobs 2
@@ -53,15 +47,11 @@ jobs:
         working-directory: visuals/build
         run: |
           python pages.py
-          python -c "from pages import validate; validate(['CPLAN','BQSEL','RCURVE','RROT','RTAX','XRL','VPL','xref-handoff'], fast=True)"
-      - name: Inspect source geometry transform anchors
-        working-directory: visuals/build
-        run: |
-          python art_inspect.py
+          python -c "from pages import validate; validate(fast=True)"
       - name: Generate visual contact sheets from decoded GIF frames
         working-directory: visuals/build
         run: |
-          python review.py CPLAN BQSEL RCURVE RROT RTAX XRL VPL xref-handoff
+          python review.py CPLAN BQSEL RCURVE RROT RTAX XRL VPL xref-handoff ANNOSEL BLKXP TEXTFLIP DYNROTBLOCK GORE BOXVIEW FLAYRENAME XRESETLAYERS
       - name: Publish rendered outputs
         run: |
           git config user.name "github-actions[bot]"
