@@ -5,13 +5,13 @@ description: Use when a drafter or estimator needs an auditable linear takeoff b
 
 # Backcheck linear quantities from CAD
 
-1. Establish the deliverable with the person who will use the result. For example, check a striping or curb-length estimate. Collect approved quantity layer and model-space dxf and keep the original privately.
-2. Read README.md for the supported entities, scope and failure cases. Reproduce the synthetic example:
+1. Obtain the model-space DXF snapshot, the exact quantity layers and the intended length basis. Confirm whether the estimator needs 3-D slope length or horizontal plan length for LINE entities.
+2. Run the example from the package directory.
 
 ```sh
 python src/lengths.py examples/quantity.dxf --layer MEASURE --totals
 ```
 
-3. Check the expected result. A 5-unit LINE plus a semicircular bulged segment with radius 1 totals 8.14159265 drawing units. A text label is counted as unmeasured.
-4. Run on a working copy of the actual input. Preserve row IDs or handles and flag ambiguous or unmeasured results. Compare true circular length with a chord-based estimate using the entity handle.
-5. Hand the output to the named drafter or checker with the input revision, units or page frame where applicable, any exceptions, and what remains to be checked in the host application.
+3. Check the 5-unit LINE and radius-1 semicircular bulge. They total 8.14159265 drawing units. The text label counts as unmeasured.
+4. Run the command for the actual drawing with `--layer NAME` for each requested layer. Keep both the totals and the detail CSV, which is produced by omitting `--totals`. Review unsupported objects and flagged measured handles, including coincident vertices. An undefined layer fails the command. An empty defined layer reports zero in totals.
+5. Hand the two CSVs and snapshot revision to the estimator. Confirm the insertion-unit code against a known dimension and state any additional multipliers, exclusions or payment rules applied outside the tool.

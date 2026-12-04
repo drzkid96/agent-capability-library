@@ -1,8 +1,8 @@
 """Measure model-space line and bulged-polyline lengths by layer for a quantity check."""
 
 import argparse, csv, math, sys
-from collections import defaultdict
 import ezdxf
+from ezdxf.math import arc_angle_span_deg
 
 
 def arc_length(chord, bulge):
@@ -25,7 +25,7 @@ def measure(doc, layers):
         if kind == "LINE":
             length = e.dxf.start.distance(e.dxf.end)
         elif kind == "ARC":
-            delta = (e.dxf.end_angle - e.dxf.start_angle) % 360
+            delta = arc_angle_span_deg(e.dxf.start_angle, e.dxf.end_angle)
             length = e.dxf.radius * math.radians(delta)
         elif kind == "LWPOLYLINE":
             pts = list(e.get_points("xyb"))
@@ -46,7 +46,41 @@ def measure(doc, layers):
             "type": kind,
             "length": length,
             "review": "; ".join(sorted(set(warnings))),
+            "drawing_unit_code": doc.units,
         }
+
+
+def report(doc, layers, totals, stream):
+    selected = {name.casefold() for name in layers}
+    rows = list(measure(doc, selected))
+    names = {layer.dxf.name.casefold(): layer.dxf.name for layer in doc.layers}
+    for row in rows:
+        names.setdefault(row["layer"].casefold(), row["layer"])
+    missing = [name for name in layers if name.casefold() not in names]
+    if missing:
+        raise ValueError("unknown quantity layer(s): " + ", ".join(missing))
+    if not totals:
+        writer = csv.DictWriter(
+            stream, fieldnames=["handle", "layer", "type", "length", "review", "drawing_unit_code"]
+        )
+        writer.writeheader()
+        writer.writerows(rows)
+        return
+    groups = {name: [] for name in selected}
+    for row in rows:
+        groups[row["layer"].casefold()].append(row)
+    writer = csv.writer(stream)
+    writer.writerow([
+        "layer", "drawing_unit_code", "measured_length", "measured_entities",
+        "unmeasured_entities", "flagged_measured_entities",
+    ])
+    for name in sorted(groups):
+        members = groups[name]
+        measured = [row for row in members if row["length"] is not None]
+        writer.writerow([
+            names[name], doc.units, sum((row["length"] for row in measured), 0.0), len(measured),
+            len(members) - len(measured), sum(bool(row["review"]) for row in measured),
+        ])
 
 
 if __name__ == "__main__":
@@ -55,30 +89,7 @@ if __name__ == "__main__":
     p.add_argument("--layer", action="append", required=True)
     p.add_argument("--totals", action="store_true")
     a = p.parse_args()
-    doc = ezdxf.readfile(a.snapshot)
-    rows = list(measure(doc, {v.casefold() for v in a.layer}))
-    if a.totals:
-        groups = defaultdict(list)
-        for r in rows:
-            groups[r["layer"]].append(r)
-        w = csv.writer(sys.stdout)
-        w.writerow(
-            [
-                "layer",
-                "drawing_unit_code",
-                "measured_length",
-                "measured_entities",
-                "unmeasured_entities",
-            ]
-        )
-        for layer, rs in sorted(groups.items()):
-            lengths = [r["length"] for r in rs if r["length"] is not None]
-            w.writerow(
-                [layer, doc.units, sum(lengths), len(lengths), len(rs) - len(lengths)]
-            )
-    else:
-        w = csv.DictWriter(
-            sys.stdout, fieldnames=["handle", "layer", "type", "length", "review"]
-        )
-        w.writeheader()
-        w.writerows(rows)
+    try:
+        report(ezdxf.readfile(a.snapshot), a.layer, a.totals, sys.stdout)
+    except (OSError, ValueError, ezdxf.DXFError) as exc:
+        p.exit(1, f"quantity check: {exc}\n")

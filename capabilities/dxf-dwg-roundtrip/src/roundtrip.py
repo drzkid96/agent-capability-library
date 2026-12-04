@@ -24,12 +24,27 @@ FIELDS = {
     "TEXT":("text","insert","align_point","height","rotation","style","halign","valign",
             "width","oblique","text_generation_flag","extrusion"),
     "MTEXT":("text","insert","attachment_point","char_height","width","style","extrusion",
-             "bg_fill","box_fill_scale","bg_fill_color","bg_fill_true_color"),
+             "flow_direction","line_spacing_style","line_spacing_factor","bg_fill",
+             "box_fill_scale","bg_fill_color","bg_fill_true_color","bg_fill_color_name",
+             "bg_fill_transparency"),
     "LWPOLYLINE":("flags","elevation","const_width","thickness","extrusion"),
     "INSERT":("name","insert","xscale","yscale","zscale","rotation","extrusion",
               "column_count","row_count","column_spacing","row_spacing"),
 }
-COMMON = ("layer","color","linetype","lineweight","true_color","ltscale","invisible")
+COMMON = ("layer","color","linetype","lineweight","true_color","ltscale","invisible","transparency")
+LAYOUT_PLOT_FIELDS = (
+    "plot_configuration_file","paper_size","paper_width","paper_height","plot_paper_units",
+    "plot_rotation","plot_type","plot_layout_flags","plot_view_name","current_style_sheet",
+    "scale_numerator","scale_denominator","standard_scale_type","unit_factor",
+    "left_margin","bottom_margin","right_margin","top_margin",
+    "plot_origin_x_offset","plot_origin_y_offset",
+    "plot_window_x1","plot_window_y1","plot_window_x2","plot_window_y2",
+)
+OUTSIDE_COMPARISON = (
+    "native CAD opening, rendering, plotting and grip behavior",
+    "external font files, xrefs, plot devices and style files",
+    "complete symbol tables, object handles, drawing order and dependency graph",
+)
 
 
 def stable(value):
@@ -47,20 +62,46 @@ def prop(entity, name):
     return stable(entity.dxf.get_default(name))
 
 
+def properties(entity, names):
+    return {name: prop(entity, name) for name in names}
+
+
 def inventory(doc):
     records, unsupported = [], set()
     def add(*row):
         records.append(json.dumps(row, sort_keys=True, separators=(",",":")))
-    for key in ("$INSUNITS","$INSBASE","$DIMSTYLE","$TEXTSTYLE","$CLAYER","$CELTYPE",
+    for key in ("$INSUNITS","$INSBASE","$DIMSTYLE","$DIMSCALE","$DIMTXT","$TEXTSTYLE","$CLAYER","$CELTYPE",
                 "$LTSCALE","$MEASUREMENT","$ANGBASE","$ANGDIR","$LUNITS",
                 "$UCSXDIR","$UCSYDIR","$UCSORG"):
         add("header",key,stable(doc.header.get(key)))
     for layer in doc.layers:
-        add("layer",layer.dxf.name.casefold(),layer.dxf.color,layer.dxf.linetype.casefold(),
-            layer.dxf.flags,prop(layer,"lineweight"))
+        data = properties(layer, ("color","true_color","flags","lineweight","plot"))
+        data["linetype"] = layer.dxf.linetype.casefold()
+        if layer.has_xdata("AcCmTransparency"):
+            tags = layer.get_xdata("AcCmTransparency")
+            if len(tags) == 1 and tags[0].code == 1071:
+                data["transparency"] = tags[0].value
+            else:
+                unsupported.add("unexpected layer transparency payload")
+        add("layer", layer.dxf.name.casefold(), data)
+    for linetype in doc.linetypes:
+        tags = linetype.pattern_tags.tags
+        if linetype.pattern_tags.is_complex_type() or any(t.code == 74 and t.value for t in tags):
+            unsupported.add("complex linetype: " + linetype.dxf.name)
+        add("linetype", linetype.dxf.name.casefold(), stable(tags.get_first_value(40, 0.0)),
+            stable([tag.value for tag in tags if tag.code == 49]))
+    for style in doc.styles:
+        fields = properties(style, ("font","bigfont","flags","height","width","oblique","generation_flags"))
+        fields["extended_font"] = stable(style.get_extended_font_data())
+        add("text-style", style.dxf.name.casefold(), fields)
     for block in doc.blocks:
         owner = block.name.casefold()
-        add("block",owner,stable(block.block.dxf.base_point))
+        data = properties(block.block, ("base_point","flags"))
+        if block.block_record.is_block_layout:
+            data.update(properties(block.block_record, ("units","explode","scale")))
+        if any(obj.has_extension_dict or obj.xdata for obj in (block.block, block.block_record)):
+            unsupported.add("block extension data")
+        add("block",owner,data)
         if block.block.dxf.flags & 12:
             unsupported.add("external reference")
         for entity in block:
@@ -69,11 +110,17 @@ def inventory(doc):
                 unsupported.add(kind)
                 add("unmeasured",owner,kind)
                 continue
-            fields = {k:prop(entity,k) for k in (*FIELDS[kind],*COMMON)}
+            fields = properties(entity, (*FIELDS[kind],*COMMON))
             if kind == "LWPOLYLINE":
                 fields["vertices"] = stable(list(entity.get_points("xyseb")))
             if kind == "MTEXT":
-                fields["rotation_degrees"] = stable(entity.get_rotation())
+                direction = entity.get_text_direction()
+                if direction.is_null:
+                    unsupported.add("MTEXT zero text direction")
+                else:
+                    fields["text_direction"] = stable(direction.normalize())
+                # An omitted reference width and zero both mean unbounded text.
+                fields["width"] = fields["width"] or 0
                 if entity.has_columns:
                     unsupported.add("MTEXT columns")
             if kind == "INSERT" and entity.attribs:
@@ -89,7 +136,8 @@ def inventory(doc):
                 unsupported.add("entity extension data")
             add("entity",owner,kind,fields)
     for layout in doc.layouts:
-        add("layout",layout.name.casefold(),layout.block_record.dxf.name.casefold())
+        add("layout",layout.name.casefold(),layout.block_record.dxf.name.casefold(),
+            properties(layout, LAYOUT_PLOT_FIELDS))
     for obj in doc.objects:
         if obj.dxftype() in {"ACAD_PROXY_OBJECT","ACDB_EVALUATION_GRAPH","FIELD","XRECORD"}:
             unsupported.add(obj.dxftype())
@@ -152,7 +200,8 @@ def convert(source, archive, version, backend="libredwg", review=False):
         clean=not any((delta["missing"],delta["added"],delta["unmeasured"],audit.errors,audit.fixes))
         report=dict(status="checked-fields-match" if clean else "review-required",backend=backend,
                     version=version,decoder_audit_errors=len(audit.errors),decoder_audit_fixes=len(audit.fixes),
-                    tool_messages=chatter,tool_messages_need_review=any(chatter),comparison=delta)
+                    tool_messages=chatter,tool_messages_need_review=any(chatter),comparison=delta,
+                    outside_comparison=list(OUTSIDE_COMPARISON))
         if clean or review:
             package=root/"result.zip"
             with zipfile.ZipFile(package,"w",zipfile.ZIP_DEFLATED) as z:

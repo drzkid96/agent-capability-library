@@ -5,11 +5,25 @@ from pathlib import Path, PureWindowsPath
 import ezdxf
 
 
-def inspect(source, root):
+def inspect(source, root, host_dwg=None):
     root = Path(root).resolve()
     source = Path(source).resolve()
     if not source.is_relative_to(root):
         raise ValueError("place the DXF snapshot inside the handoff root")
+    host_files = [source]
+    if host_dwg is not None:
+        host_dwg = Path(host_dwg).resolve()
+        if (
+            host_dwg.suffix.lower() != ".dwg"
+            or not host_dwg.is_relative_to(root)
+            or not host_dwg.is_file()
+        ):
+            raise ValueError("specify the matching source DWG inside the handoff root")
+        host_files.append(host_dwg)
+
+    def belongs_to_host(path):
+        return any(path.samefile(host_file) for host_file in host_files)
+
     files = [
         p for p in root.rglob("*") if p.is_file() and p.resolve().is_relative_to(root)
     ]
@@ -26,7 +40,9 @@ def inspect(source, root):
             continue
         raw = obj.dxf.get("xref_path", "")
         path = PureWindowsPath(raw)
-        candidates = names.get(path.name.casefold(), []) if raw else []
+        candidates = [
+            p for p in names.get(path.name.casefold(), []) if not belongs_to_host(p)
+        ]
         exact = []
         if raw and not path.anchor:
             normalized = (source.parent / Path(*path.parts)).resolve()
@@ -36,6 +52,8 @@ def inspect(source, root):
                 )
         if len(exact) > 1:
             status = "ambiguous"
+        elif exact and belongs_to_host(exact[0]):
+            status = "self-reference"
         elif len(exact) == 1:
             status = "relative-match"
         elif not candidates:
@@ -59,8 +77,16 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("snapshot", type=Path)
     p.add_argument("package_root", type=Path)
+    p.add_argument(
+        "--host-dwg",
+        type=Path,
+        help="matching native host DWG to exclude from replacement candidates",
+    )
     a = p.parse_args()
-    rows = list(inspect(a.snapshot, a.package_root))
+    try:
+        rows = list(inspect(a.snapshot, a.package_root, a.host_dwg))
+    except (OSError, ValueError, ezdxf.DXFError) as exc:
+        p.exit(1, str(exc) + "\n")
     w = csv.DictWriter(
         sys.stdout,
         fieldnames=["block", "mode", "stored_path", "status", "package_candidates"],

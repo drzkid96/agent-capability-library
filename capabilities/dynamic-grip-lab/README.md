@@ -20,7 +20,11 @@ python src/grip_lab.py check examples/arm.json examples/witness.json 90
 
 The second command checks a synthetic 90° observation against an 8-unit arm. It returns a match when the base and free endpoint are both within 0.000001 drawing units. It also accepts reversed LINE endpoint order. A 30° expectation for the same observed line fails.
 
-APPLOAD the generated file, run **GLSEED**, then follow the [native Block Editor procedure](references/native-authoring.md). The generated definition begins as a static block. Binding the parameter and Rotate action in desktop AutoCAD is required to produce an interactive grip. [GRIPREAD.lsp](src/GRIPREAD.lsp) reports native dynamic property values. **GLWITNESS** prints the WCS endpoints of an exploded copy for an independent geometry check.
+For a project symbol, copy the example and set `name`, `length` and distinct `angles_degrees`. APPLOAD the generated file and run **GLSEED**. It inserts one horizontal LINE inside a static block at the origin. The command prints the block name, arm length and requested test angles. Those angles are check cases. To make the grip, bind the rotation parameter and action in desktop AutoCAD. [Block Editor procedure](references/native-authoring.md)
+
+APPLOAD **GRIPREAD.lsp** to get both measurement commands. **GRIPREAD** reports native dynamic properties. **GLWITNESS** prints WCS XY endpoints from an exploded copy. Supply the independently recorded, original insertion point as `base` in the witness. Use a unit-scale, zero-rotation reference when measuring its internal grip angle. Rotating a static INSERT can produce the same endpoints. [Measurement commands](src/GRIPREAD.lsp)
+
+The EASYEDIT command **DYNROTBLOCK** (alias **DRB**) takes selected drawing geometry, a new name, base and grip point. It creates and inserts the named block, opens BEDIT, and issues BPARAMETER Rotation and BACTIONTOOL Rotate for the block contents before BSAVE and BCLOSE. Test that command on a separate selection and verify its actual grip in the target Windows AutoCAD build. [DYNROTBLOCK command source](https://streetdesignstudio.github.io/downloads/autolisp/commands/DYNROTBLOCK.lsp)
 
 The Python compiler and checker have no external packages. The COM property probe requires Windows AutoCAD. The animation is a diagram of the expected motion.
 

@@ -1,18 +1,26 @@
 {
+  "source": "examples/make_fixture.py (R2000 DXF)",
   "writer_reader": "GNU LibreDWG 0.15",
   "second_decoder": "libdxfrw",
+  "second_decoder_scope": "Model-space entity classes and LWPOLYLINE XY/bulges only.",
   "results": [
     {
       "version": "r2000",
       "signature": "AC1015",
+      "status": "checked-fields-match",
       "checked_record_deltas": [
         0,
         0
       ],
+      "sample_pin_allow_explode": {
+        "source": 1,
+        "decoded": 1
+      },
       "decoded_audit": [
         0,
         0
       ],
+      "unmeasured": [],
       "writer_messages": "Warning: Object handle not found 31/0x1F in 30 objects of max 0x3C handles\nWarning: Object handle not found 31/0x1F in 30 objects of max 0x3C handles",
       "second_decoder_model_space": [
         "LINE",
@@ -42,14 +50,20 @@
     {
       "version": "r2004",
       "signature": "AC1018",
+      "status": "checked-fields-match",
       "checked_record_deltas": [
         0,
         0
       ],
+      "sample_pin_allow_explode": {
+        "source": 1,
+        "decoded": 1
+      },
       "decoded_audit": [
         0,
         0
       ],
+      "unmeasured": [],
       "writer_messages": "Warning: Object handle not found 31/0x1F in 30 objects of max 0x3C handles\nWarning: Object handle not found 31/0x1F in 30 objects of max 0x3C handles",
       "second_decoder_model_space": [
         "LINE",
@@ -79,14 +93,20 @@
     {
       "version": "r2007",
       "signature": "AC1021",
+      "status": "review-required",
       "checked_record_deltas": [
-        0,
-        0
+        1,
+        1
       ],
+      "sample_pin_allow_explode": {
+        "source": 1,
+        "decoded": 0
+      },
       "decoded_audit": [
         0,
         0
       ],
+      "unmeasured": [],
       "writer_messages": "Warning: Object handle not found 31/0x1F in 30 objects of max 0x3C handles\nWarning: Object handle not found 31/0x1F in 30 objects of max 0x3C handles",
       "second_decoder_model_space": [
         "LINE",
@@ -116,14 +136,20 @@
     {
       "version": "r2010",
       "signature": "AC1024",
+      "status": "review-required",
       "checked_record_deltas": [
-        0,
-        0
+        1,
+        1
       ],
+      "sample_pin_allow_explode": {
+        "source": 1,
+        "decoded": 0
+      },
       "decoded_audit": [
         0,
         0
       ],
+      "unmeasured": [],
       "writer_messages": "Warning: Object handle not found 31/0x1F in 30 objects of max 0x3C handles\nWarning: Object handle not found 31/0x1F in 30 objects of max 0x3C handles",
       "second_decoder_model_space": [
         "LINE",
@@ -153,14 +179,20 @@
     {
       "version": "r2013",
       "signature": "AC1027",
+      "status": "review-required",
       "checked_record_deltas": [
-        0,
-        0
+        1,
+        1
       ],
+      "sample_pin_allow_explode": {
+        "source": 1,
+        "decoded": 0
+      },
       "decoded_audit": [
         0,
         0
       ],
+      "unmeasured": [],
       "writer_messages": "Warning: Object handle not found 31/0x1F in 30 objects of max 0x3C handles\nWarning: Object handle not found 31/0x1F in 30 objects of max 0x3C handles",
       "second_decoder_model_space": [
         "LINE",
@@ -190,14 +222,20 @@
     {
       "version": "r2018",
       "signature": "AC1032",
+      "status": "review-required",
       "checked_record_deltas": [
-        0,
-        0
+        1,
+        1
       ],
+      "sample_pin_allow_explode": {
+        "source": 1,
+        "decoded": 0
+      },
       "decoded_audit": [
         0,
         0
       ],
+      "unmeasured": [],
       "writer_messages": "Warning: Object handle not found 31/0x1F in 30 objects of max 0x3C handles\nWarning: Object handle not found 31/0x1F in 30 objects of max 0x3C handles",
       "second_decoder_model_space": [
         "LINE",

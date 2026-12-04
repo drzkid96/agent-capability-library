@@ -2,6 +2,30 @@
 
 import argparse, csv, math, sys
 import ezdxf
+from ezdxf.lldxf.const import STD_SCALES
+
+
+def layout_plot_scale(settings):
+    if settings.get_default("plot_layout_flags") & 16:
+        preset = settings.get_default("standard_scale_type")
+        if preset == 0:
+            return "fit to paper", "check layout plot scale"
+        if preset not in STD_SCALES:
+            return f"standard preset {preset}", "check layout plot scale"
+        numerator, denominator = STD_SCALES[preset]
+        mode = "standard"
+    else:
+        numerator = settings.get_default("scale_numerator")
+        denominator = settings.get_default("scale_denominator")
+        mode = "custom"
+    unit_scale = (
+        0 < numerator < math.inf
+        and 0 < denominator < math.inf
+        and math.isclose(numerator, denominator)
+    )
+    return f"{mode} {numerator:g}:{denominator:g}", (
+        "" if unit_scale else "check layout plot scale"
+    )
 
 
 def report(doc, expected=None):
@@ -10,9 +34,18 @@ def report(doc, expected=None):
     for layout in doc.layouts:
         if layout.name.casefold() == "model":
             continue
+        plot_scale, plot_issue = layout_plot_scale(layout.dxf_layout.dxf)
         floating = [v for v in layout.query("VIEWPORT") if v.dxf.get("id", 0) != 1]
         if not floating:
-            yield dict(layout=layout.name, count=0, issue="no floating viewport")
+            issues = ["no floating viewport"]
+            if plot_issue:
+                issues.append(plot_issue)
+            yield dict(
+                layout=layout.name,
+                count=0,
+                issue="; ".join(issues),
+                layout_plot_scale=plot_scale,
+            )
         for v in floating:
             model_height = v.dxf.get("view_height", 0)
             scale = v.dxf.height / model_height if model_height > 0 else None
@@ -24,12 +57,8 @@ def report(doc, expected=None):
                 abs(direction.x) > 1e-9 or abs(direction.y) > 1e-9 or direction.z <= 0
             ):
                 issues.append("non-plan view: check projected length")
-            plot = layout.dxf_layout.dxf
-            if not math.isclose(
-                plot.get_default("scale_numerator"),
-                plot.get_default("scale_denominator"),
-            ):
-                issues.append("check layout plot scale")
+            if plot_issue:
+                issues.append(plot_issue)
             if not locked:
                 issues.append("unlocked")
             if scale is None:
@@ -42,6 +71,9 @@ def report(doc, expected=None):
                 issues.append("off")
             if flags & 1:
                 issues.append("perspective: verify plotted scale")
+            center = v.dxf.get_default("view_center_point")
+            target = v.dxf.get_default("view_target_point")
+            paper = v.dxf.center
             yield dict(
                 layout=layout.name,
                 count=len(floating),
@@ -52,6 +84,14 @@ def report(doc, expected=None):
                 twist_degrees=v.dxf.get("view_twist_angle", 0),
                 frozen_layers=" | ".join(v.frozen_layers),
                 issue="; ".join(issues),
+                view_center_x=center.x,
+                view_center_y=center.y,
+                target_x=target.x,
+                target_y=target.y,
+                target_z=target.z,
+                paper_center_x=paper.x,
+                paper_center_y=paper.y,
+                layout_plot_scale=plot_scale,
             )
 
 
@@ -73,6 +113,14 @@ if __name__ == "__main__":
             "twist_degrees",
             "frozen_layers",
             "issue",
+            "view_center_x",
+            "view_center_y",
+            "target_x",
+            "target_y",
+            "target_z",
+            "paper_center_x",
+            "paper_center_y",
+            "layout_plot_scale",
         ],
     )
     w.writeheader()

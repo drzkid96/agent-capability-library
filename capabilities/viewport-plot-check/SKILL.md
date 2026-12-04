@@ -1,17 +1,19 @@
 ---
 name: viewport-plot-check
-description: Use when sheets are being plotted or a reviewer reported a viewport scale mismatch. Export viewport counts, lock flags, scales and frozen layers for each sheet layout.
+description: Export DXF sheet viewport scales, positions, locks and frozen layers when checking framing, mixed-scale layouts or an issued plot.
 ---
 
-# Check viewport scales before plotting
+# Backcheck DXF layout viewports
 
-1. Establish the deliverable with the person who will use the result. For example, backcheck a sheet after panning or zooming. Collect sheet-layout dxf and intended paper/model factor and keep the original privately.
-2. Read README.md for the supported entities, scope and failure cases. Reproduce the synthetic example:
+1. Obtain the sheet-layout DXF and the intended paper/model factor in the drawing's units. Obtain the earlier snapshot if the reviewer needs to check a pan. Note deliberate detail scales.
+2. From this package directory, install the pinned dependency and run the fixture.
 
 ```sh
+python -m pip install -r requirements.txt
 python src/viewports.py examples/sheets.dxf --expected-factor 0.2
 ```
 
-3. Check the expected result. Layout1 has two floating viewports. The second has scale 0.25 and is unlocked. The first is locked at 0.20.
-4. Run on a working copy of the actual input. Preserve row IDs or handles and flag ambiguous or unmeasured results. Filter by layout and count the actual floating viewports. An empty layout gets a zero row.
-5. Hand the output to the named drafter or checker with the input revision, units or page frame where applicable, any exceptions, and what remains to be checked in the host application.
+3. Expect two rows on Layout1. Handle `2F` is locked at 0.20. Handle `30` is unlocked at 0.25. The export exits 0 and flags the second row.
+4. Substitute the project DXF and factor. Use one `count` per layout. An empty cover sheet has a zero row. The overall paper-space viewport (ID 1) is excluded.
+5. Compare matching handles across revisions for changes in view center, target, sheet position, twist or factor. Interpret off-scale detail views against their own intended scales. Include viewport-specific frozen layers, the active layout plot scale and outstanding `issue` values with the sheet and revision.
+6. Compare the actual plot with the sheet callouts and intended framing. For an approved sheet set, the separate Windows AutoCAD command VPLA can lock floating viewports across the drawing. [VPLA command](https://streetdesignstudio.github.io/cad/autolisp/#cmd-vpla) · [Field guide](README.md)

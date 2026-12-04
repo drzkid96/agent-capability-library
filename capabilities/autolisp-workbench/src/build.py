@@ -29,7 +29,7 @@ def build(manifest, destination):
             copy.write_text(source,encoding="utf-8")
             snapshots.append(copy)
             chunks.append(source.rstrip()+"\n")
-        findings=check(snapshots)
+        findings=check(snapshots, spec.get("local_prefixes", []))
         if findings:
             for item in findings:
                 item["file"]=names[int(Path(item["file"]).stem)]

@@ -141,6 +141,8 @@ def decide(ticket, row):
             "ambiguous" if status == "not-seen" else "field-confirmed"
         )
     validate(normalized)
+    if status == "no-coverage":
+        return "field-visit", row["basis"], None
     if ticket["earliest_image_month"] and row["method"] == "imagery":
         minimum = month(ticket["earliest_image_month"])
         if row["image_month"] in ("", "unknown") or month(row["image_month"]) < minimum:
@@ -211,7 +213,11 @@ def finish(folder, destination, observations=None):
                         for k in [
                             "asset_type",
                             "action",
+                            "search_area",
+                            "approach",
+                            "observed_feature",
                             "side_or_approach",
+                            "basis",
                             "method",
                             "position_source",
                             "reviewed_on",
@@ -237,10 +243,17 @@ def finish(folder, destination, observations=None):
                 "search_lat",
                 "search_lon",
                 "heading",
+                "earliest_image_month",
+                "method",
+                "status",
                 "side_or_approach",
                 "observed_feature",
+                "basis",
                 "reason",
+                "reviewed_on",
+                "image_month",
                 "view_reference",
+                "field_evidence_id",
             ],
             [r for r in all_rows if r["action"] == "field-visit"],
         )

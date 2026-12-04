@@ -1,8 +1,8 @@
 {
   "id": "block-takeoff",
   "title": "Reconcile a block quantity schedule",
-  "description": "Group placed INSERTs by definition, layer and optional attribute, with handles for backcheck.",
-  "version": "0.1.0",
+  "description": "Count direct INSERT and MINSERT placements in one DXF layout by definition, layer and optional attribute.",
+  "version": "0.2.0",
   "path": "capabilities/block-takeoff",
   "status": "validated",
   "license": "MIT",

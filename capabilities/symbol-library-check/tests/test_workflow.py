@@ -31,3 +31,20 @@ class Workflow(unittest.TestCase):
         self.assertTrue(
             any(r["handle"] == attr.dxf.handle for r in inspect(d, "ROOT")["findings"])
         )
+
+    def test_inline_color_checks_rendered_runs_and_reports_stored_units(self):
+        d = ezdxf.new(units=2)
+        block = d.blocks.new("SIGN")
+        block.block_record.dxf.units = 1
+        red = block.add_mtext(r"{\C1;STOP}")
+        green = block.add_mtext(r"{\c65280;EXIT}")
+        block.add_mtext(r"\\C1;literal {\C256;ByLayer} {\C0;ByBlock}")
+        line = block.add_line((0, 0), (4, 0), dxfattribs={"lineweight": -3})
+        result = inspect(d, "SIGN")
+        self.assertEqual(result["drawing_unit_code"], 2)
+        self.assertEqual(result["block_unit_code"], 1)
+        self.assertEqual(
+            [(r["handle"], r["reason"]) for r in result["findings"]],
+            [(red.dxf.handle, "fixed inline text color"), (green.dxf.handle, "fixed inline text color"),
+             (line.dxf.handle, "uses drawing default lineweight")],
+        )

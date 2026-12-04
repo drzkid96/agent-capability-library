@@ -1,8 +1,8 @@
 {
   "id": "polyline-quantity-check",
   "title": "Backcheck linear quantities from CAD",
-  "description": "Measure line, arc and bulged-polyline lengths by layer and expose unmeasured objects.",
-  "version": "0.1.0",
+  "description": "Measure supported model-space linework by layer in drawing units and report unmeasured entities.",
+  "version": "0.2.0",
   "path": "capabilities/polyline-quantity-check",
   "status": "validated",
   "license": "MIT",

@@ -5,13 +5,13 @@ description: Use when a reusable CAD symbol is about to be shared or plots with 
 
 # Check a block before adding it to a library
 
-1. Establish the deliverable with the person who will use the result. For example, publish a symbol for other drafters. Collect definition name and a dxf snapshot and keep the original privately.
-2. Read README.md for the supported entities, scope and failure cases. Reproduce the synthetic example:
+1. Obtain a DXF snapshot and the symbol's block definition name. Ask which colors or lineweights the symbol author intends to preserve.
+2. Run the example from the package directory.
 
 ```sh
 python src/symbols.py examples/symbol.dxf SAMPLE
 ```
 
-3. Check the expected result. The definition base is (2, 3, 0). A nested LINE has a fixed internal layer and an explicit color. The command exits 2 with both findings.
-4. Run on a working copy of the actual input. Preserve row IDs or handles and flag ambiguous or unmeasured results. Find the child block and handle that introduced the fixed color.
-5. Hand the output to the named drafter or checker with the input revision, units or page frame where applicable, any exceptions, and what remains to be checked in the host application.
+3. The example base is (2, 3, 0). A nested LINE in `INNER` has a fixed layer and color at handle `33`. The command prints JSON and exits 2 with the two findings.
+4. Run the checker on the named definition. Review each handle in its containing block. Read the root base together with the drawing and block unit codes. Inline colors in MTEXT and multiline attributes can also explain a color change.
+5. Send the JSON and snapshot revision to the block author. Insert the symbol on the intended host layer and inspect the placed attributes and plotted appearance in native CAD.

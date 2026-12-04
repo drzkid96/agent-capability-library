@@ -32,3 +32,13 @@ class Builds(unittest.TestCase):
                     build(f,p/"out.lsp")
                 self.assertFalse((p/"out.lsp").exists())
 
+    def test_manifest_can_require_local_helpers(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "part.lsp").write_text("(defun c:PART () (arm:misspelled))")
+            manifest = root / "build.json"
+            manifest.write_text(json.dumps({"sources": ["part.lsp"], "local_prefixes": ["arm:"]}))
+            with self.assertRaisesRegex(ValueError, "undefined-local"):
+                build(manifest, root / "out.lsp")
+            self.assertFalse((root / "out.lsp").exists())
+

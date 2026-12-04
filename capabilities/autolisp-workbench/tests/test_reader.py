@@ -37,3 +37,18 @@ class ReaderTests(unittest.TestCase):
             p.write_text("(entget) (trans '(1 2) 0) (setq 42 1) (setq okay 1)")
             self.assertEqual(sorted(r["code"] for r in check([p])),["arity","arity","binding"])
 
+    def test_scoped_missing_direct_calls(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp) / "action.lsp"
+            p.write_text("(defun c:RUN () (arm:missing) (external:hook) '(arm:data))")
+            self.assertEqual(check([p]), [])
+            issues = check([p], ["ARM:"])
+            self.assertEqual([(i["code"], i["message"]) for i in issues],
+                             [("undefined-local", "no definition in these sources for arm:missing")])
+
+    def test_top_level_progn_definitions(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp) / "wrapped.lsp"
+            p.write_text("(progn (progn (defun arm:length (x) x))) (arm:length)")
+            self.assertEqual([i["code"] for i in check([p], ["arm:"])], ["arity"])
+

@@ -8,7 +8,7 @@
         (entmake '((0 . "LINE") (8 . "0") (10 0.0 0.0 0.0) (11 @LENGTH@ 0.0 0.0)))
         (entmake '((0 . "ENDBLK")))
         (entmake '((0 . "INSERT") (8 . "0") (2 . "@NAME@") (10 0.0 0.0 0.0)))))
-      (princ (if ok "\nSeed ready. Open the definition in BEDIT to bind the rotation action."
+      (princ (if ok "\nSeed @NAME@ ready. Bind Rotate to its @LENGTH@-unit LINE in BEDIT. Test angles (degrees): @TEST_STATES@."
                      "\nCreation failed. Discard this scratch drawing."))))
   (princ))
 (princ)

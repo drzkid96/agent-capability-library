@@ -108,7 +108,14 @@ BUILTINS = {"car": (1,1), "cdr": (1,1), "cons": (2,2), "assoc": (2,2),
             "vl-catch-all-apply": (2,2), "numberp": (1,1)}
 
 
-def check(paths):
+def check(paths, local_prefixes=()):
+    """Check direct calls. Optional prefixes identify helpers supplied by this build."""
+    if not isinstance(local_prefixes, (list, tuple)) or any(
+        not isinstance(prefix, str) or not re.fullmatch(r"[a-zA-Z][a-zA-Z0-9_-]*:", prefix)
+        for prefix in local_prefixes
+    ):
+        raise ValueError("local_prefixes must be a list of namespace prefixes such as aw:")
+    prefixes = tuple(prefix.lower() for prefix in local_prefixes)
     findings, definitions, calls = [], {}, []
 
     def note(path, node, code, message, severity="error"):
@@ -122,6 +129,10 @@ def check(paths):
         name = symbol(items[0])
         args = items[1:]
         if name == "quote":
+            return
+        if top and name == "progn":
+            for expr in args:
+                visit(path, expr, top=True)
             return
         if name in ("defun", "defun-q", "lambda"):
             skip = 0 if name == "lambda" else 1
@@ -180,6 +191,8 @@ def check(paths):
                 note(path, node, "arity", f"{name} accepts {low}..{high} argument(s), got {arity}")
         elif dialect and name not in definitions:
             note(path, node, "dialect", f"check availability or supply a definition for {name}", "warning")
+        elif name not in definitions and name.startswith(prefixes):
+            note(path, node, "undefined-local", f"no definition in these sources for {name}")
     return findings
 
 
@@ -188,6 +201,8 @@ def main():
     parser.add_argument("paths", nargs="+", type=Path)
     parser.add_argument("--json", action="store_true")
     parser.add_argument("--strict", action="store_true", help="also fail on warnings")
+    parser.add_argument("--local-prefix", action="append", default=[], metavar="NAME:",
+                        help="require direct calls with this prefix to resolve within the sources")
     args = parser.parse_args()
     paths = []
     for path in args.paths:
@@ -198,7 +213,10 @@ def main():
             paths.extend(matches)
         else:
             paths.append(path)
-    results = check(list(dict.fromkeys(p.resolve() for p in paths)))
+    try:
+        results = check(list(dict.fromkeys(p.resolve() for p in paths)), args.local_prefix)
+    except ValueError as exc:
+        parser.error(str(exc))
     if args.json:
         print(json.dumps(results, indent=2))
     else:

@@ -18,10 +18,12 @@ Use Python 3.10+ and install the pinned dependency with `python -m pip install -
 python src/markups.py examples/review.pdf
 ```
 
-Two comments become two open backcheck items. On the cropped, rotated sheet the first annotation center is 60 pt from the displayed left and 50 pt from the top.
+Two comments become two open backcheck items. On the cropped, rotated sheet the first annotation center is 60 pt from the displayed left and 50 pt from the top. Each CSV row identifies the source filename and SHA-256 digest. An ID such as `p1-1` identifies the annotation's position in that exact PDF revision.
 
-Reads actual PDF annotation objects. It handles 0°, 90°, 180° and 270° page rotation, CropBox and user-unit scaling. Locations are page points measured from the displayed top left. They are unsuitable as model-space coordinates without an independently checked mapping. Flattened markup and scanned handwriting require visual review. IDs apply to the same source PDF revision.
+The queue reads text and free-text notes, highlights, underlines, strikeouts, squiggles, ink, squares, circles, lines, polygons, polylines, stamps and carets. It keeps the plain comment or extracts readable text from rich content. A reply carries its same-page parent ID and any stored review state. `disposition` starts open for the drafting backcheck. Review a source state such as `Completed` with its parent before assigning work.
+
+The location is the center of the annotation rectangle in displayed page points. The calculation uses the CropBox, quarter-turn rotation and PDF user unit. For a leader or ink annotation, open the original to see the feature indicated. Mapping that point to CAD requires a separate sheet-to-model relationship. Flattened markup, scanned handwriting and graphical marks with no comment text require visual review.
 
 ![Worked example animated diagram](media/walkthrough.gif)
 
-[Agent skill](SKILL.md) · [Test record](VALIDATION.md) · [Related SDS command](https://streetdesignstudio.github.io/cad/autolisp/#cmd-explayall) · [Technical reference](https://pypdf.readthedocs.io/en/stable/user/reading-pdf-annotations.html) · [License](LICENSE)
+[Agent skill](SKILL.md) · [Test record](VALIDATION.md) · [PDF annotation reference](https://pypdf.readthedocs.io/en/stable/user/reading-pdf-annotations.html) · [License](LICENSE)

@@ -17,11 +17,15 @@ Two picks and an entry direction define a symmetric pair of circular arcs. The n
 python src/curve.py 0 0 12 4 --heading-degrees 0
 ```
 
-Expected midpoint **(6, 2)** and radius **10**. Each outgoing bulge has magnitude about **0.162278**, with opposite signs. The Python result lists the three vertices in order. In CAD, APPLOAD [PLANARC.lsp](src/PLANARC.lsp) and type **PLANARC**. The current UCS X direction sets the starting tangent. The endpoint must lie forward, with a nonzero perpendicular offset and equal elevation.
+Expected midpoint **(6, 2)** and radius **10**. The first bulge is **+0.162278** and the second is **−0.162278**. Python returns three ordered `[x, y, bulge]` vertices and one WCS `elevation` for DXF group 38. Two XY points use elevation zero. Two XYZ points must agree in elevation within the tolerance, which defaults to 1e−9 drawing units. For a right-hand offset at elevation 5, run `python src/curve.py 0 0 5 12 -4 5 --heading-degrees 0`. The `solve` API takes radians. The CLI takes degrees and accepts `--tolerance`.
+
+In CAD, APPLOAD [PLANARC.lsp](src/PLANARC.lsp) and type **PLANARC**. The current horizontal UCS X direction sets the starting tangent. The endpoint must lie forward, with a nonzero perpendicular offset and equal WCS elevation. PLANARC creates the editable entity in the drawing. To write a DXF from the Python result, pass `vertices` to `add_lwpolyline(..., format="xyb", dxfattribs={"elevation": result["elevation"]})` in ezdxf.
 
 For forward run *u* and signed left offset *v*, the common radius is *(u² + v²) / (4 |v|)*. The first arc sweeps *2 atan2(v,u)*. DXF stores the tangent of one quarter of that sweep in the starting vertex’s bulge. The second arc negates it. The common point is the midpoint of the endpoint chord. The implementation converts the picked points and axis into WCS before constructing a horizontal polyline at the starting elevation.
 
-In a blank drawing, set a rotated horizontal UCS with [CPLAN](https://streetdesignstudio.github.io/cad/autolisp/#cmd-cplan), try offsets on both sides, and return with [CWORLD](https://streetdesignstudio.github.io/cad/autolisp/#cmd-cworld). Inspect the three vertices and their 42 codes. The existing [RCURVE command](https://streetdesignstudio.github.io/cad/autolisp/#cmd-rcurve) remains available in the drafting catalog. The Python kernel is unit-agnostic and has no external dependencies.
+In a blank drawing, set a rotated horizontal UCS with [CPLAN](https://streetdesignstudio.github.io/cad/autolisp/#cmd-cplan), try offsets on both sides, and return with [CWORLD](https://streetdesignstudio.github.io/cad/autolisp/#cmd-cworld). Inspect the three vertices and their 42 codes. The Python kernel is unit-agnostic and has no external dependencies.
+
+The EASYCREATE command RCURVE also starts from two picks and the UCS X direction. Its source constructs two ARC entities with center Z set to zero, invokes PEDIT Join, and checks whether one LWPOLYLINE remains. Inspect its join message and resulting entities when testing the catalog command in desktop AutoCAD. The independent PLANARC routine here writes one bulged LWPOLYLINE directly at the picked elevation. [RCURVE command source](https://streetdesignstudio.github.io/downloads/autolisp/commands/RCURVE.lsp)
 
 ![Plan reverse-curve kernel illustrated walkthrough](media/walkthrough.gif)
 

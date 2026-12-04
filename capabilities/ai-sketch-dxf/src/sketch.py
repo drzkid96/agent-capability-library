@@ -4,7 +4,12 @@ import argparse, json, math, os, re, tempfile
 from pathlib import Path
 import ezdxf
 
-UNITS = {"mm": 4, "m": 6, "ft": 2, "in": 1}
+UNITS = {"mm": 4, "m": 6, "ft": 2, "in": 1, "us-ft": 21}
+FIELDS = {
+    "line": {"points"},
+    "polyline": {"points", "closed"},
+    "circle": {"center", "radius"},
+}
 
 
 def xy(value):
@@ -18,6 +23,9 @@ def xy(value):
 
 
 def compile_job(job, out):
+    extra = set(job) - {"unit", "bounds", "objects", "metadata"}
+    if extra:
+        raise ValueError("unsupported sketch field(s): " + ", ".join(sorted(extra)))
     unit = job["unit"]
     bounds = job["bounds"]
     if unit not in UNITS or len(bounds) != 2:
@@ -32,8 +40,9 @@ def compile_job(job, out):
     rows = job["objects"]
     if not isinstance(rows, list) or not 1 <= len(rows) <= 5000:
         raise ValueError("provide 1 to 5000 objects")
-    doc = ezdxf.new("R2010")
+    doc = ezdxf.new("R2018" if unit == "us-ft" else "R2010")
     doc.units = UNITS[unit]
+    doc.header["$MEASUREMENT"] = 0 if unit in {"in", "ft", "us-ft"} else 1
     doc.appids.new("SKETCH_ID")
     doc.header["$DIMSTYLE"] = "Standard"
     ids = set()
@@ -41,6 +50,11 @@ def compile_job(job, out):
         ident = r["id"]
         layer = r["layer"]
         kind = r["type"]
+        if kind not in FIELDS:
+            raise ValueError(f"{ident}: unsupported primitive {kind}")
+        extra = set(r) - {"type", "layer", "id", "metadata"} - FIELDS[kind]
+        if extra:
+            raise ValueError(f"{ident}: unsupported {kind} field(s): " + ", ".join(sorted(extra)))
         if (
             not all(
                 isinstance(s, str) and re.fullmatch("[A-Za-z0-9_-]{1,63}", s)
@@ -62,9 +76,12 @@ def compile_job(job, out):
         elif kind == "polyline":
             pts = [xy(p) for p in r["points"]]
             closed = r.get("closed", False)
+            if closed and len(pts) > 1 and pts[0] == pts[-1]:
+                pts.pop()
             if (
                 type(closed) != bool
                 or len(pts) < (3 if closed else 2)
+                or (closed and len(set(pts)) < 3)
                 or any(a == b for a, b in zip(pts, pts[1:]))
                 or not all(map(inside, pts))
             ):
@@ -84,8 +101,6 @@ def compile_job(job, out):
             ):
                 raise ValueError(f"{ident}: invalid circle extent")
             e = m.add_circle(center, radius, dxfattribs=attrs)
-        else:
-            raise ValueError(f"{ident}: unsupported primitive {kind}")
         e.set_xdata("SKETCH_ID", [(1000, ident)])
     out = Path(out)
     if out.exists() or out.suffix.lower() != ".dxf":

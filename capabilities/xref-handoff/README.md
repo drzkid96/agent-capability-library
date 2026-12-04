@@ -1,27 +1,34 @@
-![Check a drawing transmittal for missing xrefs diagram](media/header.png)
+![Stored xref paths and matching files in a handoff folder](media/header.png)
 
-# Check a drawing transmittal for missing xrefs
+# Find missing xrefs in a CAD handoff
 
-List missing or ambiguous drawing references against the actual delivery folder. Send back the missing reference list before anyone starts drafting.
-
-| When it comes up | What to bring | What goes back to the team |
-| --- | --- | --- |
-| Receive a drawing from a consultant | DXF snapshot plus the extracted handoff folder | Send back the missing reference list before anyone starts drafting. |
-| Move a package to a new shared drive | Stored xref paths and the proposed folder tree | Review unique repath candidates. Two files named base.dxf need an owner decision. |
-| Prepare a CAD issue | A snapshot for each host and nested source beside its DWG | Resolve attachments and overlays before eTransmit. Run again on the extracted issue folder. |
+Give the document controller a list of files to request and the drafter a list of paths to repair. The script compares external-reference block definitions in one DXF snapshot with the files inside an extracted delivery folder.
 
 ### Run the example
 
-Use Python 3.10+ and install the pinned dependency with `python -m pip install -r requirements.txt`. Run from this package directory. Redirect CSV output to a new file when handing it to another reviewer.
+From this package directory, use Python 3.10+ and install the pinned dependency.
 
 ```sh
+python -m pip install -r requirements.txt
 python src/xrefs.py examples/host.dxf examples
 ```
 
-One relative match, one missing attachment, one overlay with two possible files. The example exits 2 because it needs action.
+| Block | Mode | Stored path | Result |
+| --- | --- | --- | --- |
+| GRID | Attachment | `refs/grid.dxf` | Relative path matches the packaged file |
+| SURFACE | Attachment | `terrain.dwg` | Missing from the package |
+| BASE | Overlay | `old/base.dxf` | Two possible replacements, `alt/base.dxf` and `refs/base.dxf` |
 
-Reads external-reference block flags and stored paths. Resolves paths relative to the host snapshot and restricts candidates to the supplied folder. A unique basename is only a repath suggestion. Each host is inspected separately. Fonts, raster attachments and plot styles belong to a wider eTransmit review. The tool neither opens a referenced DWG nor edits its stored path.
+The example exits **2**, with all three rows on standard output. Exit 0 means every reported direct reference had a relative match, or the host contained no xref definitions.
 
-![Worked example animated diagram](media/walkthrough.gif)
+### Use it on an issue set
 
-[Agent skill](SKILL.md) · [Test record](VALIDATION.md) · [Related SDS command](https://streetdesignstudio.github.io/cad/autolisp/#cmd-xrl) · [Technical reference](https://www.autodesk.com/support/technical/article/caas/sfdcarticles/sfdcarticles/XREF-in-AutoCAD-is-Unresolved.html) · [License](LICENSE)
+1. Extract the delivery into a new folder. Keep each DXF snapshot alongside its matching source drawing. Point the command at the snapshot and the extracted root. If the package includes the native host, identify it with `--host-dwg path/to/source.dwg` so the script excludes it from replacement candidates.
+2. Read the CSV by block and stored path. Relative paths are resolved from the host directory, case-insensitively. A `repath-candidate` is a unique packaged basename for a broken or absolute path. Confirm its revision before changing the CAD path. Resolve `ambiguous` rows with the sender. A direct reference to the host snapshot is flagged `self-reference`.
+3. Repeat for every nested source. A top-level host can resolve `refs/base.dxf` and exit 0 while that base is missing `curb.dwg`. Check the dependency tree for cycles in CAD. Opening and plotting the extracted package also checks drawing content, fonts, raster files and plot styles.
+
+After correcting paths in the live drawing, the separate Windows AutoCAD command XRL reloads a saved selection, a picked set, or all xrefs. Its SaveAll option can save open, modified source drawings first. [XRL command](https://streetdesignstudio.github.io/cad/autolisp/#cmd-xrl)
+
+![Worked xref example](media/walkthrough.gif)
+
+[Agent instructions](SKILL.md) · [Python source](src/xrefs.py) · [Validation](VALIDATION.md) · [Autodesk xref troubleshooting](https://www.autodesk.com/support/technical/article/caas/sfdcarticles/sfdcarticles/XREF-in-AutoCAD-is-Unresolved.html) · [License](LICENSE)

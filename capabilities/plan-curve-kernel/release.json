@@ -1,8 +1,8 @@
 {
   "id": "plan-curve-kernel",
   "title": "Plan reverse-curve kernel",
-  "description": "Create one three-vertex bulged polyline and independently check its radius and tangent continuity.",
-  "version": "0.1.1",
+  "description": "Compute the vertices and signed bulges of a planar reverse curve and provide a native one-polyline command.",
+  "version": "0.2.0",
   "path": "capabilities/plan-curve-kernel",
   "status": "experimental",
   "license": "MIT",

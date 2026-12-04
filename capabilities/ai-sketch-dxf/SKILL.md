@@ -5,13 +5,13 @@ description: Use when a user has an AI-generated dimensioned sketch or wants a f
 
 # Turn an AI sketch into editable CAD geometry
 
-1. Establish the deliverable with the person who will use the result. For example, convert a dimensioned meeting sketch into review linework. Collect agent-authored json with measured xy points, units and working bounds and keep the original privately.
-2. Read README.md for the supported entities, scope and failure cases. Reproduce the synthetic example:
+1. Obtain a dimensioned sketch or other measured XY source and agree on the origin, axes and working bounds. Create the JSON from `examples/sketch.json`. Use `ft` for international feet and `us-ft` for US survey feet. Record the coordinate frame and source with the job.
+2. Model lines, circles and straight-segment polylines on named layers. Give each object a stable ID. Use the example command from the package directory.
 
 ```sh
 python src/sketch.py examples/sketch.json concept.dxf
 ```
 
-3. Check the expected result. One edge polyline, one post circle and one tie line are written on separate layers, in metres. The output reports all three source IDs.
-4. Run on a working copy of the actual input. Preserve row IDs or handles and flag ambiguous or unmeasured results. Compile each to a new drawing and compare by layer and stable object ID.
-5. Hand the output to the named drafter or checker with the input revision, units or page frame where applicable, any exceptions, and what remains to be checked in the host application.
+3. Check for the edge polyline, post circle and tie line on separate layers in metres. The command writes an editable DXF and prints the three source IDs as JSON.
+4. Identify curves, blocks or unknown dimensions in the source before compiling. An unsupported field such as `bulges` fails the build. For a closed polygon ring the first coordinate may also appear at the end.
+5. Give the drafter the source JSON, its coordinate-frame record and the new DXF. Open the overlay and compare a known dimension and control point against the source. To compare alternatives, use the same frame and stable IDs in both jobs.

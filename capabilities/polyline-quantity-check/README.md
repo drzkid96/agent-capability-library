@@ -20,8 +20,14 @@ python src/lengths.py examples/quantity.dxf --layer MEASURE --totals
 
 A 5-unit LINE plus a semicircular bulged segment with radius 1 totals 8.14159265 drawing units. A text label is counted as unmeasured.
 
-Reports geometric length in drawing units. LINE uses 3-D distance and planar ARC and LWPOLYLINE use their object-plane lengths. Polyline bulge encodes circular sweep, including negative and major arcs. INSERT contents, splines, widths, double-stripe multipliers, overlaps, station equations and pay-item rules are outside the measured total. Confirm drawing units and the intended payment basis.
+Choose one or more layers with repeated `--layer` arguments. The totals combine different capitalization of one CAD layer. A defined empty layer gets a zero row. An unknown name stops the report and identifies the missing layer. Totals include the number of unmeasured objects and the number of measured objects flagged for review. Omit `--totals` for the DXF handle, stored layer, entity type, length, warning and drawing insertion-unit code for each object.
+
+LINE uses 3-D distance. ARC and LWPOLYLINE use object-plane length, including a closing segment and negative or major bulges. A full-turn ARC with start 0° and end 360° retains its circumference. A circle, legacy POLYLINE, INSERT or spline is counted as an unmeasured object on the selected layer. The tool inspects direct model-space entities. Widths, double-stripe multipliers, overlaps, station equations and pay-item adjustments require a separate decision.
+
+Quantities are in drawing units. The DXF insertion-unit code accompanies both CSVs. Codes 2, 6 and 21 mean international feet, metres and US survey feet, respectively. Code 0 requires confirmation from the drawing owner. Check one known dimension and the project's payment basis before using the total in an estimate.
+
+For a native raw-quantity workbook, QTYBASE collects layer/type totals and can include supported block attributes or states. [QTYBASE command](https://streetdesignstudio.github.io/cad/autolisp/#cmd-qtybase)
 
 ![Worked example animated diagram](media/walkthrough.gif)
 
-[Agent skill](SKILL.md) · [Test record](VALIDATION.md) · [Related SDS command](https://streetdesignstudio.github.io/cad/autolisp/#cmd-qtybase) · [Technical reference](https://ezdxf.readthedocs.io/en/stable/dxfentities/lwpolyline.html) · [License](LICENSE)
+[Agent skill](SKILL.md) · [Test record](VALIDATION.md) · [Lightweight polyline reference](https://ezdxf.readthedocs.io/en/stable/dxfentities/lwpolyline.html) · [License](LICENSE)

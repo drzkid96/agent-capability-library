@@ -1,8 +1,10 @@
 # Validation record
 
-**Release 0.1.1 · experimental.** Debian 13 on x86-64, CPython 3.12.16. The source and fixtures in this package were authored for public distribution. The graphics use synthetic geometry and observations.
+**Release 0.2.0 · experimental.** Debian 13 on x86-64, CPython 3.12.16. The source and fixtures in this package were authored for public distribution. The graphics use synthetic geometry and observations.
 
-Five Python tests exercise generation, input validation, endpoint orientation, a displaced anchor and a wrong angle. The compiled sample seed and GRIPREAD passed static checks. No native action authoring, dragging, BTESTBLOCK or reopen test ran in this environment. The shipped witness is synthetic.
+Six Python tests exercise generation, input validation, endpoint order, a displaced anchor, and a wrong or equivalent angle. The custom 12.5-unit PIVOT_ARM seed prints its 37° and −58° acceptance states. Synthetic observations at both angles matched, and the −58° witness failed when checked against 37°. The compiled seed and GRIPREAD passed the portable static checker.
+
+Native action binding, dragging, BTESTBLOCK and save/reopen remain unverified. The shipped witness is synthetic. The independent DYNROTBLOCK command was reviewed in source. Its Windows AutoCAD prompt stream and resulting grip still require native execution.
 
 Run the included suite from this directory:
 

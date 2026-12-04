@@ -1,0 +1,3 @@
+# Preserve the published source byte hashes on every checkout.
+autolisp/commands/*.lsp -text
+autolisp/suites/*.lsp -text

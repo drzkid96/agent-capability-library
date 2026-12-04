@@ -23,7 +23,7 @@ python src/build.py examples/build.json hello-build.lsp
 python src/lspcheck.py --json hello-build.lsp
 ```
 
-APPLOAD `hello-build.lsp` in a blank drawing. The console prints the same 16-character revision as the build command. Type **AWHELLO**. For an in-CAD structural check, APPLOAD [LSPVERIFY.lsp](src/LSPVERIFY.lsp), type **LSPVERIFY**, and choose the file to inspect. The command reads one file and reports its first unclosed string, block comment, unmatched opening or unexpected close. It never executes the selected file.
+APPLOAD `hello-build.lsp` in a blank drawing and compare the 16-character console banner with the build command's output. Then type **AWHELLO**. For an in-CAD structural check, APPLOAD [LSPVERIFY.lsp](src/LSPVERIFY.lsp), type **LSPVERIFY**, and choose the file to inspect. It reads the file as text and reports the location of an unexpected close or an unclosed string, block comment or list.
 
 | Tool | Use it for |
 | --- | --- |
@@ -33,7 +33,17 @@ APPLOAD `hello-build.lsp` in a blank drawing. The console prints the same 16-cha
 | [text-angle.lsp](src/text-angle.lsp) | AWTEXTANGLE rotates ordinary TEXT and checks its stored alignment anchor. |
 | [probe-document.lsp](src/probe-document.lsp) | AWDOCPROBE reads text by document name and handle using Windows ActiveX. |
 
-Start with the [failure notebook](references/cad-notebook.md) when code loads but the drawing looks wrong. The [catalog crosswalk and LISPY handoff](references/catalog.md) connect the examples to the existing SDS commands. The verifier expects UTF-8 or UTF-8 with BOM. Convert legacy sources to a working UTF-8 copy first. Indirect calls, dynamic bindings, native command prompt streams and CAD semantics require separate tests.
+### Check a project build
+
+List the source files in load order beneath the manifest directory. For example, the rotation and reverse-curve tools can share a manifest after copying the generated arm seed, PLANARC.lsp and GRIPREAD.lsp into one source folder:
+
+```json
+{"sources":["arm.lsp","PLANARC.lsp","GRIPREAD.lsp"],"local_prefixes":["gl:"]}
+```
+
+The checker looks up direct calls to functions defined in the source set, including definitions inside a top-level `progn`. For names the project owns, `local_prefixes` makes a missing direct helper such as `gl:raed` a build error. The standalone equivalent is `python src/lspcheck.py --strict --local-prefix gl: arm.lsp PLANARC.lsp GRIPREAD.lsp`. Other names can come from the CAD host, a separately loaded library, or a typo. A passing source check leaves those names, quoted callbacks, load-time execution order, native command prompts and entity side effects for the CAD operator to exercise.
+
+Start with the [failure notebook](references/cad-notebook.md) when code loads but the drawing looks wrong. The [catalog crosswalk and LISPY handoff](references/catalog.md) connect the examples to the existing SDS commands. The verifier expects UTF-8 or UTF-8 with BOM. Convert legacy sources to a working UTF-8 copy first.
 
 ![AutoLISP workbench illustrated walkthrough](media/walkthrough.gif)
 

@@ -1,8 +1,8 @@
 {
   "id": "pdf-redline-queue",
   "title": "Turn PDF markups into a drafting backcheck list",
-  "description": "Extract review annotations, page labels and crop-aware page positions into an editable CSV queue.",
-  "version": "0.1.0",
+  "description": "Export supported PDF annotation records with sheet labels, review information and crop-aware positions.",
+  "version": "0.2.0",
   "path": "capabilities/pdf-redline-queue",
   "status": "validated",
   "license": "MIT",

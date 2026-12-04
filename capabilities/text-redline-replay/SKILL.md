@@ -1,18 +1,21 @@
 ---
 name: text-redline-replay
-description: Use when a reviewer has approved exact plain-text edits on specific drawing objects. Replay a reviewed edit list against specific DXF text handles and verify each saved replacement.
+description: Inventory top-level DXF TEXT and MTEXT, apply approved whole-string edits by drawing revision and handle, and verify saved replacements.
 ---
 
-# Apply approved sheet-text redlines
+# Replay approved sheet-text redlines
 
-1. Establish the deliverable with the person who will use the result. For example, the same wording appears on a sheet and in model space. Collect exported inventory with the approved layout and handle and keep the original privately.
-2. Read README.md for the supported entities, scope and failure cases. Reproduce the synthetic example:
+1. Obtain the exact input DXF and the approved replacements for identifiable notes. Use an interchange snapshot that can be rewritten with ezdxf.
+2. From this package directory, run the fixture with an unused output filename.
 
 ```sh
+python -m pip install -r requirements.txt
 python src/redlines.py list examples/notes.dxf
 python src/redlines.py apply examples/notes.dxf examples/approved.csv revised.dxf
+python src/redlines.py list revised.dxf
 ```
 
-3. Check the expected result. One paper-space note changes to VERIFY CLEARANCE. Identical text in model space retains its original value.
-4. Run on a working copy of the actual input. Preserve row IDs or handles and flag ambiguous or unmeasured results. Write a revised DXF and confirm each object after reopening it.
-5. Hand the output to the named drafter or checker with the input revision, units or page frame where applicable, any exceptions, and what remains to be checked in the host application.
+3. Expect `1 verified edit`. `Layout1` handle `30` changes to `VERIFY CLEARANCE`. `Model` handle `2F` keeps `CHECK DIMENSION`.
+4. For project work, redirect `list` to a CSV. Import the handle as text. Keep only approved rows marked `plain text` and fill `after` with complete nonempty replacement strings. Preserve the revision hash, layout, layer, handle and exact old text. Re-export and reconcile approvals whenever the source revision changes.
+5. Run `apply` with the source, approved CSV and a new DXF filename. One unsupported or stale row rejects the batch. Fields, escaped text and formatted MTEXT require a native edit. Direct layout TEXT and MTEXT are the only inventoried objects. Check a title-block attribute or block-definition note separately.
+6. Return the approved handles, saved DXF and readback count. Check note fit on the plotted sheet. For an interactive multi-drawing operation, PSFR finds and replaces paper-space text across open drawings in Windows AutoCAD. [PSFR command](https://streetdesignstudio.github.io/cad/autolisp/#cmd-psfr) · [CSV workflow](README.md)

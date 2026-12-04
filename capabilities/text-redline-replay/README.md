@@ -1,28 +1,31 @@
-![Apply approved sheet-text redlines diagram](media/header.png)
+![An approved edit targets one drawing note](media/header.png)
 
-# Apply approved sheet-text redlines
+# Apply an approved redline to one exact DXF note
 
-Replay a reviewed edit list against specific DXF text handles and verify each saved replacement. Apply just the requested paper-space redline.
-
-| When it comes up | What to bring | What goes back to the team |
-| --- | --- | --- |
-| The same wording appears on a sheet and in model space | Exported inventory with the approved layout and handle | Apply just the requested paper-space redline. |
-| A reviewer returns a spreadsheet of label corrections | Exact source snapshot plus edited before/after rows | Write a revised DXF and confirm each object after reopening it. |
-| A new drawing revision arrives mid-backcheck | Original approved CSV and newer source file | Reject the old list before making any change. Export again from the current drawing. |
+`CHECK DIMENSION` appears in model space and on a sheet. The reviewer approved a change to the sheet copy. Export the text handles, keep the approved rows, and save a new DXF with each changed string checked after reopening.
 
 ### Run the example
 
-Use Python 3.10+ and install the pinned dependency with `python -m pip install -r requirements.txt`. Run from this package directory. Redirect CSV output to a new file when handing it to another reviewer.
+From this package directory, use Python 3.10+ and choose a new output filename.
 
 ```sh
+python -m pip install -r requirements.txt
 python src/redlines.py list examples/notes.dxf
 python src/redlines.py apply examples/notes.dxf examples/approved.csv revised.dxf
+python src/redlines.py list revised.dxf
 ```
 
-One paper-space note changes to VERIFY CLEARANCE. Identical text in model space retains its original value.
+The command reports `1 verified edit`. Handle `30` on `Layout1` now reads `VERIFY CLEARANCE`. Model-space handle `2F` still reads `CHECK DIMENSION`.
 
-Pins the source SHA-256, entity handle, owning layout, layer and exact old string. Remove rows that have no approved change. Native fields, MTEXT formatting codes and legacy escaped symbols require a native text edit. Keep the source drawing. Use this workflow on interchange snapshots suitable for an ezdxf rewrite; complex native DWGs need an equivalent native edit and save/reopen acceptance.
+### Prepare a reviewer’s CSV
 
-![Worked example animated diagram](media/walkthrough.gif)
+1. Export `list` for the exact DXF revision. The inventory covers standalone TEXT and MTEXT directly in model space and paper layouts. Inspect `edit_status` for linked fields, formatting and escape codes. Title-block attributes (ATTRIB), text inside block definitions, and dimensions are outside this inventory.
+2. Keep only approved plain-text rows. Leave the SHA-256, handle, layout, layer and `before` values intact. Import handles as text in a spreadsheet. Enter the complete replacement in `after`. A blank replacement rejects the schedule.
+3. Run `apply` with a new output path. A stale revision, duplicate handle, scope mismatch or unsupported edit rejects the whole schedule before delivery. An older six-column approval CSV still works.
+4. Open the revised drawing or PDF to check fit, wrapping, clearances and sheet placement. The verification message confirms the saved strings by handle. Use an interchange DXF suitable for an ezdxf rewrite and a destination folder that supports hard links.
 
-[Agent skill](SKILL.md) · [Test record](VALIDATION.md) · [Related SDS command](https://streetdesignstudio.github.io/cad/autolisp/#cmd-psfr) · [Technical reference](https://help.autodesk.com/cloudhelp/2023/ENU/AutoCAD-DXF/files/GUID-62E5383D-8A14-47B4-BFC4-35824CAE8363.htm) · [License](LICENSE)
+For an interactive find/replace across all open drawings, the separate PSFR command searches paper-space TEXT and MTEXT, applies literal or wildcard replacement and rescans for remaining matches in Windows AutoCAD. [PSFR command](https://streetdesignstudio.github.io/cad/autolisp/#cmd-psfr)
+
+![Worked text-redline example](media/walkthrough.gif)
+
+[Agent instructions](SKILL.md) · [Python source](src/redlines.py) · [Validation](VALIDATION.md) · [DXF text reference](https://help.autodesk.com/cloudhelp/2023/ENU/AutoCAD-DXF/files/GUID-62E5383D-8A14-47B4-BFC4-35824CAE8363.htm) · [License](LICENSE)

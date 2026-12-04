@@ -1,58 +1,49 @@
-# CAD workflows
+# Choose a CAD workflow
 
-Choose the job you are doing. Each capability includes a sample input, a runnable command, a tested result and a handoff for the next person. **[Browse all 129 existing SDS LISP commands by task](SDS-COMMANDS.md).**
+**Work inside AutoCAD** with the [129 AutoLISP command files](SDS-COMMANDS.md). **Work from files** with the companion programs below. Each row identifies what the software produces and where a person or CAD host takes over.
 
-## Receive and issue drawings
+## Receive a drawing and prepare a sheet issue
 
-| Start here when… | Capability | What you get |
+| Job | What to run and what comes back | What to check before issue |
 | --- | --- | --- |
-| Find missing attachments in an extracted transmittal. | [xref-handoff](capabilities/xref-handoff/README.md) | CSV of matched files, missing references and ambiguous candidates. |
-| Deliver an interchange drawing in the recipient’s DWG version. | [dxf-dwg-roundtrip](capabilities/dxf-dwg-roundtrip/README.md) | Native DWG, decoded DXF, comparison report and encoder warnings. |
-| Backcheck a changed plan sheet before plotting. | [viewport-plot-check](capabilities/viewport-plot-check/README.md) | Per-layout viewport counts, scale factors, lock flags and exceptions. |
+| A recipient is missing a referenced drawing | [xref-handoff](capabilities/xref-handoff/README.md) reads one host DXF and the extracted delivery folder. Its CSV gives the saved path, attachment/overlay flag, matching files and ambiguities. | Repeat for nested hosts. The drafter selects the right file, repaths it if needed and opens the transmittal in CAD. |
+| A consultant needs a particular binary DWG revision | [dxf-dwg-roundtrip](capabilities/dxf-dwg-roundtrip/README.md) sends a DXF to a converter, checks the DWG signature, decodes it and compares specified records. A retained packet contains the DWG, decoded DXF, tool messages and report. | Read the differences and scope. Check the issued drawing, plots, fonts, xrefs and custom objects in the receiving application. |
+| A sheet has been panned, unlocked, or plotted at an unexpected scale | [viewport-plot-check](capabilities/viewport-plot-check/README.md) reads floating paper-space viewports from a DXF snapshot. Its CSV gives counts, handles, lock flags and paper-height/model-height ratios. | Compare the right view with its design scale or previous revision. A detail can legitimately use a different scale. Plot and inspect the sheet. |
 
-## Process redlines
+## Return a marked-up plan to the drafting team
 
-| Start here when… | Capability | What you get |
+| Job | What to run and what comes back | What to check before issue |
 | --- | --- | --- |
-| Convert review comments to a drafting work list. | [pdf-redline-queue](capabilities/pdf-redline-queue/README.md) | CSV with sheet labels, page positions and disposition fields. |
-| Apply approved wording to specific sheet notes. | [text-redline-replay](capabilities/text-redline-replay/README.md) | A new DXF with only the approved plain-text replacements and a readback count. |
+| A reviewer returned a PDF with electronic comments | [pdf-redline-queue](capabilities/pdf-redline-queue/README.md) reads supported annotation objects, page labels and sheet-local positions into a CSV. | Inspect each graphic. Handwritten or flattened marks can exist even on pages with zero annotation records. |
+| Approved wording belongs on one sheet, with identical wording elsewhere | [text-redline-replay](capabilities/text-redline-replay/README.md) lists CAD text. A reviewer supplies the approved handle, owner, old text and new text for the exact DXF revision. The program writes a new DXF and reads the changed objects back. | Reviewers match PDF comments to entities and approve the edits. Use a native CAD edit for unsupported formatting, fields or drawing features. |
 
-## Build or debug with AI
+## Develop commands, geometry and symbols with an agent
 
-| Start here when… | Capability | What you get |
+| Job | What to run and what comes back | What to check before issue |
 | --- | --- | --- |
-| A LISP revision loads but a label moves, loses its mask or writes to the wrong drawing. | [autolisp-workbench](capabilities/autolisp-workbench/README.md) | A revisioned .lsp, diagnostics and an exact CAD reproduction. |
-| Turn known dimensions or an approved sketch into editable concept geometry. | [ai-sketch-dxf](capabilities/ai-sketch-dxf/README.md) | Layered DXF in declared units and a list of stable object IDs. |
-| Prove a proposed library grip moves the intended geometry. | [dynamic-grip-lab](capabilities/dynamic-grip-lab/README.md) | Generated rotation seed, native authoring steps and measured endpoint checks. |
+| A revised LISP fails to load or behaves like last week's build | [autolisp-workbench](capabilities/autolisp-workbench/README.md) checks source and assembles an ordered manifest into one .lsp with a revision banner. [LISPY](autolisp/commands/LISPY.lsp) loads recently modified files in the operator's CAD session. | Match the banner to the build and run the actual failing command. Use the TEXT, MTEXT and ActiveX probes on a representative object. |
+| A dimensioned sketch needs editable concept linework | [ai-sketch-dxf](capabilities/ai-sketch-dxf/README.md) takes explicit JSON coordinates, bounds and units and emits LINE, CIRCLE and straight-segment LWPOLYLINE entities with source IDs. | A person or agent transcribes the dimensions first. Check units, geometry and placement against the sketch before merging. |
+| A symbol needs a rotation grip | The original [DYNROTBLOCK.lsp](autolisp/commands/DYNROTBLOCK.lsp) issues native Block Editor authoring commands. The [dynamic-grip-lab](capabilities/dynamic-grip-lab/README.md) generates a static one-arm seed and checks measured endpoints for a rotation exercise. | Bind the native action, drag the grip, measure the result, then save and reopen the DWG. The lab's synthetic witness exercises the checker. |
+| A detail needs a reverse curve between parallel tangents | [RCURVE.lsp](autolisp/commands/RCURVE.lsp) creates two arcs and attempts to join them. The companion [plan-curve-kernel](capabilities/plan-curve-kernel/README.md) computes vertices and signed bulges. Its PLANARC command writes one polyline directly. | Check coordinate frame, endpoints, radius and tangent direction in the target CAD host. |
 
-## Design and measure linework
+## Check quantities and shared symbols
 
-| Start here when… | Capability | What you get |
+| Job | What to run and what comes back | What to check before issue |
 | --- | --- | --- |
-| Set out a smooth offset between two parallel tangents. | [plan-curve-kernel](capabilities/plan-curve-kernel/README.md) | One editable reverse-curve polyline and an independent radius check. |
-| Check the line item length, including arcs and polyline bulges. | [polyline-quantity-check](capabilities/polyline-quantity-check/README.md) | Per-object lengths or a by-layer total with unmeasured items counted. |
+| Reconcile a symbol schedule | [block-takeoff](capabilities/block-takeoff/README.md) counts direct INSERTs in one named layout. MINSERT rows × columns count as placements. The CSV retains each contributing reference handle. | Decide which layouts and block states belong in the schedule. Nested components and associative arrays need a separate count. |
+| A linear takeoff looks short on curves | [polyline-quantity-check](capabilities/polyline-quantity-check/README.md) measures model-space LINE, ARC and LWPOLYLINE on specified layers, including bulged and closing segments. | Check the units and unmeasured entities. A geometric length still needs a pay-item rule before it becomes a bid quantity. |
+| A library block inherits the wrong color or has a surprising base | [symbol-library-check](capabilities/symbol-library-check/README.md) walks the named definition and its children in a DXF snapshot. It reports the base point and flags fixed entity properties. | Decide which properties were intentional. Insert and plot a test reference on the intended host layer. |
 
-## Manage symbols and quantities
+## Resolve an existing-conditions inventory question
 
-| Start here when… | Capability | What you get |
+| Job | What to run and what comes back | What to check before issue |
 | --- | --- | --- |
-| A shared symbol ignores the host layer color or has an odd insertion base. | [symbol-library-check](capabilities/symbol-library-check/README.md) | A definition/handle exception list for the block author. |
-| Reconcile a component schedule to placed blocks and arrays. | [block-takeoff](capabilities/block-takeoff/README.md) | Counts grouped by block, layer and attribute with backcheck handles. |
+| A sign, pushbutton or cabinet needs to be found or confirmed before a basemap edit | [asset-placement-review](capabilities/asset-placement-review/README.md) turns work orders into a Maps and Street View review queue. A reviewer supplies observations. The script returns candidate GIS points, field visits and decisions keyed to the tickets. | The reviewer inspects imagery or visits the site. Record the actual asset position. A documented absence on a site visit goes to the inventory owner for retirement review. |
 
-## Prepare existing conditions
+## Three examples that connect the steps
 
-| Start here when… | Capability | What you get |
-| --- | --- | --- |
-| Resolve a missing sign, unreadable button, or possibly removed cabinet. | [asset-placement-review](capabilities/asset-placement-review/README.md) | Reviewed GIS candidate points, a field-visit list and a decision for every work-order item. |
+**Missing drawing before issue.** Extract the transmittal into a fresh folder. Place a DXF snapshot beside its matching host DWG and run the xref report against that folder. If two candidate files are named base.dwg, the sender identifies the right one. After repairing the path, reload the reference in CAD and recheck the extracted delivery.
 
-## Four worked handoffs
+**PDF comment to completed text edit.** A note appears on a layout and in model space. The markup queue identifies the sheet and the comment. The drafter locates the intended CAD text, records its handle and approves the replacement. Replay that row on the matching snapshot, reopen the result, and check the original markup against the sheet.
 
-**Consultant drawing → sheet issue.** Preserve the incoming DWG. Generate a DXF snapshot beside its host drawing and run the xref check on the handoff folder. Resolve ambiguous basenames with the sender. Inspect the floating viewports at the intended paper/model factor, plot the sheet, and compare the PDF visually with the approved plan. Run the transmittal check again after extracting the package as a recipient would.
-
-**Reviewed PDF → drafter → backchecker.** Export the markup queue. A reviewer maps the intended edits to the current CAD objects and approves the text rows. The text-replay tool checks the exact drawing hash and handles, writes a new DXF and reads it back. The backchecker revisits the source PDF comments and closes each item. Sheet-local page coordinates alone cannot select a CAD entity.
-
-**AI concept → editable CAD → DWG.** Give the agent known dimensions, units and a local working rectangle. Compile the proposed sketch JSON and review its three objects in DXF. Run the DWG round trip on that output. The worked R2018 example preserved all three SKETCH_ID values and measured records. The writer emitted object-handle warnings, which remain visible in the report. The receiving drafter checks appearance in native CAD before issue.
-
-**Existing-conditions gap → inventory editor and field crew.** Give the reviewer an asset ID or a concrete search question and an approach. Open Maps and Street View from the work-order queue. Record what can be identified and how the asset position was obtained. Return a GIS candidate for a legible, positioned asset, a field trip for an obscured one, and a retirement recommendation only after a documented site visit.
-
-The public kit contains independent examples and interchangeable file formats. Project delivery rules, quantities, maps, job records, client drawings and application-specific automation stay with their owners.
+**Inventory gap to field visit.** An image shows a pole but a parked vehicle hides the pushbutton. Record the approach and obstruction, leave the asset position unconfirmed and give the ticket to the field crew. A confirmed, independently positioned asset can go to the GIS editor as a candidate feature.

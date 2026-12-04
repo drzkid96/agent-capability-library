@@ -25,7 +25,9 @@ def compile_spec(spec):
     name,length,angles=spec_values(spec)
     # Native BLOCK/ENDBLK records build a plain definition in the current drawing.
     template=(Path(__file__).with_name("seed.lsp.in")).read_text()
-    return template.replace("@NAME@",name).replace("@LENGTH@",str(float(length)))
+    return (template.replace("@NAME@", name)
+            .replace("@LENGTH@", str(float(length)))
+            .replace("@TEST_STATES@", ", ".join(str(a) for a in angles)))
 
 
 def witness(spec,observed,angle,tolerance=1e-6):

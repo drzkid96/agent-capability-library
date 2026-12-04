@@ -1,27 +1,33 @@
-![Check viewport scales before plotting diagram](media/header.png)
+![Sheet viewports with different scales and lock settings](media/header.png)
 
-# Check viewport scales before plotting
+# Backcheck viewport scale and position before plotting
 
-Export viewport counts, lock flags, scales and frozen layers for each sheet layout. Find unlocked views and the handle of the view whose scale changed.
-
-| When it comes up | What to bring | What goes back to the team |
-| --- | --- | --- |
-| Backcheck a sheet after panning or zooming | Sheet-layout DXF and intended paper/model factor | Find unlocked views and the handle of the view whose scale changed. |
-| Estimate sheet revision effort | Multi-layout snapshot | Filter by layout and count the actual floating viewports. An empty layout gets a zero row. |
-| Investigate linework missing in one view | Two views of the same model | Compare viewport-specific frozen layers, then open the flagged view in CAD. |
+A plan and a detail can share a sheet and still need different scales. Export the floating viewport handles, paper/model factors, lock settings and view positions so a checker can go straight to the affected view.
 
 ### Run the example
 
-Use Python 3.10+ and install the pinned dependency with `python -m pip install -r requirements.txt`. Run from this package directory. Redirect CSV output to a new file when handing it to another reviewer.
+From this package directory, use Python 3.10+ and install the pinned dependency.
 
 ```sh
+python -m pip install -r requirements.txt
 python src/viewports.py examples/sheets.dxf --expected-factor 0.2
 ```
 
-Layout1 has two floating viewports. The second has scale 0.25 and is unlocked. The first is locked at 0.20.
+| Layout | Handle | Paper/model | Locked | Review |
+| --- | --- | ---: | --- | --- |
+| Layout1 | `2F` | 0.20 | Yes | Matches the requested factor |
+| Layout1 | `30` | 0.25 | No | Unlocked and off the requested factor |
 
-Uses paper-space VIEWPORT entities and omits the overall paper-space viewport with ID 1. Scale is viewport paper height divided by model view height, expressed in the drawing's own paper/model units. Supply the numerical factor appropriate to those units. Detail views can intentionally use other scales. Tilted views and unequal custom plot scale fields are flagged. Confirm standard scale presets separately. Viewport clipping, scale text in the title block, plot styles and plotted output need a separate check.
+The CSV has one row per floating viewport. Its `count` repeats the layout total on each row. A sheet with no floating viewport gets a single zero row. A successful export exits 0 even when the `issue` column contains findings.
 
-![Worked example animated diagram](media/walkthrough.gif)
+### Read a project sheet
 
-[Agent skill](SKILL.md) · [Test record](VALIDATION.md) · [Related SDS command](https://streetdesignstudio.github.io/cad/autolisp/#cmd-vpla) · [Technical reference](https://ezdxf.readthedocs.io/en/stable/dxfentities/viewport.html) · [License](LICENSE)
+- **Scale.** The factor is paper viewport height divided by model view height in the drawing's own units. For paper in inches and a model in feet, 1 inch = 20 feet uses `--expected-factor 0.05`. The argument applies to every viewport. Compare flagged detail views with their own callouts.
+- **Panning and framing.** Export both revisions and join on layout and handle where the viewport survives. Compare the stored view center, target, paper center and twist. An intended pan can change the view center and leave the scale and lock fields identical. The CSV records position. Approval still comes from the intended framing.
+- **Plot settings and visibility.** Inspect viewport-frozen layers and the `issue` column for an off, tilted, perspective or unlocked view. The report reads the selected layout plot scale (standard or custom) and flags Fit and scales other than 1:1. Check clipping, title-block scale text, plot styles and the resulting PDF in CAD.
+
+Once the checker has accepted the framing and scales, the separate Windows AutoCAD command VPLA locks floating viewports across the drawing and reports how many it changed. [VPLA command](https://streetdesignstudio.github.io/cad/autolisp/#cmd-vpla)
+
+![Worked viewport example](media/walkthrough.gif)
+
+[Agent instructions](SKILL.md) · [Python source](src/viewports.py) · [Validation](VALIDATION.md) · [DXF viewport fields](https://ezdxf.readthedocs.io/en/stable/dxfentities/viewport.html) · [License](LICENSE)

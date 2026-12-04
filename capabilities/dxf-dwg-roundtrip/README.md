@@ -19,11 +19,11 @@ Install Python 3.10+ and `python -m pip install -r requirements.txt`. Put GNU Li
 
 ```sh
 python examples/make_fixture.py fixture.dxf
-python src/roundtrip.py fixture.dxf packet.zip --version r2018
+python src/roundtrip.py fixture.dxf packet.zip --version r2000
 python -m zipfile -e packet.zip extracted
 ```
 
-The [sample packet](examples/sample-r2000.zip) contains a real R2000 drawing ready for inspection. [Six-version test results](examples/version-matrix.json) include a second decoder’s observations.
+The [sample packet](examples/sample-r2000.zip) contains the R2000 drawing, decoded DXF and report. With GNU LibreDWG 0.15 the sample also matches the measured fields at R2004. At R2007, R2010, R2013 and R2018 the decoded SAMPLE_PIN block's allow-explode flag reads 0 while the older source defaults to 1. All six signatures matched and the audits needed zero fixes. To retain an R2018 review copy, run `python src/roundtrip.py fixture.dxf review.zip --version r2018 --keep-for-review`. Expect exit 2. [Six-version results and independent geometry readback](examples/version-matrix.json)
 
 | Outcome | CLI | Files |
 | --- | --- | --- |
@@ -31,7 +31,7 @@ The [sample packet](examples/sample-r2000.zip) contains a real R2000 drawing rea
 | Conversion, header, parse or dependency failure | 1 | No deliverable |
 | Changed records, unsupported features, or decoder audit findings | 2 | Printed report. Add `--keep-for-review` to retain the suspect DWG, DXF and report. |
 
-The comparison includes model space, paper-space membership, block definitions and base points, measured entity multiplicity, layer records, units and selected visual attributes. Supported families include LINE, ARC, CIRCLE, POINT, LWPOLYLINE, TEXT, MTEXT and INSERT. Read [the field contract](references/toolchain.md) for coverage. A matching count alone cannot detect a moved endpoint or a lost bulge. Encoder warnings appear in the report even when measured fields agree. A CAD-open test is a separate acceptance step.
+The comparison covers model and paper-space membership, entity multiplicity, block units and editability flags, layer plotting and colors, entity transparency, simple linetype patterns, text-style font references and selected sheet settings. Geometry checks include LINE, ARC, CIRCLE, POINT, LWPOLYLINE, TEXT, MTEXT and INSERT. A changed endpoint, lost bulge, or nonplot layer that becomes plottable all produce a record difference. The report lists encoder diagnostics, detected unmeasured features, and the limits that apply to every comparison. [Measured fields and exclusions](references/toolchain.md)
 
 For an installed ODA File Converter use `--backend oda`. That adapter uses isolated input/output folders for each pass. ODA and native AutoCAD acceptance remain untested here.
 

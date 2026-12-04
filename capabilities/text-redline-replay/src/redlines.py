@@ -9,6 +9,15 @@ def signature(p):
     return hashlib.sha256(p.read_bytes()).hexdigest()
 
 
+def native_edit_reason(entity, *texts):
+    if entity.has_extension_dict and "ACAD_FIELD" in entity.get_extension_dict():
+        return "linked field requires native editing"
+    markers = ("%<", ">%", "%%", "\\", "{", "}", "\r", "\n")
+    if any(marker in text for text in texts for marker in markers):
+        return "formatted text, escape codes or field requires native editing"
+    return ""
+
+
 def apply(source, schedule, out):
     source, schedule, out = map(Path, (source, schedule, out))
     if out.exists() or out.suffix.lower() != ".dxf":
@@ -33,21 +42,15 @@ def apply(source, schedule, out):
             raise ValueError(
                 f"{key}: block definition is outside exported layout scope"
             )
-        if entity.has_extension_dict and "ACAD_FIELD" in entity.get_extension_dict():
-            raise ValueError(f"{key}: linked field requires native editing")
         layout = entity.get_layout()
         if not layout or layout.name != r["layout"] or entity.dxf.layer != r["layer"]:
             raise ValueError(f"{key}: scope mismatch")
         current = entity.dxf.text if entity.dxftype() == "TEXT" else entity.text
         if current != r["before"] or not r["after"]:
             raise ValueError(f"{key}: old text mismatch or empty replacement")
-        if any(
-            c in (current + r["after"])
-            for c in ["%<", ">%", "%%", "\\", "{", "}", "\r", "\n"]
-        ):
-            raise ValueError(
-                f"{key}: formatted text, escape codes or field requires native editing"
-            )
+        reason = native_edit_reason(entity, current, r["after"])
+        if reason:
+            raise ValueError(f"{key}: {reason}")
     for r in items:
         obj = doc.entitydb[r["handle"].strip().upper()]
         if obj.dxftype() == "MTEXT":
@@ -72,13 +75,15 @@ def export(source):
     digest = signature(source)
     for layout in doc.layouts:
         for e in layout.query("TEXT MTEXT"):
+            before = e.text if e.dxftype() == "MTEXT" else e.dxf.text
             yield dict(
                 source_sha256=digest,
                 layout=layout.name,
                 layer=e.dxf.layer,
                 handle=e.dxf.handle,
-                before=e.text if e.dxftype() == "MTEXT" else e.dxf.text,
+                before=before,
                 after="",
+                edit_status=native_edit_reason(e, before) or "plain text",
             )
 
 
@@ -102,12 +107,14 @@ if __name__ == "__main__":
                 "handle",
                 "before",
                 "after",
+                "edit_status",
             ],
         )
         w.writeheader()
         w.writerows(export(a.source))
     else:
         try:
-            print(f"{apply(a.source,a.csv,a.output)} verified edits")
+            count = apply(a.source, a.csv, a.output)
+            print(f"{count} verified {'edit' if count == 1 else 'edits'}")
         except (ValueError, OSError, KeyError) as exc:
             p.exit(1, str(exc) + "\n")

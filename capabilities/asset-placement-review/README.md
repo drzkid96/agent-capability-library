@@ -28,7 +28,11 @@ First, open **review/queue.html**. Each ticket opens a map search and, when a se
 | A02 · confirm a pushbutton | Vehicle obscures the face | Field visit with approach and reason |
 | A03 · investigate an existing cabinet | Field observer documents an empty pad and adjoining frontage | Review retirement; the master inventory is untouched |
 
-**handoff/decisions.csv** accounts for every original ticket. **candidate-edits.geojson** contains positioned candidates for a GIS review layer. **field-visits.csv** contains unresolved items. Import reviewed points into a CAD basemap only after projecting to its declared CRS and units. A camera pin is a search aid. A missing street-level view or an unreadable face routes to field review.
+**handoff/decisions.csv** accounts for every original ticket. **candidate-edits.geojson** carries the asset's WGS84 longitude and latitude, observed feature, reason, position method, dates and evidence reference. **field-visits.csv** carries the search instructions, observation, required imagery date, actual dates and available panorama or field evidence ID. Give each recipient access to the referenced material. A missing street-level view or an unreadable face routes to field review.
+
+In the example the search pin is at longitude 0.002, latitude 0.001. The reviewer places A01 at longitude 0.0021, latitude 0.0011. The program checks coordinate ranges and position-source labels. A reviewer must establish that a coordinate belongs to the asset and lies on the intended frontage. Describe the position evidence in `basis`, including the map feature or field point used. For `no-coverage`, enter the review date and why the frontage could not be viewed. The observed feature and side can stay blank.
+
+GeoJSON coordinates are longitude first. Project candidates to the receiving CAD drawing's horizontal CRS and units before import. For a single coordinate the optional `python src/project.py LONGITUDE LATITUDE TARGET_CRS` writes easting, northing and the projected unit. It uses pyproj. The CLI that builds map links takes latitude first.
 
 Each input row represents one candidate question. To review a longer corridor, assign a separate ID to each approach/feature or inventory record and name the limits. These tools do not discover every object in imagery. A reviewer or browser-capable agent inspects the views. The synthetic demo never contacts a map service.
 

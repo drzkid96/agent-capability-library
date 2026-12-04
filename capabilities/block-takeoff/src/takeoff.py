@@ -7,6 +7,7 @@ import ezdxf
 
 def schedule(doc, layout_name="Model", tag=None):
     groups = defaultdict(lambda: [0, []])
+    nested = {}
     for ref in doc.layouts.get(layout_name).query("INSERT"):
         name = ref.dxf.name
         definition = doc.blocks.get(name)
@@ -19,6 +20,12 @@ def schedule(doc, layout_name="Model", tag=None):
             note = "anonymous reference: resolve native effective name"
         if definition is not None:
             name = definition.name
+            if name not in nested:
+                nested[name] = any(
+                    entity.dxftype() == "INSERT" for entity in definition
+                )
+            if nested[name]:
+                note += "; nested INSERTs excluded"
         value = ""
         if tag:
             candidates = [
@@ -30,10 +37,15 @@ def schedule(doc, layout_name="Model", tag=None):
                     for a in definition.attdefs()
                     if a.is_const and a.dxf.tag.casefold() == tag.casefold()
                 ]
-            if candidates:
-                value = candidates[0].dxf.text
-        if tag and not value:
-            note += "; missing tag"
+            values = sorted({a.dxf.text for a in candidates})
+            if len(values) > 1:
+                note += "; conflicting tag values: " + " | ".join(
+                    repr(v) for v in values
+                )
+            elif values and values[0]:
+                value = values[0]
+            else:
+                note += "; missing tag"
         rows = max(1, ref.dxf.get("row_count", 1))
         cols = max(1, ref.dxf.get("column_count", 1))
         count = rows * cols

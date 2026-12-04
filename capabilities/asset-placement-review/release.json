@@ -1,8 +1,8 @@
 {
   "id": "asset-placement-review",
   "title": "Resolve existing-conditions inventory questions",
-  "description": "Locate a requested asset in Maps and Street View, then return a GIS candidate edit or an actionable field-visit ticket.",
-  "version": "0.2.0",
+  "description": "Turn existing-conditions tickets and recorded observations into GIS candidates, field visits and review decisions.",
+  "version": "0.3.0",
   "path": "capabilities/asset-placement-review",
   "status": "validated",
   "license": "MIT",

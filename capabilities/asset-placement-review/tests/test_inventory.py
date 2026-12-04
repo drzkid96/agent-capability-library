@@ -23,6 +23,32 @@ class Inventory(unittest.TestCase):
             self.assertEqual(features[0]["geometry"]["coordinates"], [0.0021, 0.0011])
             self.assertIn("review-retirement", (out / "decisions.csv").read_text())
             self.assertNotIn("A01", (out / "field-visits.csv").read_text())
+            self.assertEqual(features[0]["properties"]["observed_feature"], "panel and support")
+            self.assertIn("footing", features[0]["properties"]["basis"])
+
+    def test_no_coverage_requires_no_sighting_and_preserves_reason(self):
+        ticket = read_csv(ROOT / "examples/tickets.csv", TICKET)["A02"]
+        row = read_csv(ROOT / "examples/completed.csv", OBS)["A02"]
+        row.update(status="no-coverage", observed_feature="", side_or_approach="",
+                   image_month="", view_reference="", basis="No panorama covers this approach.")
+        self.assertEqual(decide(ticket, row), ("field-visit", row["basis"], None))
+
+    def test_prior_site_evidence_reaches_crew(self):
+        observations = read_csv(ROOT / "examples/completed.csv", OBS)
+        observations["A02"].update(method="site-visit", status="ambiguous",
+                                   field_evidence_id="FIELD-17", view_reference="", image_month="")
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            prepare(ROOT / "examples/tickets.csv", root / "review")
+            with (root / "observations.csv").open("w", newline="") as stream:
+                writer = csv.DictWriter(stream, fieldnames=OBS)
+                writer.writeheader()
+                writer.writerows(observations.values())
+            finish(root / "review", root / "out", root / "observations.csv")
+            with (root / "out/field-visits.csv").open(newline="") as stream:
+                field_row, = csv.DictReader(stream)
+            self.assertEqual(field_row["field_evidence_id"], "FIELD-17")
+            self.assertEqual(field_row["reviewed_on"], observations["A02"]["reviewed_on"])
 
     def test_camera_stale_and_unreviewed(self):
         ticket = read_csv(ROOT / "examples/tickets.csv", TICKET)["A01"]

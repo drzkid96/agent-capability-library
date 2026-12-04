@@ -32,3 +32,29 @@ class Workflow(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     compile_job(j, out)
                 self.assertFalse(out.exists())
+
+    def test_rejects_geometry_that_would_be_silently_dropped(self):
+        job = self.job()
+        job["objects"][0]["bulges"] = [1, 0, 0]
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "curb.dxf"
+            with self.assertRaisesRegex(ValueError, "bulges"):
+                compile_job(job, out)
+            self.assertFalse(out.exists())
+
+    def test_survey_feet_and_repeated_ring_endpoint(self):
+        job = self.job()
+        job["unit"] = "us-ft"
+        edge = job["objects"][0]
+        edge["closed"] = True
+        edge["points"].append(edge["points"][0])
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "overlay.dxf"
+            compile_job(job, out)
+            doc = ezdxf.readfile(out)
+            self.assertEqual(doc.units, 21)
+            self.assertEqual(doc.dxfversion, "AC1032")
+            self.assertEqual(doc.header["$MEASUREMENT"], 0)
+            ring, = doc.modelspace().query("LWPOLYLINE")
+            self.assertTrue(ring.closed)
+            self.assertEqual(list(ring.get_points("xy")), [(2, 2), (24, 2), (24, 15)])

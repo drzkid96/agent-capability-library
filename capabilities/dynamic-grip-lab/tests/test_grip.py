@@ -17,6 +17,16 @@ class Grip(unittest.TestCase):
         self.assertIn('(11 8.0 0.0 0.0)',source)
         self.assertNotIn("@NAME@",source)
 
+    def test_custom_handoff(self):
+        spec = {"name": "PIVOT_ARM", "length": 12.5, "angles_degrees": [37, -58]}
+        source = compile_spec(spec)
+        self.assertIn('(2 . "PIVOT_ARM")', source)
+        self.assertIn('(11 12.5 0.0 0.0)', source)
+        self.assertIn('37, -58', source)
+        obs = {"base": [100, 200], "start": [100, 200], "end": [109.98294387559116, 207.5226877894006]}
+        self.assertTrue(witness(spec, obs, 37)["match"])
+        self.assertFalse(witness(spec, obs, -58)["match"])
+
     def test_angle_and_anchor(self):
         self.assertTrue(witness(self.spec,self.observed,90)["match"])
         self.assertFalse(witness(self.spec,self.observed,30)["match"])

@@ -29,27 +29,33 @@ def links(lat, lon, heading):
 
 
 def validate(row):
-    for key in ("asset_id", "observed_feature", "side_or_approach", "basis"):
-        if not isinstance(row.get(key), str) or not row[key].strip():
-            raise ValueError("missing " + key)
     states = {"visible", "occluded", "ambiguous", "no-coverage", "field-confirmed"}
     state = row.get("status")
     if state not in states:
         raise ValueError("unknown observation status")
-    if date.fromisoformat(row["reviewed_on"]) > date.today():
+    required = ["asset_id", "basis"]
+    if state != "no-coverage":
+        required.extend(["observed_feature", "side_or_approach"])
+    for key in required:
+        if not isinstance(row.get(key), str) or not row[key].strip():
+            raise ValueError("missing " + key)
+    reviewed_on = date.fromisoformat(row["reviewed_on"])
+    if reviewed_on > date.today():
         raise ValueError("review date is in the future")
     medium = row.get("method")
     if medium not in {"imagery", "site-visit"} or (
         state == "field-confirmed" and medium != "site-visit"
     ):
         raise ValueError("field confirmation requires a site visit")
+    if state == "no-coverage" and medium != "imagery":
+        raise ValueError("no-coverage requires an imagery review")
     if medium == "site-visit" and not str(row.get("field_evidence_id") or "").strip():
         raise ValueError("site visit requires a field_evidence_id")
     if medium == "imagery" and state != "no-coverage":
         period = row.get("image_month", "")
         if period != "unknown" and not re.fullmatch(r"\d{4}-(0[1-9]|1[0-2])", period):
             raise ValueError("image_month must be YYYY-MM or unknown")
-        if period != "unknown" and period > row["reviewed_on"][:7]:
+        if period != "unknown" and period > reviewed_on.isoformat()[:7]:
             raise ValueError("image month follows review date")
         if not str(row.get("view_reference") or "").strip():
             raise ValueError("record the viewed panorama or local evidence ID")

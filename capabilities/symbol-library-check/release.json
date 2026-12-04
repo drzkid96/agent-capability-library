@@ -1,8 +1,8 @@
 {
   "id": "symbol-library-check",
   "title": "Check a block before adding it to a library",
-  "description": "Find nested color, layer and lineweight overrides and inspect the symbol insertion base.",
-  "version": "0.1.0",
+  "description": "Inspect a DXF block definition and its nested definitions for fixed display properties and an insertion base.",
+  "version": "0.2.0",
   "path": "capabilities/symbol-library-check",
   "status": "validated",
   "license": "MIT",
