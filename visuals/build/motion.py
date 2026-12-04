@@ -21,11 +21,14 @@ def base_frame(key, case, engine, after=False):
     d = ImageDraw.Draw(im)
     d.rectangle((0, 0, w, 42), fill='#17242b')
     engine.paste_logo(im, 17, 8, 110)
-    engine.txt(d, (154, 12), 'Drawing1.dwg  |  MODEL', 17, engine.INK, mono=True)
+    engine.txt(d, (154, 12),
+               ('fixture.dxf  |  REVIEW' if case['kind']=='Workflow'
+                else 'Drawing1.dwg  |  MODEL'), 17, engine.INK, mono=True)
     engine.txt(d, (1100, 13), 'CAD ILLUSTRATION  /  NOT A CAPTURE', 14,
                engine.SOFT, mono=True)
     d.rectangle((0, 42, w, 79), fill=COLOR_TOP)
-    engine.txt(d, (18, 51), 'Model', 19, engine.INK, True)
+    engine.txt(d, (18, 51), 'Fixture' if case['kind']=='Workflow' else 'Model',
+               19, engine.INK, True)
     engine.txt(d, (119, 52), 'Layout1', 17, engine.SOFT)
     engine.txt(d, (246, 52), 'Top  |  2D Wireframe', 16, engine.SOFT, mono=True)
     d.line((12, 77, 86, 77), fill=engine.MINT, width=2)
@@ -43,7 +46,8 @@ def base_frame(key, case, engine, after=False):
     d.line((0, 674, w, 674), fill='#42555d', width=2)
     engine.txt(d, (20, 682), 'COMMAND LINE', 13, engine.SOFT, True)
     d.rectangle((0, 777, w, h), fill='#1a252e')
-    engine.txt(d, (18, 784), 'MODEL', 15, engine.INK, True, mono=True)
+    engine.txt(d, (18, 784), 'FIXTURE' if case['kind']=='Workflow' else 'MODEL',
+               15, engine.INK, True, mono=True)
     engine.txt(d, (175, 784), 'GRID   SNAP   ORTHO   OSNAP', 14,
                engine.SOFT, mono=True)
     engine.txt(d, (1125, 784), key + '  /  SOURCE-GUIDED', 13,
@@ -186,11 +190,15 @@ def gif(key, case, dest, engine):
                 fp.write(block)
             last = indexed
 
-        # Immediate readable input, not 20-50 frames of fake typing.
-        emit(command_text(engine,before.copy(),'','Command:', 'START'), 420)
-        emit(command_text(engine,before.copy(),'','Command: '+case.get('command',key),
-                          'RUN COMMAND'), 490)
-        previous = 'Command: ' + case.get('command',key)
+        # Show the real first executable command immediately; no empty intro.
+        emit(command_text(engine,before.copy(),'',start,'BEFORE / RUN'), 560)
+        if case['kind'] == 'Suite':
+            current = 'Command: ' + case['command']
+            emit(command_text(engine,before.copy(),start,current,
+                              'RUN FEATURED COMMAND'), 380)
+            previous = current
+        else:
+            previous = start
 
         for i, card in enumerate(prompts):
             target = targets[min(i,len(targets)-1)] if targets else None
@@ -216,11 +224,14 @@ def gif(key, case, dest, engine):
             frame=change_frame(key,case,engine,before,after,t,diff_mask,bounds)
             mark = bounds if select and j<=5 else None
             cursor = old_cursor if (j<=3 and targets) else None
-            emit(command_text(engine,frame,previous,'Command:  [drawing updated]',
+            emit(command_text(engine,frame,previous,
+                              ('$  [fixture updated]' if case['kind']=='Workflow'
+                               else 'Command:  [drawing updated]'),
                               'APPLY CHANGE',cursor=cursor,selection=mark), 75)
 
         # The result stays on screen long enough to compare with the start.
         result = command_text(engine,after.copy(),previous,
-                              'Command:  [complete]', 'RESULT')
+                              ('$  [complete]' if case['kind']=='Workflow' else
+                               'Command:  [complete]'), 'RESULT')
         emit(result, 950)
         fp.write(b';')
