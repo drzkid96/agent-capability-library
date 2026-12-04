@@ -121,6 +121,7 @@ def change_frame(key, case, engine, before, after, t, diff_mask, bounds,
         'CPLAN': (1, 'rotate(-28 200 120)', -28*(1-t), '200 120', False),
         'RROT': (2, 'rotate(-32 100 170)', -32*t, '100 170', True),
         'RTAX': (2, 'rotate(-28.6 222 128)', -28.6*t, '222 128', True),
+        'DYNROTBLOCK': (2, 'rotate(-40 270 120)', -40*t, '270 120', True),
     }
     if key in angles and clean is not None:
         ix, old, angle, center, output = angles[key]
@@ -203,7 +204,7 @@ def gif(key, case, dest, engine):
     before = base_frame(key, case, engine, False)
     after = base_frame(key, case, engine, True)
     clean = (base_frame(key, case, engine, False, paint_art=False)
-             if key in ('CPLAN','RROT','RTAX') else None)
+             if key in ('CPLAN','RROT','RTAX','DYNROTBLOCK') else None)
     w, h = before.size
     sample = Image.new('RGB', (720,810))
     sample.paste(before.resize((720,405)), (0,0))
