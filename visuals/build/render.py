@@ -220,75 +220,9 @@ def base_frame(key,v,after):
     return im
 
 def gif(key,v,dest):
-    before,after=[base_frame(key,v,x) for x in (False,True)]
-    items=steps(key,v)
-    # Single palette per clip prevents flashing between otherwise identical CAD frames.
-    sample=Image.new('RGB',(720,810));sample.paste(before.resize((720,405)),(0,0));sample.paste(after.resize((720,405)),(0,405))
-    palette=sample.quantize(colors=232,method=Image.Quantize.MEDIANCUT)
-    pal=palette.getpalette(); from PIL import ImageColor
-    additions=[GOLD,MINT,INK,SOFT,BG,RULE,DARK]
-    for i,c in enumerate(additions):pal[(232+i)*3:(233+i)*3]=list(ImageColor.getrgb(c))
-    palette.putpalette(pal);last=None
-    with dest.open('wb') as fp:
-        def emit(frame,delay):
-            nonlocal last
-            im=frame.quantize(palette=palette,dither=Image.Dither.NONE)
-            if last is None:
-                for chunk in GifImagePlugin.getheader(im,info={'loop':0})[0]:fp.write(chunk)
-                bounds=(0,0,W,H)
-            else:
-                # Compare *indices*, irrespective of equal-luminance CAD colors.
-                bounds=ImageChops.difference(Image.frombytes('L',last.size,last.tobytes()),Image.frombytes('L',im.size,im.tobytes())).getbbox() or (0,0,1,1)
-            for chunk in GifImagePlugin.getdata(im.crop(bounds),offset=bounds[:2],duration=delay,disposal=1):fp.write(chunk)
-            last=im
-        history=''; prev=(782,431)
-        pts=v.get('points',[])
-        native_phase=False
-        for j,(prefix,msg,system) in enumerate(items):
-            if v['kind']=='Workflow' and prefix=='Command: ':
-                native_phase=True
-            if j and pts:
-                px,py=pts[min(j-1,len(pts)-1)];target=(int(92+842*px/400),int(150+476*py/226))
-            else:target=prev
-            total=14 if system else max(16,min(36,len(msg)))
-            for i in range(total+1):
-                t=i/total;smooth=t*t*(3-2*t)
-                frame=before.copy();d=ImageDraw.Draw(frame)
-                if native_phase:
-                    d.rectangle((0,641,510,678),fill='#172a32')
-                    txt(d,(25,654),'AUTOCAD COMMAND LINE   /   ILLUSTRATED HOST STEP',14,MINT,True)
-                txt(d,(25,680),history[:103],19,SOFT,mono=True)
-                active=prefix+(msg if system else msg[:math.ceil(t*len(msg))])
-                fs=min(27,max(16,int(2250/max(1,len(prefix+msg)))))
-                txt(d,(25,719),active,fs,INK,mono=True)
-                x=25+int(d.textlength(active,font=font(fs,mono=True)))+4
-                d.line((x,718,x,743),fill=MINT,width=2)
-                if pts and j and v['kind']!='Workflow':
-                    cx=round(prev[0]+(target[0]-prev[0])*smooth);cy=round(prev[1]+(target[1]-prev[1])*smooth)
-                    d.line((cx-20,cy,cx+20,cy),fill=MINT);d.line((cx,cy-20,cx,cy+20),fill=MINT);d.rectangle((cx-4,cy-4,cx+4,cy+4),outline=INK)
-                emit(frame,1000 if i==total else 50)
-            history=prefix+msg;prev=target
-        # Wipe the overlay across the same extent, so changes can be tracked in place.
-        for i in range(1,19):
-            t=i/18;s=t*t*(3-2*t);edge=round(s*1025);frame=after.copy()
-            if v.get('command')=='CPLAN' and i<18:
-                frame.paste(before.crop((0,103,1025,640)),(0,103))
-                model=Image.new('RGB',(842,476),BG);grid(model,(0,0,842,476),40)
-                parts=ART['CPLAN']
-                svg=parts[1].replace('rotate(-28 200 120)',f'rotate({-28*(1-s):.4f} 200 120)')
-                saved=parts[1];parts[1]=svg
-                art=native_art('CPLAN',False,(842,476));parts[1]=saved
-                model.paste(art,(0,0),art);frame.paste(model,(92,150))
-            elif edge<1025:frame.paste(before.crop((edge,102,1025,639)),(edge,102))
-            d=ImageDraw.Draw(frame)
-            if i<18 and v.get('command')!='CPLAN':d.line((edge,145,edge,625),fill=MINT,width=2)
-            txt(d,(25,680),history[:108],18,SOFT,mono=True)
-            if native_phase:
-                d.rectangle((0,641,510,678),fill='#172a32')
-                txt(d,(25,654),'AUTOCAD COMMAND LINE   /   ILLUSTRATED HOST STEP',14,MINT,True)
-            txt(d,(25,719),'$' if v['kind']=='Workflow' and not native_phase else 'Command:',26,INK,mono=True)
-            emit(frame,2200 if i==18 else 50)
-        fp.write(b';')
+    # Use the source-guided operation-first animation rather than typing/wipes.
+    import motion, sys
+    return motion.gif(key,v,dest,sys.modules[__name__])
 
 def folder(key):
     return ROOT/'visuals'/key
