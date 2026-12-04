@@ -29,3 +29,5 @@ Readback verifies insertion units and IDs. Check a measured dimension and a know
 ![Worked example animated diagram](media/walkthrough.gif)
 
 [Agent skill](SKILL.md) · [Test record](VALIDATION.md) · [DXF unit reference](https://ezdxf.readthedocs.io/en/stable/concepts/units.html) · [License](LICENSE)
+
+[Full-size walkthrough and fixture transcript](../../visuals/ai-sketch-dxf/)

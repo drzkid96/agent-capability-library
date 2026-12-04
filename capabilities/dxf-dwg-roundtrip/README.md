@@ -38,3 +38,5 @@ For an installed ODA File Converter use `--backend oda`. That adapter uses isola
 ![DXF to DWG round trip illustrated walkthrough](media/walkthrough.gif)
 
 [Agent instructions](SKILL.md) · [Source](src/) · [Tests](tests/) · [Validation](VALIDATION.md) · [MIT license](LICENSE)
+
+[Full-size walkthrough and fixture transcript](../../visuals/dxf-dwg-roundtrip/)

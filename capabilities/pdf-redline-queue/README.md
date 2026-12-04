@@ -27,3 +27,5 @@ The location is the center of the annotation rectangle in displayed page points.
 ![Worked example animated diagram](media/walkthrough.gif)
 
 [Agent skill](SKILL.md) · [Test record](VALIDATION.md) · [PDF annotation reference](https://pypdf.readthedocs.io/en/stable/user/reading-pdf-annotations.html) · [License](LICENSE)
+
+[Full-size walkthrough and fixture transcript](../../visuals/pdf-redline-queue/)

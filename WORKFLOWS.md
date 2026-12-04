@@ -1,5 +1,7 @@
 # Choose a CAD workflow
 
+[Watch the companion workflows](visuals/)
+
 **Work inside AutoCAD** with the [129 AutoLISP command files](SDS-COMMANDS.md). **Work from files** with the companion programs below. Each row identifies what the software produces and where a person or CAD host takes over.
 
 ## Receive a drawing and prepare a sheet issue

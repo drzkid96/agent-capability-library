@@ -31,3 +31,5 @@ The Python compiler and checker have no external packages. The COM property prob
 ![Native rotation-grip lab illustrated walkthrough](media/walkthrough.gif)
 
 [Agent instructions](SKILL.md) · [Source](src/) · [Tests](tests/) · [Validation](VALIDATION.md) · [MIT license](LICENSE)
+
+[Full-size walkthrough and fixture transcript](../../visuals/dynamic-grip-lab/)

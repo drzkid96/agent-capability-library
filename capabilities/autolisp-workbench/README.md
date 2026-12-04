@@ -48,3 +48,5 @@ Start with the [failure notebook](references/cad-notebook.md) when code loads bu
 ![AutoLISP workbench illustrated walkthrough](media/walkthrough.gif)
 
 [Agent instructions](SKILL.md) · [Source](src/) · [Tests](tests/) · [Validation](VALIDATION.md) · [MIT license](LICENSE)
+
+[Full-size walkthrough and fixture transcript](../../visuals/autolisp-workbench/)

@@ -1,5 +1,7 @@
 # AutoLISP source files
 
+[Watch the commands and suite examples](../visuals/)
+
 In full AutoCAD for Windows, use APPLOAD to load the file for the command you want, then type its command name. For example, load [XRL.lsp](commands/XRL.lsp) and type `XRL`. Use `XRLCONFIG` to set the reload mode. To load the whole workflow suite at once, use [EASYWORKFLOW.lsp](suites/EASYWORKFLOW.lsp).
 
 - [Browse 129 individual command files](commands/) or [find a command by what it does](../SDS-COMMANDS.md).

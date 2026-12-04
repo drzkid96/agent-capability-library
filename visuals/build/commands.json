@@ -1,0 +1,2563 @@
+{
+ "ANNOBSEL": {
+  "kind": "AutoLISP",
+  "title": "Annotation plus blocks with text",
+  "group": "Find text, blocks and arrays",
+  "description": "Include annotation entities and block references with attributes or text in the definition. Exclude xrefs.",
+  "suite": "EASYSELECT",
+  "command": "ANNOBSEL",
+  "prompts": [],
+  "points": [],
+  "source": "autolisp/commands/ANNOBSEL.lsp#L110"
+ },
+ "ANNOSEL": {
+  "kind": "AutoLISP",
+  "title": "Text, MText, leaders, dimensions",
+  "group": "Find text, blocks and arrays",
+  "description": "Select TEXT, MTEXT, multileaders and dimensions from the preselection or drawing.",
+  "suite": "EASYSELECT",
+  "command": "ANNOSEL",
+  "prompts": [],
+  "points": [],
+  "source": "autolisp/commands/ANNOSEL.lsp#L45"
+ },
+ "ANNOSELA": {
+  "kind": "AutoLISP",
+  "title": "All annotation, no blocks",
+  "group": "Find text, blocks and arrays",
+  "description": "Select those four annotation types drawing-wide, ignoring preselection.",
+  "suite": "EASYSELECT",
+  "command": "ANNOSELA",
+  "prompts": [],
+  "points": [],
+  "source": "autolisp/commands/ANNOSELA.lsp#L17"
+ },
+ "ARCQSEL": {
+  "kind": "AutoLISP",
+  "title": "Arcs only",
+  "group": "Select linework, hatch or assigned properties",
+  "description": "Keep ARC entities from a preselection, or search the drawing for ARC.",
+  "suite": "EASYSELECT",
+  "command": "ARCQSEL",
+  "prompts": [],
+  "points": [],
+  "source": "autolisp/commands/ARCQSEL.lsp#L55"
+ },
+ "ARCQSELA": {
+  "kind": "AutoLISP",
+  "title": "All arcs",
+  "group": "Select linework, hatch or assigned properties",
+  "description": "Select ARC entities drawing-wide, ignoring preselection.",
+  "suite": "EASYSELECT",
+  "command": "ARCQSELA",
+  "prompts": [],
+  "points": [],
+  "source": "autolisp/commands/ARCQSELA.lsp#L26"
+ },
+ "ARRAYQSELECT": {
+  "kind": "AutoLISP",
+  "title": "Associative arrays",
+  "group": "Find text, blocks and arrays",
+  "description": "Select eligible associative-array references on visible layers. The selection identifies the array references.",
+  "suite": "EASYSELECT",
+  "command": "ARRAYQSELECT",
+  "prompts": [],
+  "points": [],
+  "source": "autolisp/commands/ARRAYQSELECT.lsp#L106"
+ },
+ "ATT2M": {
+  "kind": "AutoLISP",
+  "title": "Attribute values to MText",
+  "group": "Place, format and revise annotation",
+  "description": "Copy block attribute values into new MTEXT. Place one result interactively or use the attribute positions for multiple values. The source block remains.",
+  "suite": "EASYTEXT",
+  "command": "ATT2M",
+  "prompts": [
+   "Select blocks with attributes, or individual ATTRIB entities, then Enter:"
+  ],
+  "points": [
+   [
+    110.0,
+    110.0
+   ],
+   [
+    200.0,
+    110.0
+   ],
+   [
+    218.0,
+    124.0
+   ]
+  ],
+  "source": "autolisp/commands/ATT2M.lsp#L248"
+ },
+ "BAC": {
+  "kind": "AutoLISP",
+  "title": "Break polylines at tight corners",
+  "group": "Split, join or simplify linework",
+  "description": "Split lightweight polylines at vertices meeting the tight-corner threshold of 91 degrees or less.",
+  "suite": "EASYEDIT",
+  "command": "BAC",
+  "prompts": [
+   "Select LWPOLYLINE(s) to break at corners:"
+  ],
+  "points": [
+   [
+    10.0,
+    8.0
+   ],
+   [
+    390.0,
+    218.0
+   ],
+   [
+    408.0,
+    232.0
+   ]
+  ],
+  "source": "autolisp/commands/BAC.lsp#L451"
+ },
+ "BDQSEL": {
+  "kind": "AutoLISP",
+  "title": "Blocks by name and visibility state",
+  "group": "Find text, blocks and arrays",
+  "description": "Match inserted blocks by effective name and visibility state using preselected instances or a numbered name/state list.",
+  "suite": "EASYSELECT",
+  "command": "BDQSEL",
+  "prompts": [
+   "Row number(s), comma-separated:"
+  ],
+  "points": [],
+  "source": "autolisp/commands/BDQSEL.lsp#L220",
+  "answers": [
+   "1"
+  ]
+ },
+ "BLKMRG": {
+  "kind": "AutoLISP",
+  "title": "Merge block references into one block",
+  "group": "Build or revise a block definition",
+  "description": "Combine multiple block references into a new named block. Choose Copy to retain the originals or Replace to consume them.",
+  "suite": "EASYEDIT",
+  "command": "BLKMRG",
+  "prompts": [
+   "Name for the merged block:"
+  ],
+  "points": [
+   [
+    10.0,
+    8.0
+   ],
+   [
+    390.0,
+    218.0
+   ],
+   [
+    408.0,
+    232.0
+   ]
+  ],
+  "source": "autolisp/commands/BLKMRG.lsp#L28"
+ },
+ "BLKXP": {
+  "kind": "AutoLISP",
+  "title": "Explode blocks to fills and lines",
+  "group": "Build or revise a block definition",
+  "description": "Explode selected blocks recursively, remove outline curves and change supported hatches to solid fills.",
+  "suite": "EASYEDIT",
+  "command": "BLKXP",
+  "prompts": [
+   "Select block references:"
+  ],
+  "points": [
+   [
+    10.0,
+    8.0
+   ],
+   [
+    390.0,
+    218.0
+   ],
+   [
+    408.0,
+    232.0
+   ]
+  ],
+  "source": "autolisp/commands/BLKXP.lsp#L215"
+ },
+ "BLKZERO": {
+  "kind": "AutoLISP",
+  "title": "Block on layer 0, ByBlock color",
+  "group": "Build or revise a block definition",
+  "description": "Create a named or automatically named block at a picked base. Put its contents and inserted reference on layer 0 and set definition entities to ByBlock color and ByLayer lineweight.",
+  "suite": "EASYEDIT",
+  "command": "BLKZERO",
+  "prompts": [
+   "Specify block base point (N=name this block):"
+  ],
+  "points": [
+   [
+    110.0,
+    110.0
+   ],
+   [
+    128.0,
+    124.0
+   ]
+  ],
+  "source": "autolisp/commands/BLKZERO.lsp#L61"
+ },
+ "BLOCKCAPS": {
+  "kind": "AutoLISP",
+  "title": "Block names in capitals",
+  "group": "Build or revise a block definition",
+  "description": "Uppercase eligible block definition names. Skip xrefs, layouts and anonymous names.",
+  "suite": "EASYEDIT",
+  "command": "BLOCKCAPS",
+  "prompts": [],
+  "points": [],
+  "source": "autolisp/commands/BLOCKCAPS.lsp#L16"
+ },
+ "BN0": {
+  "kind": "AutoLISP",
+  "title": "Block on layer 0, keep colors",
+  "group": "Build or revise a block definition",
+  "description": "Create a block and place its reference on layer 0. Contents keep their original layers and colors. The helper sets definition entity lineweights to ByLayer.",
+  "suite": "EASYEDIT",
+  "command": "BN0",
+  "prompts": [
+   "Specify block base point:"
+  ],
+  "points": [
+   [
+    110.0,
+    110.0
+   ],
+   [
+    128.0,
+    124.0
+   ]
+  ],
+  "source": "autolisp/commands/BN0.lsp#L53"
+ },
+ "BOXBOUND": {
+  "kind": "AutoLISP",
+  "title": "Offset box around a selection",
+  "group": "Construct plan geometry",
+  "description": "Draw a rectangular boundary from the selection extents and the requested outward offset.",
+  "suite": "EASYEDIT",
+  "command": "BOXBOUND",
+  "prompts": [
+   "Select objects:"
+  ],
+  "points": [
+   [
+    10.0,
+    8.0
+   ],
+   [
+    390.0,
+    218.0
+   ],
+   [
+    408.0,
+    232.0
+   ]
+  ],
+  "source": "autolisp/commands/BOXBOUND.lsp#L222"
+ },
+ "BOXVIEW": {
+  "kind": "AutoLISP",
+  "title": "Named view from a rectangle",
+  "group": "Orient a working view and prepare layouts",
+  "description": "Pick a rectangular polyline to save a named view aligned to its bottom edge, with a matching UCS. Return to the working view and pick another rectangle.",
+  "suite": "EASYWORKFLOW",
+  "command": "BOXVIEW",
+  "prompts": [
+   "Select rectangle (Enter to exit, S for settings):"
+  ],
+  "points": [
+   [
+    26.0,
+    192.0
+   ],
+   [
+    146.0,
+    162.0
+   ],
+   [
+    266.0,
+    98.0
+   ]
+  ],
+  "source": "autolisp/commands/BOXVIEW.lsp#L308"
+ },
+ "BQSEL": {
+  "kind": "AutoLISP",
+  "title": "Blocks by name",
+  "group": "Find text, blocks and arrays",
+  "description": "Match inserted blocks by effective name using a preselected example or names picked from a frequency list.",
+  "suite": "EASYSELECT",
+  "command": "BQSEL",
+  "prompts": [
+   "Block number(s), comma-separated:"
+  ],
+  "points": [
+   [
+    40.0,
+    198.0
+   ],
+   [
+    58.0,
+    212.0
+   ]
+  ],
+  "source": "autolisp/commands/BQSEL.lsp#L208",
+  "answers": [
+   "1"
+  ]
+ },
+ "BQSELA": {
+  "kind": "AutoLISP",
+  "title": "Every named block",
+  "group": "Find text, blocks and arrays",
+  "description": "Select named block inserts on eligible visible layers drawing-wide, excluding xrefs. No name-picking prompt.",
+  "suite": "EASYSELECT",
+  "command": "BQSELA",
+  "prompts": [],
+  "points": [],
+  "source": "autolisp/commands/BQSELA.lsp#L65"
+ },
+ "BRKALL": {
+  "kind": "AutoLISP",
+  "title": "Break at intersections",
+  "group": "Split, join or simplify linework",
+  "description": "Find intersections among selected supported curves and break them at the intersection points.",
+  "suite": "EASYEDIT",
+  "command": "BRKALL",
+  "prompts": [
+   "Select LINE/ARC/LWPOLYLINE objects to break at intersections:"
+  ],
+  "points": [
+   [
+    10.0,
+    8.0
+   ],
+   [
+    390.0,
+    218.0
+   ],
+   [
+    408.0,
+    232.0
+   ]
+  ],
+  "source": "autolisp/commands/BRKALL.lsp#L85"
+ },
+ "BRKATANGLES": {
+  "kind": "AutoLISP",
+  "title": "Break at corners, set angle",
+  "group": "Split, join or simplify linework",
+  "description": "Split selected lightweight polylines at corners using an adjustable angle threshold, initially 150 degrees.",
+  "suite": "EASYEDIT",
+  "command": "BRKATANGLES",
+  "prompts": [],
+  "points": [
+   [
+    10.0,
+    8.0
+   ],
+   [
+    390.0,
+    218.0
+   ],
+   [
+    408.0,
+    232.0
+   ]
+  ],
+  "source": "autolisp/commands/BRKATANGLES.lsp#L486"
+ },
+ "BRKSPINE": {
+  "kind": "AutoLISP",
+  "title": "Break at intersections, keep longest",
+  "group": "Split, join or simplify linework",
+  "description": "Use intersections in the selection to break linework while preserving the longest object as an unbroken spine.",
+  "suite": "EASYEDIT",
+  "command": "BRKSPINE",
+  "prompts": [
+   "Select LINE/ARC/LWPOLYLINE objects to break at intersections (longest entity excluded from breaking):"
+  ],
+  "points": [
+   [
+    10.0,
+    8.0
+   ],
+   [
+    390.0,
+    218.0
+   ],
+   [
+    408.0,
+    232.0
+   ]
+  ],
+  "source": "autolisp/commands/BRKSPINE.lsp#L96"
+ },
+ "CAPP": {
+  "kind": "AutoLISP",
+  "title": "Append text, delete source",
+  "group": "Place, format and revise annotation",
+  "description": "Append readable content from a source object to a target and remove the source after the write.",
+  "suite": "EASYTEXT",
+  "command": "CAPP",
+  "prompts": [
+   "Select the TARGET entity (source text will be appended onto this), then Enter:"
+  ],
+  "points": [
+   [
+    60.0,
+    85.0
+   ],
+   [
+    60.0,
+    145.0
+   ],
+   [
+    78.0,
+    159.0
+   ]
+  ],
+  "source": "autolisp/commands/CAPP.lsp#L176"
+ },
+ "CB": {
+  "kind": "AutoLISP",
+  "title": "Copy a block as a new definition",
+  "group": "Build or revise a block definition",
+  "description": "Copy a selected block reference with a separately named definition, so the copy can be edited independently.",
+  "suite": "EASYEDIT",
+  "command": "CB",
+  "prompts": [
+   "Select block reference to copy under a new name:"
+  ],
+  "points": [
+   [
+    320.0,
+    110.0
+   ],
+   [
+    320.0,
+    60.0
+   ],
+   [
+    338.0,
+    74.0
+   ]
+  ],
+  "source": "autolisp/commands/CB.lsp#L133"
+ },
+ "CHORD": {
+  "kind": "AutoLISP",
+  "title": "Replace polylines with chords",
+  "group": "Split, join or simplify linework",
+  "description": "Replace each eligible open polyline with a straight polyline joining its original endpoints.",
+  "suite": "EASYEDIT",
+  "command": "CHORD",
+  "prompts": [
+   "Select polylines to chord (endpoint-to-endpoint):"
+  ],
+  "points": [
+   [
+    10.0,
+    8.0
+   ],
+   [
+    390.0,
+    218.0
+   ],
+   [
+    408.0,
+    232.0
+   ]
+  ],
+  "source": "autolisp/commands/CHORD.lsp#L17"
+ },
+ "COLBBB": {
+  "kind": "AutoLISP",
+  "title": "Block contents to ByBlock color",
+  "group": "Build or revise a block definition",
+  "description": "Set the color of entities in the picked block definition to ByBlock and regenerate the drawing. Other references to that definition can change appearance.",
+  "suite": "EASYEDIT",
+  "command": "COLBBB",
+  "prompts": [
+   "Select block reference(s):"
+  ],
+  "points": [
+   [
+    80.0,
+    110.0
+   ],
+   [
+    98.0,
+    124.0
+   ]
+  ],
+  "source": "autolisp/commands/COLBBB.lsp#L16"
+ },
+ "COPYINPLACE": {
+  "kind": "AutoLISP",
+  "title": "Copy in place to current layer",
+  "group": "Construct plan geometry",
+  "description": "Copy a selection at the same coordinates, move the copies to the current layer and bring them to the front.",
+  "suite": "EASYEDIT",
+  "command": "COPYINPLACE",
+  "prompts": [
+   "Select objects:"
+  ],
+  "points": [
+   [
+    10.0,
+    8.0
+   ],
+   [
+    390.0,
+    218.0
+   ],
+   [
+    408.0,
+    232.0
+   ]
+  ],
+  "source": "autolisp/commands/COPYINPLACE.lsp#L17"
+ },
+ "CPLAN": {
+  "kind": "AutoLISP",
+  "title": "UCS by two points, plan view",
+  "group": "Orient a working view and prepare layouts",
+  "description": "Pick an origin and positive X direction. Establish a horizontal UCS, switch to its plan view, then reapply the saved view center and height.",
+  "suite": "EASYWORKFLOW",
+  "command": "CPLAN",
+  "prompts": [
+   "New UCS origin:",
+   "Point on positive X axis:"
+  ],
+  "points": [
+   [
+    150.0,
+    147.0
+   ],
+   [
+    330.0,
+    51.0
+   ],
+   [
+    348.0,
+    65.0
+   ]
+  ],
+  "source": "autolisp/commands/CPLAN.lsp#L25",
+  "answers": [
+   "0,0",
+   "15,8"
+  ]
+ },
+ "CREP": {
+  "kind": "AutoLISP",
+  "title": "Copy text into another object",
+  "group": "Place, format and revise annotation",
+  "description": "Copy a source object's text into a picked target object. Use it when one existing annotation already has the wording another should carry.",
+  "suite": "EASYTEXT",
+  "command": "CREP",
+  "prompts": [
+   "Select the TARGET entity (text will be replaced), then Enter:"
+  ],
+  "points": [
+   [
+    280.0,
+    80.0
+   ],
+   [
+    130.0,
+    80.0
+   ],
+   [
+    148.0,
+    94.0
+   ]
+  ],
+  "source": "autolisp/commands/CREP.lsp#L176"
+ },
+ "CURVEBREAK": {
+  "kind": "AutoLISP",
+  "title": "Break at straight-curve changes",
+  "group": "Split, join or simplify linework",
+  "description": "Split lightweight polylines where straight and curved runs meet.",
+  "suite": "EASYEDIT",
+  "command": "CURVEBREAK",
+  "prompts": [
+   "Select LWPOLYLINE(s) to break at straight/curve transitions:"
+  ],
+  "points": [
+   [
+    10.0,
+    8.0
+   ],
+   [
+    390.0,
+    218.0
+   ],
+   [
+    408.0,
+    232.0
+   ]
+  ],
+  "source": "autolisp/commands/CURVEBREAK.lsp#L284"
+ },
+ "CURVETOSTRAIGHT": {
+  "kind": "AutoLISP",
+  "title": "Straighten one curved segment",
+  "group": "Split, join or simplify linework",
+  "description": "Pick a polyline near a curved segment to straighten that segment.",
+  "suite": "EASYEDIT",
+  "command": "CURVETOSTRAIGHT",
+  "prompts": [
+   "CURVETOSTRAIGHT - pick a curved segment of a polyline to straighten:"
+  ],
+  "points": [
+   [
+    200.0,
+    90.0
+   ],
+   [
+    218.0,
+    104.0
+   ]
+  ],
+  "source": "autolisp/commands/CURVETOSTRAIGHT.lsp#L121"
+ },
+ "CWORLD": {
+  "kind": "AutoLISP",
+  "title": "World UCS, plan view",
+  "group": "Orient a working view and prepare layouts",
+  "description": "Return to World UCS and its plan view, then zoom back to the saved center and height.",
+  "suite": "EASYWORKFLOW",
+  "command": "CWORLD",
+  "prompts": [
+   "World UCS set, plan view applied, similar view kept (rotated)."
+  ],
+  "points": [],
+  "source": "autolisp/commands/CWORLD.lsp#L24"
+ },
+ "D2B": {
+  "kind": "AutoLISP",
+  "title": "Send to back by type",
+  "group": "Align underlays, selections and draw order",
+  "description": "Send qualifying objects to the back with DRAWORDER. Use a selection or All with the object-type and xref filters in D2BCFG.",
+  "suite": "EASYWORKFLOW",
+  "command": "D2B",
+  "prompts": [
+   "Object types, comma separated, for example HATCH,IMAGE (blank = all):"
+  ],
+  "points": [
+   [
+    10.0,
+    8.0
+   ],
+   [
+    390.0,
+    218.0
+   ],
+   [
+    408.0,
+    232.0
+   ]
+  ],
+  "source": "autolisp/commands/D2B.lsp#L100"
+ },
+ "D2F": {
+  "kind": "AutoLISP",
+  "title": "Bring to front by type",
+  "group": "Align underlays, selections and draw order",
+  "description": "Bring qualifying objects to the front with DRAWORDER. Use a selection or All with the D2BCFG filters.",
+  "suite": "EASYWORKFLOW",
+  "command": "D2F",
+  "prompts": [
+   "Object types, comma separated, for example HATCH,IMAGE (blank = all):"
+  ],
+  "points": [
+   [
+    10.0,
+    8.0
+   ],
+   [
+    390.0,
+    218.0
+   ],
+   [
+    408.0,
+    232.0
+   ]
+  ],
+  "source": "autolisp/commands/D2F.lsp#L99"
+ },
+ "DCOMBO": {
+  "kind": "AutoLISP",
+  "title": "Aligned dimension with arrows",
+  "group": "Annotate a dimension or measure quantities",
+  "description": "Place aligned dimensions on the side picked. The taper option evaluates the measured ratio for a text override. If its DIM-ARROW block exists, the command also inserts endpoint arrows.",
+  "suite": "EASYANNO",
+  "command": "DCOMBO",
+  "prompts": [
+   "First dimension point (or T for taper):",
+   "Second dimension point:"
+  ],
+  "points": [
+   [
+    60.0,
+    170.0
+   ],
+   [
+    330.0,
+    70.0
+   ],
+   [
+    220.0,
+    80.0
+   ]
+  ],
+  "source": "autolisp/commands/DCOMBO.lsp#L47"
+ },
+ "DQSEL": {
+  "kind": "AutoLISP",
+  "title": "Dimensions, optional length filter",
+  "group": "Find text, blocks and arrays",
+  "description": "Select dimensions, optionally filtering linear and aligned dimensions by a measurement value, range or limit.",
+  "suite": "EASYSELECT",
+  "command": "DQSEL",
+  "prompts": [
+   "Length filter (Enter=all dims), or [Range/Less/Greater]:"
+  ],
+  "points": [],
+  "source": "autolisp/commands/DQSEL.lsp#L84"
+ },
+ "DQSELA": {
+  "kind": "AutoLISP",
+  "title": "All dimensions",
+  "group": "Find text, blocks and arrays",
+  "description": "Select eligible dimensions drawing-wide without the measurement prompt.",
+  "suite": "EASYSELECT",
+  "command": "DQSELA",
+  "prompts": [],
+  "points": [],
+  "source": "autolisp/commands/DQSELA.lsp#L44"
+ },
+ "DSTTREE": {
+  "kind": "AutoLISP",
+  "title": "Sheet set file tree",
+  "group": "Orient a working view and prepare layouts",
+  "description": "Read the selected DST sheet set and write a text tree of sheet numbers, titles and drawing references.",
+  "suite": "EASYWORKFLOW",
+  "command": "DSTTREE",
+  "prompts": [
+   "Use it? [Yes/Browse] <Yes>:"
+  ],
+  "points": [],
+  "source": "autolisp/commands/DSTTREE.lsp#L282"
+ },
+ "DTAPER": {
+  "kind": "AutoLISP",
+  "title": "Taper dimension",
+  "group": "Annotate a dimension or measure quantities",
+  "description": "Enter taper-dimension mode directly. The ratio threshold determines whether the command applies a taper text override.",
+  "suite": "EASYANNO",
+  "command": "DTAPER",
+  "prompts": [
+   "Taper dimension - first point:",
+   "Taper dimension - second point:"
+  ],
+  "points": [
+   [
+    80.0,
+    160.0
+   ],
+   [
+    320.0,
+    100.0
+   ],
+   [
+    338.0,
+    114.0
+   ]
+  ],
+  "source": "autolisp/commands/DTAPER.lsp#L62",
+  "answers": [
+   "0,0",
+   "12,4"
+  ]
+ },
+ "DWY": {
+  "kind": "AutoLISP",
+  "title": "Connect edge pairs with an X",
+  "group": "Construct plan geometry",
+  "description": "Find eligible pairs of parallel edge lines by direction and spacing, then draw an X between opposing corners.",
+  "suite": "EASYCREATE",
+  "command": "DWY",
+  "prompts": [
+   "DWY - select broad window of candidate driveway edge-line LINE/LWPOLYLINE entities:"
+  ],
+  "points": [
+   [
+    10.0,
+    8.0
+   ],
+   [
+    390.0,
+    218.0
+   ],
+   [
+    408.0,
+    232.0
+   ]
+  ],
+  "source": "autolisp/commands/DWY.lsp#L102"
+ },
+ "DYNROTBLOCK": {
+  "kind": "AutoLISP",
+  "title": "Block with a rotation grip",
+  "group": "Build or revise a block definition",
+  "description": "Create and insert a block, open it in BEDIT, issue BPARAMETER Rotation and BACTIONTOOL Rotate for the selected geometry, then save and close the definition. Test the resulting grip in the target AutoCAD version.",
+  "suite": "EASYEDIT",
+  "command": "DYNROTBLOCK",
+  "prompts": [
+   "Block name:",
+   "Specify base point (rotation center):",
+   "Specify rotation distance / grip point:"
+  ],
+  "points": [
+   [
+    10.0,
+    8.0
+   ],
+   [
+    390.0,
+    218.0
+   ],
+   [
+    408.0,
+    232.0
+   ]
+  ],
+  "source": "autolisp/commands/DYNROTBLOCK.lsp#L113"
+ },
+ "ENTDUMP": {
+  "kind": "AutoLISP",
+  "title": "List object data (read-only)",
+  "group": "Select linework, hatch or assigned properties",
+  "description": "Pick entities and print their stored DXF data and supported geometry or annotation properties in the CAD console.",
+  "suite": "EASYSELECT",
+  "command": "ENTDUMP",
+  "prompts": [
+   "ENTDUMP -- select LINE/LWPOLYLINE/POLYLINE/ARC/TEXT/MTEXT/MULTILEADER/DIMENSION entities:"
+  ],
+  "points": [
+   [
+    90.0,
+    70.0
+   ],
+   [
+    108.0,
+    84.0
+   ]
+  ],
+  "source": "autolisp/commands/ENTDUMP.lsp#L400"
+ },
+ "EXPLAYALL": {
+  "kind": "AutoLISP",
+  "title": "Export every layout to its own DWG",
+  "group": "Orient a working view and prepare layouts",
+  "description": "Run EXPORTLAYOUT per paper-space layout and write individual DWGs in a Layouts folder beside the current drawing.",
+  "suite": "EASYWORKFLOW",
+  "command": "EXPLAYALL",
+  "prompts": [],
+  "points": [],
+  "source": "autolisp/commands/EXPLAYALL.lsp#L35"
+ },
+ "EZBLKZERO": {
+  "kind": "AutoLISP",
+  "title": "BLKZERO with an automatic base point",
+  "group": "Build or revise a block definition",
+  "description": "Build a layer-0 block with an automatically chosen base using geometry such as circle centers, outline corners or a point near the center.",
+  "suite": "EASYEDIT",
+  "command": "EZBLKZERO",
+  "prompts": [
+   "Select entities for block (auto basepoint, layer 0, colors BYBLOCK):"
+  ],
+  "points": [
+   [
+    10.0,
+    8.0
+   ],
+   [
+    390.0,
+    218.0
+   ],
+   [
+    408.0,
+    232.0
+   ]
+  ],
+  "source": "autolisp/commands/EZBLKZERO.lsp#L417"
+ },
+ "FINDSEL": {
+  "kind": "AutoLISP",
+  "title": "Find text by wildcard",
+  "group": "Find text, blocks and arrays",
+  "description": "Select annotation, attribute definitions and attributed inserts whose text matches the supplied wildcard pattern.",
+  "suite": "EASYSELECT",
+  "command": "FINDSEL",
+  "prompts": [
+   "Enter wildcard pattern to search for (e.g. *REMOVE*, R-1?):"
+  ],
+  "points": [],
+  "source": "autolisp/commands/FINDSEL.lsp#L171",
+  "answers": [
+   "*REMOVE*"
+  ]
+ },
+ "FLAYFREEZE": {
+  "kind": "AutoLISP",
+  "title": "Freeze layers",
+  "group": "Transfer objects or revise layer settings",
+  "description": "Freeze layers selected by objects, patterns or the layer picker. Skip the current layer.",
+  "suite": "EASYLAYER",
+  "command": "FLAYFREEZE",
+  "prompts": [
+   "ENTER LAYER WILDCARD PATTERN(S), COMMA-SEPARATED:"
+  ],
+  "points": [],
+  "source": "autolisp/commands/FLAYFREEZE.lsp#L275"
+ },
+ "FLAYRENAME": {
+  "kind": "AutoLISP",
+  "title": "Rename layers by find and replace",
+  "group": "Transfer objects or revise layer settings",
+  "description": "Preview and confirm find/replace or removal in selected layer names before renaming them.",
+  "suite": "EASYLAYER",
+  "command": "FLAYRENAME",
+  "prompts": [
+   "MODE - [Find/Remove] <Find>:",
+   "FIND:",
+   "REPLACE WITH:",
+   "RENAME LISTED LAYERS? [Yes/No] <Yes>:"
+  ],
+  "points": [],
+  "source": "autolisp/commands/FLAYRENAME.lsp#L251",
+  "answers": [
+   "Find",
+   "EX-",
+   "E-",
+   "Yes"
+  ]
+ },
+ "FLAYTHAW": {
+  "kind": "AutoLISP",
+  "title": "Thaw layers",
+  "group": "Transfer objects or revise layer settings",
+  "description": "Thaw the chosen layers using the layer command.",
+  "suite": "EASYLAYER",
+  "command": "FLAYTHAW",
+  "prompts": [
+   "ENTER LAYER WILDCARD PATTERN(S), COMMA-SEPARATED:"
+  ],
+  "points": [],
+  "source": "autolisp/commands/FLAYTHAW.lsp#L265"
+ },
+ "FQS": {
+  "kind": "AutoLISP",
+  "title": "Find text and zoom",
+  "group": "Find text, blocks and arrays",
+  "description": "Find annotation and text-bearing blocks by wildcard and zoom to the matches. A plain search term uses contains matching.",
+  "suite": "EASYSELECT",
+  "command": "FQS",
+  "prompts": [
+   "Find text (wildcard, e.g. REMOVE, *INSTALL*, INSTALL*):"
+  ],
+  "points": [],
+  "source": "autolisp/commands/FQS.lsp#L243",
+  "answers": [
+   "*INSTALL*"
+  ]
+ },
+ "GDL": {
+  "kind": "AutoLISP",
+  "title": "Cross-lines along a baseline",
+  "group": "Construct plan geometry",
+  "description": "Place perpendicular lines at configured offsets from picked baseline points, with optional point markers.",
+  "suite": "EASYCREATE",
+  "command": "GDL",
+  "prompts": [
+   "PT1 (Enter to exit, G for settings):",
+   "PT2:"
+  ],
+  "points": [
+   [
+    60.0,
+    130.0
+   ],
+   [
+    340.0,
+    130.0
+   ],
+   [
+    358.0,
+    144.0
+   ]
+  ],
+  "source": "autolisp/commands/GDL.lsp#L246"
+ },
+ "GEOQSEL": {
+  "kind": "AutoLISP",
+  "title": "Lines, arcs and polylines",
+  "group": "Select linework, hatch or assigned properties",
+  "description": "Select LINE, ARC, LWPOLYLINE and POLYLINE from the preselection, or search the drawing if there is no preselection.",
+  "suite": "EASYSELECT",
+  "command": "GEOQSEL",
+  "prompts": [],
+  "points": [],
+  "source": "autolisp/commands/GEOQSEL.lsp#L56"
+ },
+ "GEOQSELA": {
+  "kind": "AutoLISP",
+  "title": "All lines, arcs, polylines",
+  "group": "Select linework, hatch or assigned properties",
+  "description": "Select those four geometry types across the drawing, ignoring preselection.",
+  "suite": "EASYSELECT",
+  "command": "GEOQSELA",
+  "prompts": [],
+  "points": [],
+  "source": "autolisp/commands/GEOQSELA.lsp#L26"
+ },
+ "GORE": {
+  "kind": "AutoLISP",
+  "title": "Diagonal hatch marks",
+  "group": "Construct plan geometry",
+  "description": "Place diagonal marks at configured spacing along a two-point baseline, optionally extending their ends to boundaries.",
+  "suite": "EASYCREATE",
+  "command": "GORE",
+  "prompts": [
+   "GORE PT1 (Enter to exit, G for settings):"
+  ],
+  "points": [
+   [
+    90.0,
+    118.0
+   ],
+   [
+    370.0,
+    118.0
+   ],
+   [
+    388.0,
+    132.0
+   ]
+  ],
+  "source": "autolisp/commands/GORE.lsp#L261"
+ },
+ "HPQSEL": {
+  "kind": "AutoLISP",
+  "title": "Hatches by pattern",
+  "group": "Select linework, hatch or assigned properties",
+  "description": "List hatch patterns found in the drawing and select hatches using the chosen patterns on eligible layers.",
+  "suite": "EASYSELECT",
+  "command": "HPQSEL",
+  "prompts": [
+   "Pattern number(s), comma-separated:"
+  ],
+  "points": [],
+  "source": "autolisp/commands/HPQSEL.lsp#L113"
+ },
+ "HQSEL": {
+  "kind": "AutoLISP",
+  "title": "Hatches",
+  "group": "Select linework, hatch or assigned properties",
+  "description": "Keep HATCH entities from the preselection, or search the drawing for hatches.",
+  "suite": "EASYSELECT",
+  "command": "HQSEL",
+  "prompts": [],
+  "points": [],
+  "source": "autolisp/commands/HQSEL.lsp#L44"
+ },
+ "HQSELA": {
+  "kind": "AutoLISP",
+  "title": "All hatches",
+  "group": "Select linework, hatch or assigned properties",
+  "description": "Select HATCH entities drawing-wide, ignoring preselection.",
+  "suite": "EASYSELECT",
+  "command": "HQSELA",
+  "prompts": [],
+  "points": [],
+  "source": "autolisp/commands/HQSELA.lsp#L15"
+ },
+ "HSOLQSEL": {
+  "kind": "AutoLISP",
+  "title": "Solid-fill hatches",
+  "group": "Select linework, hatch or assigned properties",
+  "description": "Select solid-fill hatches on eligible visible layers.",
+  "suite": "EASYSELECT",
+  "command": "HSOLQSEL",
+  "prompts": [],
+  "points": [],
+  "source": "autolisp/commands/HSOLQSEL.lsp#L51"
+ },
+ "IMGD2B": {
+  "kind": "AutoLISP",
+  "title": "Images and underlays to back",
+  "group": "Align underlays, selections and draw order",
+  "description": "Send raster images, supported underlays and OLE objects to the back. Include matching xrefs if the draw-order configuration enables them.",
+  "suite": "EASYWORKFLOW",
+  "command": "IMGD2B",
+  "prompts": [],
+  "points": [],
+  "source": "autolisp/commands/IMGD2B.lsp#L81"
+ },
+ "IMGSC": {
+  "kind": "AutoLISP",
+  "title": "Scale to real size from a known length",
+  "group": "Align underlays, selections and draw order",
+  "description": "Scale an image, underlay or selected object from two reference picks and their known real distance.",
+  "suite": "EASYTRANSFORM",
+  "command": "IMGSC",
+  "prompts": [
+   "Pick first reference point (Endpoint snap only):",
+   "Pick second reference point (Endpoint snap only):"
+  ],
+  "points": [
+   [
+    36.0,
+    92.0
+   ],
+   [
+    52.0,
+    92.0
+   ],
+   [
+    70.0,
+    106.0
+   ]
+  ],
+  "source": "autolisp/commands/IMGSC.lsp#L135"
+ },
+ "IMGSR": {
+  "kind": "AutoLISP",
+  "title": "Scale, then rotate north up",
+  "group": "Align underlays, selections and draw order",
+  "description": "Scale using the known-distance picks, then pick south and north to rotate the object north-up.",
+  "suite": "EASYTRANSFORM",
+  "command": "IMGSR",
+  "prompts": [
+   "Pick first reference point (Endpoint snap only):",
+   "Pick second reference point (Endpoint snap only):"
+  ],
+  "points": [
+   [
+    60.0,
+    120.0
+   ],
+   [
+    85.0,
+    70.0
+   ],
+   [
+    118.0,
+    110.0
+   ]
+  ],
+  "source": "autolisp/commands/IMGSR.lsp#L166"
+ },
+ "JOINRIGHTANGLES": {
+  "kind": "AutoLISP",
+  "title": "Join at right-angle corners",
+  "group": "Split, join or simplify linework",
+  "description": "Join eligible open polylines at near-right-angle endpoint connections within the configured angular tolerance.",
+  "suite": "EASYEDIT",
+  "command": "JOINRIGHTANGLES",
+  "prompts": [],
+  "points": [
+   [
+    10.0,
+    8.0
+   ],
+   [
+    390.0,
+    218.0
+   ],
+   [
+    408.0,
+    232.0
+   ]
+  ],
+  "source": "autolisp/commands/JOINRIGHTANGLES.lsp#L373"
+ },
+ "LAYCB": {
+  "kind": "AutoLISP",
+  "title": "Layers to clipboard",
+  "group": "Transfer objects or revise layer settings",
+  "description": "Copy objects on chosen layers to the clipboard using COPYBASE at the drawing origin. Paste into a second drawing with the same base point.",
+  "suite": "EASYSELECT",
+  "command": "LAYCB",
+  "prompts": [],
+  "points": [],
+  "source": "autolisp/commands/LAYCB.lsp#L141"
+ },
+ "LCAPS": {
+  "kind": "AutoLISP",
+  "title": "Uppercase every layer name",
+  "group": "Transfer objects or revise layer settings",
+  "description": "Uppercase eligible drawing layer names, excluding xref-dependent layers.",
+  "suite": "EASYLAYER",
+  "command": "LCAPS",
+  "prompts": [],
+  "points": [],
+  "source": "autolisp/commands/LCAPS.lsp#L43"
+ },
+ "LENGTHQUICKSELECT": {
+  "kind": "AutoLISP",
+  "title": "Lines and polylines by length",
+  "group": "Select linework, hatch or assigned properties",
+  "description": "Select lines or polylines by measured length. Use the single-value tolerance of 5%, a range or a one-sided limit. The layer filter skips frozen, locked and xref layers.",
+  "suite": "EASYSELECT",
+  "command": "LENGTHQUICKSELECT",
+  "prompts": [
+   "Length value, or [Range/Less/Greater]:"
+  ],
+  "points": [],
+  "source": "autolisp/commands/LENGTHQUICKSELECT.lsp#L75",
+  "answers": [
+   "10"
+  ]
+ },
+ "LINQSEL": {
+  "kind": "AutoLISP",
+  "title": "Lines only",
+  "group": "Select linework, hatch or assigned properties",
+  "description": "Keep LINE entities from a preselection, or search the drawing for LINE.",
+  "suite": "EASYSELECT",
+  "command": "LINQSEL",
+  "prompts": [],
+  "points": [],
+  "source": "autolisp/commands/LINQSEL.lsp#L56"
+ },
+ "LINQSELA": {
+  "kind": "AutoLISP",
+  "title": "All lines",
+  "group": "Select linework, hatch or assigned properties",
+  "description": "Select LINE entities drawing-wide, ignoring preselection.",
+  "suite": "EASYSELECT",
+  "command": "LINQSELA",
+  "prompts": [],
+  "points": [],
+  "source": "autolisp/commands/LINQSELA.lsp#L26"
+ },
+ "LISPY": {
+  "kind": "AutoLISP",
+  "title": "Reload recently saved .lsp files",
+  "group": "Reload an edited AutoLISP file",
+  "description": "Scan the configured folder and optional subfolders for recently modified .lsp files. Load matching files newest first and report successes and failures. LISPYCFG controls the time window, filters and optional QSAVE.",
+  "suite": "EASYWORKFLOW",
+  "command": "LISPY",
+  "prompts": [],
+  "points": [],
+  "source": "autolisp/commands/LISPY.lsp#L243"
+ },
+ "LQSEL": {
+  "kind": "AutoLISP",
+  "title": "Everything on picked layers",
+  "group": "Select linework, hatch or assigned properties",
+  "description": "Select objects on the layers represented by a preselection or chosen from a layer list. Optionally zoom to the result.",
+  "suite": "EASYSELECT",
+  "command": "LQSEL",
+  "prompts": [
+   "[Z=Zoom to selection/<Enter>]:"
+  ],
+  "points": [
+   [
+    120.0,
+    142.0
+   ],
+   [
+    138.0,
+    156.0
+   ]
+  ],
+  "source": "autolisp/commands/LQSEL.lsp#L167"
+ },
+ "LQSELA": {
+  "kind": "AutoLISP",
+  "title": "Everything on all layers",
+  "group": "Select linework, hatch or assigned properties",
+  "description": "Select objects across eligible visible, selectable layers without choosing individual layers.",
+  "suite": "EASYSELECT",
+  "command": "LQSELA",
+  "prompts": [],
+  "points": [],
+  "source": "autolisp/commands/LQSELA.lsp#L60"
+ },
+ "MIDPOINTCONNECT": {
+  "kind": "AutoLISP",
+  "title": "Polyline through midpoints",
+  "group": "Construct plan geometry",
+  "description": "Draw a polyline through the midpoints of selected open two-vertex polylines, ordered by current UCS X.",
+  "suite": "EASYEDIT",
+  "command": "MIDPOINTCONNECT",
+  "prompts": [
+   "Select single-segment polylines to connect by midpoint, then Enter:"
+  ],
+  "points": [
+   [
+    10.0,
+    8.0
+   ],
+   [
+    390.0,
+    218.0
+   ],
+   [
+    408.0,
+    232.0
+   ]
+  ],
+  "source": "autolisp/commands/MIDPOINTCONNECT.lsp#L66"
+ },
+ "MPJ": {
+  "kind": "AutoLISP",
+  "title": "Join by touching endpoints",
+  "group": "Split, join or simplify linework",
+  "description": "Group connected endpoints and join each chain of eligible lines, arcs and polylines using PEDIT.",
+  "suite": "EASYEDIT",
+  "command": "MPJ",
+  "prompts": [
+   "Select geometry to join (window/crossing or picks):"
+  ],
+  "points": [
+   [
+    10.0,
+    8.0
+   ],
+   [
+    390.0,
+    218.0
+   ],
+   [
+    408.0,
+    232.0
+   ]
+  ],
+  "source": "autolisp/commands/MPJ.lsp#L192"
+ },
+ "MPJC": {
+  "kind": "AutoLISP",
+  "title": "Join, keep sharp corners",
+  "group": "Split, join or simplify linework",
+  "description": "Join eligible polyline chains through sufficiently flat junctions using the 150-degree threshold.",
+  "suite": "EASYEDIT",
+  "command": "MPJC",
+  "prompts": [
+   "Select geometry to join (window/crossing or picks):"
+  ],
+  "points": [
+   [
+    10.0,
+    8.0
+   ],
+   [
+    390.0,
+    218.0
+   ],
+   [
+    408.0,
+    232.0
+   ]
+  ],
+  "source": "autolisp/commands/MPJC.lsp#L354"
+ },
+ "MPM": {
+  "kind": "AutoLISP",
+  "title": "Lines and arcs to polylines",
+  "group": "Split, join or simplify linework",
+  "description": "Convert selected lines and arcs individually into polylines with PEDIT.",
+  "suite": "EASYEDIT",
+  "command": "MPM",
+  "prompts": [
+   "Select LINEs/ARCs to convert to polylines (no joining):"
+  ],
+  "points": [
+   [
+    10.0,
+    8.0
+   ],
+   [
+    390.0,
+    218.0
+   ],
+   [
+    408.0,
+    232.0
+   ]
+  ],
+  "source": "autolisp/commands/MPM.lsp#L25"
+ },
+ "MRROT": {
+  "kind": "AutoLISP",
+  "title": "Move, then rotate by reference",
+  "group": "Align underlays, selections and draw order",
+  "description": "Move a selection between two picked points, then rotate it by reference about the destination.",
+  "suite": "EASYTRANSFORM",
+  "command": "MRROT",
+  "prompts": [
+   "Specify move base point:",
+   "Specify move destination point:"
+  ],
+  "points": [
+   [
+    30.0,
+    120.0
+   ],
+   [
+    200.0,
+    180.0
+   ],
+   [
+    110.0,
+    120.0
+   ]
+  ],
+  "source": "autolisp/commands/MRROT.lsp#L17"
+ },
+ "MTEXT2MLEADER": {
+  "kind": "AutoLISP",
+  "title": "Leader callout from existing text",
+  "group": "Place, format and revise annotation",
+  "description": "Combine text from up to three source objects in a new multileader. Place the callout before the command removes the picked text.",
+  "suite": "EASYTEXT",
+  "command": "MTEXT2MLEADER",
+  "prompts": [
+   "Select entity(ies) to inherit text from (up to 3), then Enter:"
+  ],
+  "points": [
+   [
+    40.0,
+    56.0
+   ],
+   [
+    40.0,
+    88.0
+   ],
+   [
+    133.0,
+    137.0
+   ]
+  ],
+  "source": "autolisp/commands/MTEXT2MLEADER.lsp#L648"
+ },
+ "MTFIT": {
+  "kind": "AutoLISP",
+  "title": "Fit MText width to contents",
+  "group": "Place, format and revise annotation",
+  "description": "Recalculate the width of selected MTEXT boxes from their contents. For masked text the helper also applies the configured mask offset.",
+  "suite": "EASYTEXT",
+  "command": "MTFIT",
+  "prompts": [
+   "Select MTEXT to auto-fit width to contents (window/crossing/fence):"
+  ],
+  "points": [
+   [
+    100.0,
+    88.0
+   ],
+   [
+    118.0,
+    102.0
+   ]
+  ],
+  "source": "autolisp/commands/MTFIT.lsp#L202"
+ },
+ "NEWLENGTH": {
+  "kind": "AutoLISP",
+  "title": "Resize straight polylines",
+  "group": "Split, join or simplify linework",
+  "description": "Change straight two-vertex polyline lengths while keeping each midpoint fixed.",
+  "suite": "EASYEDIT",
+  "command": "NEWLENGTH",
+  "prompts": [
+   "Select straight single-segment polylines (window, crossing, or fence):"
+  ],
+  "points": [
+   [
+    10.0,
+    8.0
+   ],
+   [
+    390.0,
+    218.0
+   ],
+   [
+    408.0,
+    232.0
+   ]
+  ],
+  "source": "autolisp/commands/NEWLENGTH.lsp#L90"
+ },
+ "NOPLOTLAYFRZ": {
+  "kind": "AutoLISP",
+  "title": "Freeze and no-plot working layers",
+  "group": "Transfer objects or revise layer settings",
+  "description": "Use configured layer-name patterns to mark layers nonplottable and freeze the freeze group. The no-plot-only group keeps its freeze state.",
+  "suite": "EASYLAYER",
+  "command": "NOPLOTLAYFRZ",
+  "prompts": [],
+  "points": [],
+  "source": "autolisp/commands/NOPLOTLAYFRZ.lsp#L181"
+ },
+ "PLDASH": {
+  "kind": "AutoLISP",
+  "title": "Polyline to dashes",
+  "group": "Construct plan geometry",
+  "description": "Replace a selected polyline with separate dash geometry using the configured dash and gap lengths centered along the run.",
+  "suite": "EASYCREATE",
+  "command": "PLDASH",
+  "prompts": [
+   "Select polyline(s) to dash:"
+  ],
+  "points": [
+   [
+    10.0,
+    8.0
+   ],
+   [
+    390.0,
+    218.0
+   ],
+   [
+    408.0,
+    232.0
+   ]
+  ],
+  "source": "autolisp/commands/PLDASH.lsp#L98"
+ },
+ "PLDIVIDE": {
+  "kind": "AutoLISP",
+  "title": "Divide a polyline into equal parts",
+  "group": "Split, join or simplify linework",
+  "description": "Replace a straight two-vertex polyline with the requested number of equal pieces.",
+  "suite": "EASYEDIT",
+  "command": "PLDIVIDE",
+  "prompts": [
+   "Select straight 2-vertex LWPOLYLINE(s) to divide:"
+  ],
+  "points": [
+   [
+    10.0,
+    8.0
+   ],
+   [
+    390.0,
+    218.0
+   ],
+   [
+    408.0,
+    232.0
+   ]
+  ],
+  "source": "autolisp/commands/PLDIVIDE.lsp#L106"
+ },
+ "PLNSPLIT": {
+  "kind": "AutoLISP",
+  "title": "Split at isolated vertices",
+  "group": "Split, join or simplify linework",
+  "description": "Split at vertices whose two adjacent distances exceed the configured threshold, initially 40 drawing units.",
+  "suite": "EASYEDIT",
+  "command": "PLNSPLIT",
+  "prompts": [],
+  "points": [
+   [
+    10.0,
+    8.0
+   ],
+   [
+    390.0,
+    218.0
+   ],
+   [
+    408.0,
+    232.0
+   ]
+  ],
+  "source": "autolisp/commands/PLNSPLIT.lsp#L327"
+ },
+ "PLOUTLINE": {
+  "kind": "AutoLISP",
+  "title": "Outline wide polylines",
+  "group": "Construct plan geometry",
+  "description": "Replace eligible wide polylines with boundary geometry based on their width. Open paths get square caps and closed paths yield inner and outer outlines.",
+  "suite": "EASYEDIT",
+  "command": "PLOUTLINE",
+  "prompts": [
+   "Select objects:"
+  ],
+  "points": [
+   [
+    10.0,
+    8.0
+   ],
+   [
+    390.0,
+    218.0
+   ],
+   [
+    408.0,
+    232.0
+   ]
+  ],
+  "source": "autolisp/commands/PLOUTLINE.lsp#L94"
+ },
+ "PLQSEL": {
+  "kind": "AutoLISP",
+  "title": "Polylines only",
+  "group": "Select linework, hatch or assigned properties",
+  "description": "Keep LWPOLYLINE and POLYLINE from a preselection, or search the drawing.",
+  "suite": "EASYSELECT",
+  "command": "PLQSEL",
+  "prompts": [],
+  "points": [],
+  "source": "autolisp/commands/PLQSEL.lsp#L55"
+ },
+ "PLQSELA": {
+  "kind": "AutoLISP",
+  "title": "All polylines",
+  "group": "Select linework, hatch or assigned properties",
+  "description": "Select both polyline types drawing-wide, ignoring preselection.",
+  "suite": "EASYSELECT",
+  "command": "PLQSELA",
+  "prompts": [],
+  "points": [],
+  "source": "autolisp/commands/PLQSELA.lsp#L26"
+ },
+ "PLSPLIT": {
+  "kind": "AutoLISP",
+  "title": "Split polyline at every vertex",
+  "group": "Split, join or simplify linework",
+  "description": "Replace selected lightweight polylines with individual polyline segments at each vertex, carrying the segment bulges.",
+  "suite": "EASYEDIT",
+  "command": "PLSPLIT",
+  "prompts": [
+   "Select LWPOLYLINE(s) to split at every vertex:"
+  ],
+  "points": [
+   [
+    10.0,
+    8.0
+   ],
+   [
+    390.0,
+    218.0
+   ],
+   [
+    408.0,
+    232.0
+   ]
+  ],
+  "source": "autolisp/commands/PLSPLIT.lsp#L260"
+ },
+ "PSCTB": {
+  "kind": "AutoLISP",
+  "title": "Assign a plot style to every layout",
+  "group": "Orient a working view and prepare layouts",
+  "description": "Assign a CTB or STB stylesheet to the layouts in the current drawing, including Model. Report assignments and refusals.",
+  "suite": "EASYWORKFLOW",
+  "command": "PSCTB",
+  "prompts": [],
+  "points": [],
+  "source": "autolisp/commands/PSCTB.lsp#L17"
+ },
+ "PSFR": {
+  "kind": "AutoLISP",
+  "title": "Find and replace in all open drawings",
+  "group": "Place, format and revise annotation",
+  "description": "Search and replace TEXT and MTEXT on paper layouts across open drawings, then rescan. A wildcard match replaces the whole string. A literal search replaces matching substrings.",
+  "suite": "EASYTEXT",
+  "command": "PSFR",
+  "prompts": [
+   "FIND text/wildcard pattern:",
+   "REPLACE with (blank = delete match):"
+  ],
+  "points": [],
+  "source": "autolisp/commands/PSFR.lsp#L153",
+  "answers": [
+   "CHECK DIMENSION",
+   "VERIFY CLEARANCE"
+  ]
+ },
+ "QTYBASE": {
+  "kind": "AutoLISP",
+  "title": "Quantity workbook from the drawing",
+  "group": "Annotate a dimension or measure quantities",
+  "description": "Collect raw drawing quantities and export an Excel-readable workbook with layer/type totals, including measured geometry and block attributes or states where supported.",
+  "suite": "EASYWORKFLOW",
+  "command": "QTYBASE",
+  "prompts": [
+   "Select objects for the quantity base:"
+  ],
+  "points": [],
+  "source": "autolisp/commands/QTYBASE.lsp#L1371"
+ },
+ "QUICKMASK": {
+  "kind": "AutoLISP",
+  "title": "Add a background mask",
+  "group": "Place, format and revise annotation",
+  "description": "Apply a background mask to selected MTEXT and supported text-content multileaders. The multileader path uses ActiveX and checks the fill property after writing.",
+  "suite": "EASYTEXT",
+  "command": "QUICKMASK",
+  "prompts": [
+   "Select MTEXT and/or MULTILEADER to mask:"
+  ],
+  "points": [
+   [
+    200.0,
+    146.0
+   ],
+   [
+    218.0,
+    160.0
+   ]
+  ],
+  "source": "autolisp/commands/QUICKMASK.lsp#L211"
+ },
+ "RADLEN": {
+  "kind": "AutoLISP",
+  "title": "Report arc lengths",
+  "group": "Annotate a dimension or measure quantities",
+  "description": "Report arc segment lengths from a selection to help set a length cutoff for radius labeling.",
+  "suite": "EASYANNO",
+  "command": "RADLEN",
+  "prompts": [],
+  "points": [
+   [
+    10.0,
+    8.0
+   ],
+   [
+    390.0,
+    218.0
+   ],
+   [
+    408.0,
+    232.0
+   ]
+  ],
+  "source": "autolisp/commands/RADLEN.lsp#L74"
+ },
+ "RADPICK": {
+  "kind": "AutoLISP",
+  "title": "Label one radius",
+  "group": "Annotate a dimension or measure quantities",
+  "description": "Place one radius label on a picked arc or curved polyline segment, bypassing the batch radius filters.",
+  "suite": "EASYANNO",
+  "command": "RADPICK",
+  "prompts": [
+   "RADPICK: pick an arc or polyline arc segment [Settings]:"
+  ],
+  "points": [
+   [
+    139.0,
+    167.0
+   ],
+   [
+    157.0,
+    181.0
+   ]
+  ],
+  "source": "autolisp/commands/RADPICK.lsp#L353"
+ },
+ "RADTAG": {
+  "kind": "AutoLISP",
+  "title": "Label radii in a selection",
+  "group": "Annotate a dimension or measure quantities",
+  "description": "Label radii on selected arcs and curved polyline segments using the filters and placement settings in RADCFG.",
+  "suite": "EASYANNO",
+  "command": "RADTAG",
+  "prompts": [
+   "Press Enter to select arcs/polylines, or type S for settings:"
+  ],
+  "points": [
+   [
+    10.0,
+    6.0
+   ],
+   [
+    390.0,
+    218.0
+   ],
+   [
+    408.0,
+    232.0
+   ]
+  ],
+  "source": "autolisp/commands/RADTAG.lsp#L409"
+ },
+ "RADTICK": {
+  "kind": "AutoLISP",
+  "title": "Ticks at curve endpoints",
+  "group": "Annotate a dimension or measure quantities",
+  "description": "Create perpendicular tick marks at the ends of arc segments in the selection.",
+  "suite": "EASYANNO",
+  "command": "RADTICK",
+  "prompts": [
+   "Select lines/polylines/arcs (window, crossing, or fence):"
+  ],
+  "points": [
+   [
+    10.0,
+    8.0
+   ],
+   [
+    390.0,
+    218.0
+   ],
+   [
+    408.0,
+    232.0
+   ]
+  ],
+  "source": "autolisp/commands/RADTICK.lsp#L130"
+ },
+ "RB": {
+  "kind": "AutoLISP",
+  "title": "Rename one block reference",
+  "group": "Build or revise a block definition",
+  "description": "Give the selected reference a separately named definition in place.",
+  "suite": "EASYEDIT",
+  "command": "RB",
+  "prompts": [
+   "Select block reference to rename:"
+  ],
+  "points": [
+   [
+    320.0,
+    110.0
+   ],
+   [
+    338.0,
+    124.0
+   ]
+  ],
+  "source": "autolisp/commands/RB.lsp#L133"
+ },
+ "RCURVE": {
+  "kind": "AutoLISP",
+  "title": "Reverse curve between two points",
+  "group": "Construct plan geometry",
+  "description": "Pick start and end points. Use the current UCS X direction for the entry tangent, calculate two equal-radius arcs and attempt a PEDIT join. Check the join message and resulting entity.",
+  "suite": "EASYCREATE",
+  "command": "RCURVE",
+  "prompts": [
+   "Reverse curve start point (tangent = current UCS X-axis):",
+   "Reverse curve end point:"
+  ],
+  "points": [
+   [
+    60.0,
+    170.0
+   ],
+   [
+    340.0,
+    70.0
+   ],
+   [
+    358.0,
+    84.0
+   ]
+  ],
+  "source": "autolisp/commands/RCURVE.lsp#L17",
+  "answers": [
+   "0,0",
+   "12,4"
+  ]
+ },
+ "RNDCAP": {
+  "kind": "AutoLISP",
+  "title": "Round cap between two ends",
+  "group": "Construct plan geometry",
+  "description": "Join the selected open ends of two line or polyline objects with a semicircular cap in a replacement polyline.",
+  "suite": "EASYEDIT",
+  "command": "RNDCAP",
+  "prompts": [
+   "SELECT FIRST ENTITY NEAR CAP END (LINE OR LWPOLYLINE):",
+   "SELECT SECOND ENTITY NEAR CAP END (LINE OR LWPOLYLINE):"
+  ],
+  "points": [
+   [
+    296.0,
+    90.0
+   ],
+   [
+    296.0,
+    150.0
+   ],
+   [
+    314.0,
+    164.0
+   ]
+  ],
+  "source": "autolisp/commands/RNDCAP.lsp#L147"
+ },
+ "RROT": {
+  "kind": "AutoLISP",
+  "title": "Rotate by picked reference",
+  "group": "Align underlays, selections and draw order",
+  "description": "Rotate a selection about a picked base point using a reference direction and a new angle.",
+  "suite": "EASYTRANSFORM",
+  "command": "RROT",
+  "prompts": [
+   "Specify base point:",
+   "Specify reference point (defines current angle):"
+  ],
+  "points": [
+   [
+    100.0,
+    170.0
+   ],
+   [
+    230.0,
+    170.0
+   ],
+   [
+    300.0,
+    45.0
+   ]
+  ],
+  "source": "autolisp/commands/RROT.lsp#L18"
+ },
+ "RSCALE": {
+  "kind": "AutoLISP",
+  "title": "Scale by picked reference",
+  "group": "Align underlays, selections and draw order",
+  "description": "Scale a selection about a picked base point using a second point for the reference length and a new length.",
+  "suite": "EASYTRANSFORM",
+  "command": "RSCALE",
+  "prompts": [
+   "Specify base point (scale centerpoint):",
+   "Specify reference point (defines current distance):"
+  ],
+  "points": [
+   [
+    60.0,
+    150.0
+   ],
+   [
+    120.0,
+    150.0
+   ],
+   [
+    200.0,
+    150.0
+   ]
+  ],
+  "source": "autolisp/commands/RSCALE.lsp#L18"
+ },
+ "RTA": {
+  "kind": "AutoLISP",
+  "title": "Rotate text to a picked angle",
+  "group": "Place, format and revise annotation",
+  "description": "Pick two points for a target direction and apply it to the selected TEXT, MTEXT and supported multileaders.",
+  "suite": "EASYTEXT",
+  "command": "RTA",
+  "prompts": [
+   "RTA - pick first point for target angle:",
+   "RTA - pick second point:"
+  ],
+  "points": [
+   [
+    40.0,
+    188.8
+   ],
+   [
+    360.0,
+    73.2
+   ],
+   [
+    378.0,
+    87.2
+   ]
+  ],
+  "source": "autolisp/commands/RTA.lsp#L220"
+ },
+ "RTAX": {
+  "kind": "AutoLISP",
+  "title": "Rotate text to match a line",
+  "group": "Place, format and revise annotation",
+  "description": "Pick one TEXT or MTEXT object, then a LINE or a segment of a lightweight polyline. Rotate the text to that direction.",
+  "suite": "EASYTEXT",
+  "command": "RTAX",
+  "prompts": [
+   "RTAX - select TEXT or MTEXT to rotate:",
+   "RTAX - select LINE or LWPOLYLINE (pick nearest target segment):"
+  ],
+  "points": [
+   [
+    240.0,
+    124.0
+   ],
+   [
+    300.0,
+    103.0
+   ],
+   [
+    318.0,
+    117.0
+   ]
+  ],
+  "source": "autolisp/commands/RTAX.lsp#L106"
+ },
+ "SELECTBYCOLOR": {
+  "kind": "AutoLISP",
+  "title": "By color number",
+  "group": "Select linework, hatch or assigned properties",
+  "description": "Select objects on visible layers by indexed color 1\u2013254. NONBYLAYER finds explicit group 62 overrides, including ByBlock.",
+  "suite": "EASYSELECT",
+  "command": "SELECTBYCOLOR",
+  "prompts": [
+   "Color number (1-254), or NONBYLAYER for all non-ByLayer:"
+  ],
+  "points": [],
+  "source": "autolisp/commands/SELECTBYCOLOR.lsp#L45",
+  "answers": [
+   "1"
+  ]
+ },
+ "SELECTBYLINETYPE": {
+  "kind": "AutoLISP",
+  "title": "By linetype",
+  "group": "Select linework, hatch or assigned properties",
+  "description": "List and select by resolved linetype, optionally excluding chosen entries. The routine reads the layer linetype for ByLayer and maps ByBlock to CONTINUOUS.",
+  "suite": "EASYSELECT",
+  "command": "SELECTBYLINETYPE",
+  "prompts": [
+   "Linetype number(s), comma-separated (prefix X to exclude, e.g. X1,3):"
+  ],
+  "points": [],
+  "source": "autolisp/commands/SELECTBYLINETYPE.lsp#L174"
+ },
+ "SELECTSIMILARBYCOLOR": {
+  "kind": "AutoLISP",
+  "title": "Same color as picked",
+  "group": "Select linework, hatch or assigned properties",
+  "description": "Pick an object with an explicit DXF group 62 value, including ByBlock, to select visible-layer matches. A ByLayer pick ends the command.",
+  "suite": "EASYSELECT",
+  "command": "SELECTSIMILARBYCOLOR",
+  "prompts": [
+   "Select an entity with a hardcoded color:"
+  ],
+  "points": [
+   [
+    369.0,
+    190.0
+   ],
+   [
+    387.0,
+    204.0
+   ]
+  ],
+  "source": "autolisp/commands/SELECTSIMILARBYCOLOR.lsp#L32"
+ },
+ "SHARPCORNERS": {
+  "kind": "AutoLISP",
+  "title": "Remove small fillets",
+  "group": "Split, join or simplify linework",
+  "description": "Replace qualifying curved corners between straight runs with sharp intersections according to the configured radius limits.",
+  "suite": "EASYEDIT",
+  "command": "SHARPCORNERS",
+  "prompts": [],
+  "points": [
+   [
+    10.0,
+    8.0
+   ],
+   [
+    390.0,
+    218.0
+   ],
+   [
+    408.0,
+    232.0
+   ]
+  ],
+  "source": "autolisp/commands/SHARPCORNERS.lsp#L275"
+ },
+ "SUPERBREAK": {
+  "kind": "AutoLISP",
+  "title": "Corner break, then intersection break",
+  "group": "Split, join or simplify linework",
+  "description": "Run the corner-threshold split, then break supported objects at intersections in the selection.",
+  "suite": "EASYEDIT",
+  "command": "SUPERBREAK",
+  "prompts": [],
+  "points": [
+   [
+    10.0,
+    8.0
+   ],
+   [
+    390.0,
+    218.0
+   ],
+   [
+    408.0,
+    232.0
+   ]
+  ],
+  "source": "autolisp/commands/SUPERBREAK.lsp#L542"
+ },
+ "T2M": {
+  "kind": "AutoLISP",
+  "title": "TEXT to masked MTEXT",
+  "group": "Place, format and revise annotation",
+  "description": "Replace selected TEXT with MTEXT at its alignment anchor and apply a background mask.",
+  "suite": "EASYTEXT",
+  "command": "T2M",
+  "prompts": [
+   "Select objects:"
+  ],
+  "points": [
+   [
+    170.0,
+    115.0
+   ],
+   [
+    188.0,
+    129.0
+   ]
+  ],
+  "source": "autolisp/commands/T2M.lsp#L67"
+ },
+ "TEXTFLIP": {
+  "kind": "AutoLISP",
+  "title": "Flip text upside down",
+  "group": "Place, format and revise annotation",
+  "description": "Toggle the upside-down flag on selected single-line TEXT. A second run toggles it back.",
+  "suite": "EASYTEXT",
+  "command": "TEXTFLIP",
+  "prompts": [
+   "Select text to flip (window, crossing, or fence):"
+  ],
+  "points": [
+   [
+    200.0,
+    90.0
+   ],
+   [
+    218.0,
+    104.0
+   ]
+  ],
+  "source": "autolisp/commands/TEXTFLIP.lsp#L39"
+ },
+ "TQSEL": {
+  "kind": "AutoLISP",
+  "title": "Text and MText",
+  "group": "Find text, blocks and arrays",
+  "description": "Select TEXT and MTEXT from a preselection or a drawing search, with a model-only or all-spaces choice.",
+  "suite": "EASYSELECT",
+  "command": "TQSEL",
+  "prompts": [
+   "Scope [Model/All] <Model>:"
+  ],
+  "points": [],
+  "source": "autolisp/commands/TQSEL.lsp#L44"
+ },
+ "TQSELA": {
+  "kind": "AutoLISP",
+  "title": "All text, all spaces",
+  "group": "Find text, blocks and arrays",
+  "description": "Select TEXT and MTEXT in all spaces without a scope prompt.",
+  "suite": "EASYSELECT",
+  "command": "TQSELA",
+  "prompts": [],
+  "points": [],
+  "source": "autolisp/commands/TQSELA.lsp#L16"
+ },
+ "TWINOFFSET": {
+  "kind": "AutoLISP",
+  "title": "Parallel lines along a baseline",
+  "group": "Construct plan geometry",
+  "description": "Draw parallel lines at configured offsets from a two-point baseline or preselected lines.",
+  "suite": "EASYEDIT",
+  "command": "TWINOFFSET",
+  "prompts": [],
+  "points": [
+   [
+    60.0,
+    145.0
+   ],
+   [
+    78.0,
+    159.0
+   ]
+  ],
+  "source": "autolisp/commands/TWINOFFSET.lsp#L135"
+ },
+ "TXT2DIM": {
+  "kind": "AutoLISP",
+  "title": "Text into a dimension override",
+  "group": "Place, format and revise annotation",
+  "description": "Write text from one or more selected TEXT or MTEXT objects into the override of a picked dimension and remove the sources.",
+  "suite": "EASYTEXT",
+  "command": "TXT2DIM",
+  "prompts": [
+   "Select TEXT/MTEXT (Enter to finish):",
+   "Select existing DIMENSION:"
+  ],
+  "points": [
+   [
+    180.0,
+    141.0
+   ],
+   [
+    120.0,
+    110.0
+   ],
+   [
+    138.0,
+    124.0
+   ]
+  ],
+  "source": "autolisp/commands/TXT2DIM.lsp#L17"
+ },
+ "TXTLIST": {
+  "kind": "AutoLISP",
+  "title": "List text and layers",
+  "group": "Place, format and revise annotation",
+  "description": "Print the text and layer of selected TEXT, MTEXT and multileaders in the CAD console.",
+  "suite": "EASYTEXT",
+  "command": "TXTLIST",
+  "prompts": [
+   "Select TEXT, MTEXT, and/or MULTILEADER entities to list, then Enter:"
+  ],
+  "points": [
+   [
+    10.0,
+    8.0
+   ],
+   [
+    390.0,
+    218.0
+   ],
+   [
+    408.0,
+    232.0
+   ]
+  ],
+  "source": "autolisp/commands/TXTLIST.lsp#L111"
+ },
+ "TXTMRG": {
+  "kind": "AutoLISP",
+  "title": "Merge text into one MText",
+  "group": "Place, format and revise annotation",
+  "description": "Combine supported text and multileader content as lines of one new MTEXT object. Pick its insertion point or request rotation. Successful placement consumes the source objects.",
+  "suite": "EASYTEXT",
+  "command": "TXTMRG",
+  "prompts": [
+   "Specify insertion point:"
+  ],
+  "points": [
+   [
+    40.0,
+    60.0
+   ],
+   [
+    150.0,
+    110.0
+   ],
+   [
+    60.0,
+    170.0
+   ]
+  ],
+  "source": "autolisp/commands/TXTMRG.lsp#L677"
+ },
+ "TXTMRGROT": {
+  "kind": "AutoLISP",
+  "title": "Merge text, then rotate",
+  "group": "Place, format and revise annotation",
+  "description": "Merge the source text into one new MTEXT object with the rotation prompts enabled from the start.",
+  "suite": "EASYTEXT",
+  "command": "TXTMRGROT",
+  "prompts": [
+   "Specify insertion point, or R to rotate:"
+  ],
+  "points": [
+   [
+    40.0,
+    60.0
+   ],
+   [
+    150.0,
+    110.0
+   ],
+   [
+    60.0,
+    170.0
+   ]
+  ],
+  "source": "autolisp/commands/TXTMRGROT.lsp#L675"
+ },
+ "TYLSEL": {
+  "kind": "AutoLISP",
+  "title": "Object type plus layer",
+  "group": "Select linework, hatch or assigned properties",
+  "description": "Select objects by type and layer together. Pick a seed object or choose the type and matching layers from lists.",
+  "suite": "EASYSELECT",
+  "command": "TYLSEL",
+  "prompts": [
+   "Pick one entity to seed type + layer:"
+  ],
+  "points": [],
+  "source": "autolisp/commands/TYLSEL.lsp#L132"
+ },
+ "UNWRAPTEXT": {
+  "kind": "AutoLISP",
+  "title": "MText to a single line",
+  "group": "Place, format and revise annotation",
+  "description": "Remove line breaks in selected MTEXT and refit its box to the resulting single line.",
+  "suite": "EASYTEXT",
+  "command": "UNWRAPTEXT",
+  "prompts": [
+   "Select MTEXT to unwrap (window/crossing/fence):"
+  ],
+  "points": [
+   [
+    100.0,
+    92.0
+   ],
+   [
+    118.0,
+    106.0
+   ]
+  ],
+  "source": "autolisp/commands/UNWRAPTEXT.lsp#L248"
+ },
+ "VP2NV": {
+  "kind": "AutoLISP",
+  "title": "Viewports to named views",
+  "group": "Orient a working view and prepare layouts",
+  "description": "Walk paper layouts and save a named view and UCS for each usable floating viewport. Names follow layout and viewport order. Matching names can be replaced.",
+  "suite": "EASYWORKFLOW",
+  "command": "VP2NV",
+  "prompts": [],
+  "points": [],
+  "source": "autolisp/commands/VP2NV.lsp#L27"
+ },
+ "VP2PL": {
+  "kind": "AutoLISP",
+  "title": "Viewport boundary to polyline",
+  "group": "Orient a working view and prepare layouts",
+  "description": "Trace a rectangular or polyline-clipped viewport boundary as a closed polyline. Optionally duplicate it and use CHSPACE to send the copy through the viewport.",
+  "suite": "EASYEDIT",
+  "command": "VP2PL",
+  "prompts": [
+   "Duplicate and CHSPACE into viewport? [Yes/No] <No>:"
+  ],
+  "points": [
+   [
+    26.0,
+    44.0
+   ],
+   [
+    44.0,
+    58.0
+   ]
+  ],
+  "source": "autolisp/commands/VP2PL.lsp#L47"
+ },
+ "VPL": {
+  "kind": "AutoLISP",
+  "title": "Lock a viewport",
+  "group": "Orient a working view and prepare layouts",
+  "description": "Pick one floating viewport to set its DisplayLocked property to true.",
+  "suite": "EASYWORKFLOW",
+  "command": "VPL",
+  "prompts": [
+   "Select a viewport to lock:"
+  ],
+  "points": [
+   [
+    60.0,
+    60.0
+   ],
+   [
+    78.0,
+    74.0
+   ]
+  ],
+  "source": "autolisp/commands/VPL.lsp#L52"
+ },
+ "VPLA": {
+  "kind": "AutoLISP",
+  "title": "Lock all viewports",
+  "group": "Orient a working view and prepare layouts",
+  "description": "Lock floating viewports across the drawing and report the results. The helper skips the layout viewport with ID 1.",
+  "suite": "EASYWORKFLOW",
+  "command": "VPLA",
+  "prompts": [],
+  "points": [],
+  "source": "autolisp/commands/VPLA.lsp#L47"
+ },
+ "VPLAYFRZ": {
+  "kind": "AutoLISP",
+  "title": "Freeze in all viewports",
+  "group": "Transfer objects or revise layer settings",
+  "description": "Pass the chosen layers to VPLAYER Freeze with the All viewports option.",
+  "suite": "EASYLAYER",
+  "command": "VPLAYFRZ",
+  "prompts": [
+   "ENTER LAYER WILDCARD PATTERN(S), COMMA-SEPARATED:"
+  ],
+  "points": [],
+  "source": "autolisp/commands/VPLAYFRZ.lsp#L270"
+ },
+ "VPLAYTHAWALL": {
+  "kind": "AutoLISP",
+  "title": "Thaw every layer in all viewports",
+  "group": "Transfer objects or revise layer settings",
+  "description": "Run VPLAYER Thaw for every layer with the All viewports option.",
+  "suite": "EASYLAYER",
+  "command": "VPLAYTHAWALL",
+  "prompts": [
+   "[VPLAYTHAWALL -- THAW EVERY LAYER IN ALL VIEWPORTS]",
+   "EVERY LAYER THAWED IN ALL VIEWPORTS (CURRENT LAYOUT)."
+  ],
+  "points": [],
+  "source": "autolisp/commands/VPLAYTHAWALL.lsp#L34"
+ },
+ "VPLAYTHW": {
+  "kind": "AutoLISP",
+  "title": "Thaw in all viewports",
+  "group": "Transfer objects or revise layer settings",
+  "description": "Pass the chosen layers to VPLAYER Thaw with the All viewports option.",
+  "suite": "EASYLAYER",
+  "command": "VPLAYTHW",
+  "prompts": [
+   "ENTER LAYER WILDCARD PATTERN(S), COMMA-SEPARATED:"
+  ],
+  "points": [],
+  "source": "autolisp/commands/VPLAYTHW.lsp#L232"
+ },
+ "VPU": {
+  "kind": "AutoLISP",
+  "title": "Unlock a viewport",
+  "group": "Orient a working view and prepare layouts",
+  "description": "Pick one floating viewport to clear its DisplayLocked property.",
+  "suite": "EASYWORKFLOW",
+  "command": "VPU",
+  "prompts": [
+   "Select a viewport to unlock:"
+  ],
+  "points": [
+   [
+    190.0,
+    60.0
+   ],
+   [
+    208.0,
+    74.0
+   ]
+  ],
+  "source": "autolisp/commands/VPU.lsp#L51"
+ },
+ "VPUA": {
+  "kind": "AutoLISP",
+  "title": "Unlock all viewports",
+  "group": "Orient a working view and prepare layouts",
+  "description": "Unlock floating viewports across the drawing and report the results. The helper skips the layout viewport with ID 1.",
+  "suite": "EASYWORKFLOW",
+  "command": "VPUA",
+  "prompts": [],
+  "points": [],
+  "source": "autolisp/commands/VPUA.lsp#L47"
+ },
+ "WQSEL": {
+  "kind": "AutoLISP",
+  "title": "Wide polylines by width",
+  "group": "Select linework, hatch or assigned properties",
+  "description": "Select polylines with positive constant width, optionally restricting the selection to one width or a range.",
+  "suite": "EASYSELECT",
+  "command": "WQSEL",
+  "prompts": [],
+  "points": [],
+  "source": "autolisp/commands/WQSEL.lsp#L37"
+ },
+ "XRADPICK": {
+  "kind": "AutoLISP",
+  "title": "Label one radius inside a block or xref",
+  "group": "Annotate a dimension or measure quantities",
+  "description": "Place a radius label from a top-level arc or a nested arc or polyline arc segment in a block or xref.",
+  "suite": "EASYANNO",
+  "command": "XRADPICK",
+  "prompts": [
+   "XRADPICK: pick an arc or polyline arc segment (xref/block OK) [Settings]:"
+  ],
+  "points": [
+   [
+    258.0,
+    62.0
+   ],
+   [
+    276.0,
+    76.0
+   ]
+  ],
+  "source": "autolisp/commands/XRADPICK.lsp#L375"
+ },
+ "XRESETLAYERS": {
+  "kind": "AutoLISP",
+  "title": "Reload xrefs with their own layer settings",
+  "group": "Update referenced drawings during drafting",
+  "description": "Restore source layer settings on inserted drawing xrefs. Save matching open sources with changes, set VISRETAIN to 0, reload, restore the previous VISRETAIN and regenerate.",
+  "suite": "EASYWORKFLOW",
+  "command": "XRESETLAYERS",
+  "prompts": [
+   "XRESETLAYERS: 2 xref(s) reloaded with their own layer settings (color, linetype, freeze, plot)."
+  ],
+  "points": [],
+  "source": "autolisp/commands/XRESETLAYERS.lsp#L44"
+ },
+ "XRL": {
+  "kind": "AutoLISP",
+  "title": "Reload xrefs",
+  "group": "Update referenced drawings during drafting",
+  "description": "Reload the saved xref set, a numbered selection, or all xrefs in the current drawing. XRLCONFIG sets the mode. With SaveAll on it first tries to save modified open drawings whose basenames match the targets, excluding the active drawing.",
+  "suite": "EASYWORKFLOW",
+  "command": "XRL",
+  "prompts": [
+   "XRL  Saved  |  SaveAll: ON",
+   "[OK] BASE-MAP",
+   "[OK] SURVEY",
+   "2 of 2 xref(s) reloaded."
+  ],
+  "points": [],
+  "source": "autolisp/commands/XRL.lsp#L450"
+ },
+ "XRLA": {
+  "kind": "AutoLISP",
+  "title": "Reload all xrefs, no prompt",
+  "group": "Update referenced drawings during drafting",
+  "description": "Run the all-xref reload immediately. With SaveAll on it first attempts to save modified writable open drawings, including the active drawing. It reads each stored path and uses findfile to skip missing or unresolvable references.",
+  "suite": "EASYWORKFLOW",
+  "command": "XRLA",
+  "prompts": [
+   "[OK] BASE-MAP",
+   "[OK] SURVEY"
+  ],
+  "points": [],
+  "source": "autolisp/commands/XRLA.lsp#L211"
+ }
+}

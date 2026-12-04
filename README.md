@@ -1,5 +1,9 @@
 # Agent Capability Library
 
+[![Street Design Studio CAD visual atlas](visuals/CPLAN/banner.png)](visuals/)
+
+**[Browse all 150 illustrated guides](visuals/)**
+
 **[Get the AutoLISP files](autolisp/README.md)** · **[Find a command by job](SDS-COMMANDS.md)** · **[Download the portable CAD kit](downloads/cad-capabilities-v0.3.0.zip)**
 
 | What you need | Where to start |

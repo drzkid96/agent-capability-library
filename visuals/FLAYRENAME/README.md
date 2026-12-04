@@ -1,0 +1,27 @@
+# FLAYRENAME
+
+<a href="banner.png"><img src="banner.png" width="100%" alt="Rename layers by find and replace — Transfer objects or revise layer settings"></a>
+
+Preview and confirm find/replace or removal in selected layer names before renaming them.
+
+<a href="demo.gif"><img src="demo.gif" width="100%" alt="Animated walkthrough of FLAYRENAME showing the drawing or fixture and its command line."></a>
+
+[Open full-size GIF](demo.gif) · [Open static banner](banner.png) · [Open source](../../autolisp/commands/FLAYRENAME.lsp#L251) · [All visual guides](../)
+
+## Illustrated command path
+
+This is a source-guided illustration with example geometry. Settings and preselection can change the prompts.
+
+```text
+Command: FLAYRENAME
+MODE - [Find/Remove] <Find>:
+MODE - [Find/Remove] <Find>: Find
+FIND:
+FIND: EX-
+REPLACE WITH:
+REPLACE WITH: E-
+RENAME LISTED LAYERS? [Yes/No] <Yes>:
+RENAME LISTED LAYERS? [Yes/No] <Yes>: Yes
+```
+
+[SDS command guide](https://streetdesignstudio.github.io/cad/autolisp/#cmd-flayrename) · [Load the EASYLAYER suite](../../autolisp/suites/EASYLAYER.lsp)

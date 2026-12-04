@@ -31,3 +31,5 @@ In Windows AutoCAD, the separate BDQSEL command selects references by effective 
 ![Worked quantity example](media/walkthrough.gif)
 
 [Agent instructions](SKILL.md) · [Python source](src/takeoff.py) · [Validation](VALIDATION.md) · [DXF INSERT reference](https://help.autodesk.com/cloudhelp/2025/ENU/AutoCAD-Core/files/GUID-2C2991B4-779F-4FEE-9E55-8B0D6B62DEF8.htm) · [License](LICENSE)
+
+[Full-size walkthrough and fixture transcript](../../visuals/block-takeoff/)

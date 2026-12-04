@@ -29,3 +29,5 @@ When authoring a new block in native CAD, BLKZERO creates it at a picked base, m
 ![Worked example animated diagram](media/walkthrough.gif)
 
 [Agent skill](SKILL.md) · [Test record](VALIDATION.md) · [AutoCAD block-color reference](https://www.autodesk.com/support/technical/article/caas/sfdcarticles/sfdcarticles/Blocks-do-not-change-color-based-on-layer-that-the-block-is-placed-on-in-AutoCAD.html) · [License](LICENSE)
+
+[Full-size walkthrough and fixture transcript](../../visuals/symbol-library-check/)

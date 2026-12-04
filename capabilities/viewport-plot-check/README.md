@@ -31,3 +31,5 @@ Once the checker has accepted the framing and scales, the separate Windows AutoC
 ![Worked viewport example](media/walkthrough.gif)
 
 [Agent instructions](SKILL.md) · [Python source](src/viewports.py) · [Validation](VALIDATION.md) · [DXF viewport fields](https://ezdxf.readthedocs.io/en/stable/dxfentities/viewport.html) · [License](LICENSE)
+
+[Full-size walkthrough and fixture transcript](../../visuals/viewport-plot-check/)

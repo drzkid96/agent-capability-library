@@ -29,3 +29,5 @@ For an interactive find/replace across all open drawings, the separate PSFR comm
 ![Worked text-redline example](media/walkthrough.gif)
 
 [Agent instructions](SKILL.md) · [Python source](src/redlines.py) · [Validation](VALIDATION.md) · [DXF text reference](https://help.autodesk.com/cloudhelp/2023/ENU/AutoCAD-DXF/files/GUID-62E5383D-8A14-47B4-BFC4-35824CAE8363.htm) · [License](LICENSE)
+
+[Full-size walkthrough and fixture transcript](../../visuals/text-redline-replay/)

@@ -31,3 +31,5 @@ For a native raw-quantity workbook, QTYBASE collects layer/type totals and can i
 ![Worked example animated diagram](media/walkthrough.gif)
 
 [Agent skill](SKILL.md) · [Test record](VALIDATION.md) · [Lightweight polyline reference](https://ezdxf.readthedocs.io/en/stable/dxfentities/lwpolyline.html) · [License](LICENSE)
+
+[Full-size walkthrough and fixture transcript](../../visuals/polyline-quantity-check/)

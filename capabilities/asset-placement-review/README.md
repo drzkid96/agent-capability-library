@@ -43,3 +43,5 @@ Only jobs that start with a local diagram need the [optional control-point works
 ![Inventory decisions and field handoff](media/walkthrough.gif)
 
 [Agent skill](SKILL.md) · [Example tickets](examples/tickets.csv) · [Synthetic observations](examples/completed.csv) · [Validation](VALIDATION.md) · [License](LICENSE)
+
+[Full-size walkthrough and fixture transcript](../../visuals/asset-placement-review/)

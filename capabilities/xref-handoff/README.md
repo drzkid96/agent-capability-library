@@ -32,3 +32,5 @@ After correcting paths in the live drawing, the separate Windows AutoCAD command
 ![Worked xref example](media/walkthrough.gif)
 
 [Agent instructions](SKILL.md) · [Python source](src/xrefs.py) · [Validation](VALIDATION.md) · [Autodesk xref troubleshooting](https://www.autodesk.com/support/technical/article/caas/sfdcarticles/sfdcarticles/XREF-in-AutoCAD-is-Unresolved.html) · [License](LICENSE)
+
+[Full-size walkthrough and fixture transcript](../../visuals/xref-handoff/)

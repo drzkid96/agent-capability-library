@@ -1,0 +1,285 @@
+{
+ "ai-sketch-dxf": {
+  "kind": "Workflow",
+  "title": "Sketch to editable DXF",
+  "description": "LINE, CIRCLE and LWPOLYLINE preserve three input IDs.",
+  "group": "Concept drafting",
+  "runs": [
+   {
+    "command": "python src/sketch.py examples/sketch.json concept.dxf",
+    "status": 0,
+    "output": "{\n  \"objects\": 3,\n  \"unit\": \"m\",\n  \"source_ids\": [\n    \"EDGE-1\",\n    \"POST-1\",\n    \"TIE-1\"\n  ]\n}"
+   }
+  ],
+  "source": "capabilities/ai-sketch-dxf/README.md"
+ },
+ "asset-placement-review": {
+  "kind": "Workflow",
+  "title": "From imagery to a field ticket",
+  "description": "A hidden pushbutton goes to the field crew. Only a separately positioned, visible asset gets a GIS candidate.",
+  "group": "Existing conditions",
+  "runs": [
+   {
+    "command": "python src/inventory.py prepare examples/tickets.csv review",
+    "status": 0,
+    "output": ""
+   },
+   {
+    "command": "python src/inventory.py finish review handoff --observations examples/completed.csv",
+    "status": 0,
+    "output": "1 GIS candidate(s), 1 field visit(s)"
+   }
+  ],
+  "source": "capabilities/asset-placement-review/README.md"
+ },
+ "autolisp-workbench": {
+  "kind": "Workflow",
+  "title": "Verify an AutoLISP build",
+  "description": "Check the source, assemble the manifest and match the revision banner at APPLOAD.",
+  "group": "Development",
+  "runs": [
+   {
+    "command": "python src/lspcheck.py --strict examples/hello.lsp",
+    "status": 0,
+    "output": "0 finding(s)"
+   },
+   {
+    "command": "python src/build.py examples/build.json hello-build.lsp",
+    "status": 0,
+    "output": "35de97426876d3dd"
+   }
+  ],
+  "source": "capabilities/autolisp-workbench/README.md",
+  "native": [
+   [
+    "Command: ",
+    "(load \"hello-build\")",
+    false
+   ],
+   [
+    "",
+    "Build 35de97426876d3dd loaded.",
+    true
+   ],
+   [
+    "Command: ",
+    "AWHELLO",
+    false
+   ],
+   [
+    "",
+    "Revision 1 loaded.",
+    true
+   ]
+  ]
+ },
+ "block-takeoff": {
+  "kind": "Workflow",
+  "title": "Reconcile a block schedule",
+  "description": "The P1 fixture counts five direct placements from two handles. Nested components need separate review.",
+  "group": "Quantities",
+  "runs": [
+   {
+    "command": "python src/takeoff.py examples/takeoff.dxf --tag TYPE",
+    "status": 0,
+    "output": "layout,block,layer,attribute,count,handles,review\nModel,POST,0,P1,5,33 36,placed reference"
+   },
+   {
+    "command": "python src/takeoff.py examples/takeoff.dxf --layout Layout1 --tag TYPE",
+    "status": 0,
+    "output": "layout,block,layer,attribute,count,handles,review"
+   }
+  ],
+  "source": "capabilities/block-takeoff/README.md"
+ },
+ "dxf-dwg-roundtrip": {
+  "kind": "Workflow",
+  "title": "Check a binary DWG",
+  "description": "The five-entity fixture matches at R2000. At R2018 the named block loses its allow-explode flag. Keep the packet for review.",
+  "group": "Drawing exchange",
+  "runs": [
+   {
+    "command": "python examples/make_fixture.py fixture.dxf",
+    "status": 0,
+    "output": ""
+   },
+   {
+    "command": "python src/roundtrip.py fixture.dxf packet.zip --version r2000",
+    "status": 0,
+    "output": "{\n  \"status\": \"checked-fields-match\",\n  \"backend\": \"libredwg\",\n  \"version\": \"r2000\",\n  \"decoder_audit_errors\": 0,\n  \"decoder_audit_fixes\": 0,\n  \"tool_messages\": [\n    \"Warning: Object handle not found 31/0x1F in 30 objects of max 0x3C handles\\nWarning: Object handle not found 31/0x1F in 30 objects of max 0x3C handles\",\n    \"\"\n  ],\n  \"tool_messages_need_review\": true,\n  \"comparison\": {\n    \"missing\": 0,\n    \"added\": 0,\n    \"missing_examples\": [],\n    \"added_examples\": [],\n    \"unmeasured\": []\n  },\n  \"outside_comparison\": [\n    \"native CAD opening, rendering, plotting and grip behavior\",\n    \"external font files, xrefs, plot devices and style files\",\n    \"complete symbol tables, object handles, drawing order and dependency graph\"\n  ]\n}"
+   },
+   {
+    "command": "python src/roundtrip.py fixture.dxf review.zip --version r2018 --keep-for-review",
+    "output": "{\n  \"status\": \"review-required\",\n  \"backend\": \"libredwg\",\n  \"version\": \"r2018\",\n  \"decoder_audit_errors\": 0,\n  \"decoder_audit_fixes\": 0,\n  \"tool_messages\": [\n    \"Warning: Object handle not found 31/0x1F in 30 objects of max 0x3C handles\\nWarning: Object handle not found 31/0x1F in 30 objects of max 0x3C handles\",\n    \"\"\n  ],\n  \"tool_messages_need_review\": true,\n  \"comparison\": {\n    \"missing\": 1,\n    \"added\": 1,\n    \"missing_examples\": [\n      \"[\\\"block\\\",\\\"sample_pin\\\",{\\\"base_point\\\":[0,0,0],\\\"explode\\\":1,\\\"flags\\\":0,\\\"scale\\\":0,\\\"units\\\":0}]\"\n    ],\n    \"added_examples\": [\n      \"[\\\"block\\\",\\\"sample_pin\\\",{\\\"base_point\\\":[0,0,0],\\\"explode\\\":0,\\\"flags\\\":0,\\\"scale\\\":0,\\\"units\\\":0}]\"\n    ],\n    \"unmeasured\": []\n  },\n  \"outside_comparison\": [\n    \"native CAD opening, rendering, plotting and grip behavior\",\n    \"external font files, xrefs, plot devices and style files\",\n    \"complete symbol tables, object handles, drawing order and dependency graph\"\n  ]\n}",
+    "status": 2
+   }
+  ],
+  "source": "capabilities/dxf-dwg-roundtrip/README.md"
+ },
+ "dynamic-grip-lab": {
+  "kind": "Workflow",
+  "title": "Measure a rotation grip",
+  "description": "Build an eight-unit seed and compare a synthetic 90-degree witness. Native action binding is a separate CAD step.",
+  "group": "Block authoring",
+  "runs": [
+   {
+    "command": "python src/grip_lab.py build examples/arm.json arm.lsp",
+    "status": 0,
+    "output": ""
+   },
+   {
+    "command": "python src/grip_lab.py check examples/arm.json examples/witness.json 90",
+    "status": 0,
+    "output": "{\n  \"state_degrees\": 90.0,\n  \"max_endpoint_error\": 4.898587196589413e-16,\n  \"match\": true\n}"
+   }
+  ],
+  "source": "capabilities/dynamic-grip-lab/README.md",
+  "native": [
+   [
+    "Command: ",
+    "GRIPREAD",
+    false
+   ],
+   [
+    "",
+    "Select a block reference:",
+    true
+   ],
+   [
+    "",
+    "Static reference.",
+    true
+   ]
+  ]
+ },
+ "pdf-redline-queue": {
+  "kind": "Workflow",
+  "title": "Turn PDF comments into a queue",
+  "description": "Read electronic annotations and retain the sheet and review position for each one.",
+  "group": "Sheet review",
+  "runs": [
+   {
+    "command": "python src/markups.py examples/review.pdf",
+    "status": 0,
+    "output": "page,page_label,review_id,kind,comment,from_left_pt,from_top_pt,disposition,source_pdf,source_sha256,annotation_name,reply_to,source_state_model,source_state\n1,1,p1-1,Text,Confirm clearance at the fixture.,60.0,50.0,open,review.pdf,934fdc2928e259ebd7e30d4020a3154b5526e125b487080ac926963968bf0850,,,,\n2,2,p2-1,FreeText,Move label clear of linework.,70.0,235.0,open,review.pdf,934fdc2928e259ebd7e30d4020a3154b5526e125b487080ac926963968bf0850,,,,"
+   }
+  ],
+  "source": "capabilities/pdf-redline-queue/README.md"
+ },
+ "plan-curve-kernel": {
+  "kind": "Workflow",
+  "title": "Construct a reverse curve",
+  "description": "The three vertices encode two tangent arcs of opposite curvature. The native PLANARC command writes one polyline.",
+  "group": "Plan geometry",
+  "runs": [
+   {
+    "command": "python src/curve.py 0 0 12 4 --heading-degrees 0",
+    "status": 0,
+    "output": "{\n  \"radius\": 10.000000000000002,\n  \"elevation\": 0.0,\n  \"arc_sweep_radians\": 0.6435011087932844,\n  \"vertices\": [\n    [\n      0.0,\n      0.0,\n      0.16227766016837933\n    ],\n    [\n      6.0,\n      2.0,\n      -0.16227766016837933\n    ],\n    [\n      12.0,\n      4.0,\n      0.0\n    ]\n  ]\n}"
+   }
+  ],
+  "source": "capabilities/plan-curve-kernel/README.md",
+  "native": [
+   [
+    "Command: ",
+    "PLANARC",
+    false
+   ],
+   [
+    "Reverse curve start: ",
+    "0,0",
+    false
+   ],
+   [
+    "End, forward along current UCS X: ",
+    "12,4",
+    false
+   ],
+   [
+    "",
+    "Created one two-arc polyline.",
+    true
+   ]
+  ]
+ },
+ "polyline-quantity-check": {
+  "kind": "Workflow",
+  "title": "Measure bulged linework",
+  "description": "Include closing segments and arc lengths. Unsupported entities stay visible in the quantity review.",
+  "group": "Quantities",
+  "runs": [
+   {
+    "command": "python src/lengths.py examples/quantity.dxf --layer MEASURE --totals",
+    "status": 0,
+    "output": "layer,drawing_unit_code,measured_length,measured_entities,unmeasured_entities,flagged_measured_entities\nMEASURE,6,8.141592653589793,2,1,0"
+   }
+  ],
+  "source": "capabilities/polyline-quantity-check/README.md"
+ },
+ "symbol-library-check": {
+  "kind": "Workflow",
+  "title": "Inspect a nested block",
+  "description": "Trace the nested LINE to its fixed layer and color before adding the symbol to a library.",
+  "group": "Block libraries",
+  "runs": [
+   {
+    "command": "python src/symbols.py examples/symbol.dxf SAMPLE",
+    "status": 2,
+    "output": "{\n  \"definition\": \"SAMPLE\",\n  \"base_point\": [\n    2.0,\n    3.0,\n    0.0\n  ],\n  \"drawing_unit_code\": 6,\n  \"block_unit_code\": 0,\n  \"visited_definitions\": 2,\n  \"findings\": [\n    {\n      \"block\": \"INNER\",\n      \"handle\": \"33\",\n      \"reason\": \"fixed internal layer: FIXED\"\n    },\n    {\n      \"block\": \"INNER\",\n      \"handle\": \"33\",\n      \"reason\": \"fixed entity color\"\n    }\n  ]\n}"
+   }
+  ],
+  "source": "capabilities/symbol-library-check/README.md"
+ },
+ "text-redline-replay": {
+  "kind": "Workflow",
+  "title": "Replay an approved text edit",
+  "description": "Apply the approved change to one layout handle and reopen the written DXF to read it back.",
+  "group": "Sheet revisions",
+  "runs": [
+   {
+    "command": "python src/redlines.py list examples/notes.dxf",
+    "status": 0,
+    "output": "source_sha256,layout,layer,handle,before,after,edit_status\nadecd23eabc7bf2570d5179c08546022fecfd62b4f8b0cbb4ccd260579173fec,Model,0,2F,CHECK DIMENSION,,plain text\nadecd23eabc7bf2570d5179c08546022fecfd62b4f8b0cbb4ccd260579173fec,Layout1,0,30,CHECK DIMENSION,,plain text\nadecd23eabc7bf2570d5179c08546022fecfd62b4f8b0cbb4ccd260579173fec,Layout1,0,31,FIELD NOTE,,plain text"
+   },
+   {
+    "command": "python src/redlines.py apply examples/notes.dxf examples/approved.csv revised.dxf",
+    "status": 0,
+    "output": "1 verified edit"
+   },
+   {
+    "command": "python src/redlines.py list revised.dxf",
+    "status": 0,
+    "output": "source_sha256,layout,layer,handle,before,after,edit_status\ne15cb2f248fb2320141de95cc9deeb85d3493f1c75b596abd603a6aae371fc1a,Model,0,2F,CHECK DIMENSION,,plain text\ne15cb2f248fb2320141de95cc9deeb85d3493f1c75b596abd603a6aae371fc1a,Layout1,0,30,VERIFY CLEARANCE,,plain text\ne15cb2f248fb2320141de95cc9deeb85d3493f1c75b596abd603a6aae371fc1a,Layout1,0,31,FIELD NOTE,,plain text"
+   }
+  ],
+  "source": "capabilities/text-redline-replay/README.md"
+ },
+ "viewport-plot-check": {
+  "kind": "Workflow",
+  "title": "Backcheck sheet viewports",
+  "description": "Compare the stored paper-to-model scale factor with the expected value and inspect the lock state.",
+  "group": "Sheet review",
+  "runs": [
+   {
+    "command": "python src/viewports.py examples/sheets.dxf --expected-factor 0.2",
+    "status": 0,
+    "output": "layout,count,handle,viewport_id,paper_per_model,locked,twist_degrees,frozen_layers,issue,view_center_x,view_center_y,target_x,target_y,target_z,paper_center_x,paper_center_y,layout_plot_scale\nLayout1,2,2F,2,0.2,True,0.0,,,2.0,2.0,0.0,0.0,0.0,50.0,70.0,custom 1:1\nLayout1,2,30,3,0.25,False,0.0,,unlocked; check scale,2.0,2.0,0.0,0.0,0.0,150.0,70.0,custom 1:1"
+   }
+  ],
+  "source": "capabilities/viewport-plot-check/README.md"
+ },
+ "xref-handoff": {
+  "kind": "Workflow",
+  "title": "Find the missing drawing",
+  "description": "Scan the extracted delivery. Distinguish the resolved grid, missing surface and ambiguous base overlay.",
+  "group": "Drawing exchange",
+  "runs": [
+   {
+    "command": "python src/xrefs.py examples/host.dxf examples",
+    "status": 2,
+    "output": "block,mode,stored_path,status,package_candidates\nGRID,attachment,refs/grid.dxf,relative-match,refs/grid.dxf\nSURFACE,attachment,terrain.dwg,missing,\nBASE,overlay,old/base.dxf,ambiguous,alt/base.dxf | refs/base.dxf"
+   }
+  ],
+  "source": "capabilities/xref-handoff/README.md"
+ }
+}

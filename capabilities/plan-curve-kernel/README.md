@@ -30,3 +30,5 @@ The EASYCREATE command RCURVE also starts from two picks and the UCS X direction
 ![Plan reverse-curve kernel illustrated walkthrough](media/walkthrough.gif)
 
 [Agent instructions](SKILL.md) · [Source](src/) · [Tests](tests/) · [Validation](VALIDATION.md) · [MIT license](LICENSE)
+
+[Full-size walkthrough and fixture transcript](../../visuals/plan-curve-kernel/)
